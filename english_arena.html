@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#17132b" />
+  <title>English Arena | ساحة الإنجليزي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#100d20;--bg2:#17132b;--surface:rgba(31,27,54,.72);--surface2:rgba(41,36,69,.72);
+      --line:rgba(255,255,255,.11);--text:#f7f4ff;--muted:#aaa4c4;--purple:#9b7bff;--purple2:#7252e8;
+      --teal:#50dec9;--pink:#ff76b7;--yellow:#ffd27a;--green:#65e7a4;--red:#ff718c;
+      --shadow:0 22px 60px rgba(0,0,0,.26);--radius:24px;--sidebar:252px;
+    }
+    [data-theme="light"]{
+      --bg:#f5f2ff;--bg2:#ece9fa;--surface:rgba(255,255,255,.78);--surface2:rgba(255,255,255,.94);
+      --line:rgba(69,56,111,.12);--text:#28223f;--muted:#77708f;--purple:#7958e8;--purple2:#6742db;
+      --teal:#159c91;--pink:#df5799;--yellow:#b27a18;--green:#16865b;--red:#d94c6b;
+      --shadow:0 18px 45px rgba(67,51,110,.10);
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .3s,color .3s}
+    button,input{font:inherit}button{cursor:pointer}a{color:inherit}.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1;background:radial-gradient(circle at 18% 8%,rgba(125,86,255,.18),transparent 30%),radial-gradient(circle at 86% 22%,rgba(64,222,201,.13),transparent 27%),linear-gradient(145deg,var(--bg),var(--bg2))}
+    .blob{position:absolute;width:360px;height:360px;border-radius:50%;filter:blur(78px);opacity:.22;animation:float 18s ease-in-out infinite alternate}.blob.one{background:#875bff;top:-120px;right:20%;}.blob.two{background:#35d6cb;bottom:2%;left:-100px;animation-delay:-5s}.blob.three{background:#ff64ae;top:45%;right:-130px;animation-delay:-9s}
+    @keyframes float{to{transform:translate(65px,45px) scale(1.16)}}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes spin{to{transform:rotate(360deg)}}
+    .app{min-height:100vh;display:flex;direction:rtl}.sidebar{width:var(--sidebar);flex:0 0 var(--sidebar);padding:24px 16px 20px;position:fixed;right:0;top:0;bottom:0;z-index:40;display:flex;flex-direction:column;border-left:1px solid var(--line);background:rgba(18,15,35,.48);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+    [data-theme="light"] .sidebar{background:rgba(249,247,255,.82)}.brand{display:flex;align-items:center;gap:12px;padding:7px 9px 27px}.brand-mark{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));font-size:24px;box-shadow:0 10px 28px rgba(139,100,255,.3)}.brand h1{font-size:20px;line-height:1;margin:0;font-weight:900;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:5px}.nav-title{font-size:11px;letter-spacing:1px;color:var(--muted);padding:7px 13px 10px;font-weight:800}.nav-list{display:grid;gap:7px}.nav-btn{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:15px;padding:12px 13px;display:flex;align-items:center;gap:12px;text-align:right;font-weight:700;transition:.2s}.nav-btn .nav-icon{width:25px;text-align:center;font-size:18px}.nav-btn:hover{background:var(--surface);color:var(--text);border-color:var(--line);transform:translateX(-2px)}.nav-btn.active{background:linear-gradient(110deg,rgba(151,117,255,.21),rgba(80,222,201,.09));border-color:rgba(155,123,255,.28);color:var(--text);box-shadow:inset -3px 0 var(--purple)}.sidebar-bottom{margin-top:auto}.mini-note{border:1px solid var(--line);background:var(--surface);border-radius:17px;padding:13px;color:var(--muted);font-size:12px;line-height:1.7}.mini-note b{color:var(--text)}
+    .main{width:calc(100% - var(--sidebar));margin-right:var(--sidebar);min-width:0}.topbar{height:88px;position:sticky;top:0;z-index:30;padding:14px clamp(18px,3vw,42px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(180deg,rgba(16,13,32,.84),rgba(16,13,32,.36));backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}[data-theme="light"] .topbar{background:linear-gradient(180deg,rgba(245,242,255,.93),rgba(245,242,255,.66))}.top-welcome{font-size:14px;color:var(--muted)}.top-welcome b{color:var(--text);font-size:18px;display:block;margin-top:2px}.top-progress{display:flex;align-items:center;gap:12px}.level-ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) var(--progress),rgba(255,255,255,.12) 0);position:relative;box-shadow:0 0 24px rgba(80,222,201,.12)}.level-ring:before{content:"";position:absolute;inset:5px;background:var(--bg2);border-radius:50%}.level-ring span{position:relative;font-size:17px;font-weight:900}.level-meta{min-width:96px}.level-meta b{display:block;font-size:14px}.level-meta small{color:var(--muted);font-size:12px}.streak-pill{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:9px 12px;display:flex;gap:7px;align-items:center;font-weight:800}.streak-pill span{font-size:18px}.content{max-width:1320px;margin:auto;padding:30px clamp(18px,3vw,42px) 70px}.page{animation:pop .35s ease both}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}.eyebrow{font-size:12px;color:var(--teal);font-weight:800;letter-spacing:.7px;margin-bottom:6px}.page-head h2{font-size:clamp(25px,3vw,35px);margin:0;font-weight:900}.page-head p{margin:7px 0 0;color:var(--muted);line-height:1.7}.glass{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:var(--radius)}
+    .hero{position:relative;overflow:hidden;padding:30px;display:grid;grid-template-columns:1.5fr .8fr;gap:24px;background:linear-gradient(116deg,rgba(120,87,231,.38),rgba(44,188,179,.19) 54%,rgba(237,103,167,.24));border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:290px;height:290px;border:1px solid rgba(255,255,255,.13);border-radius:50%;left:-70px;top:-170px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02)}.hero h2{font-size:clamp(25px,3vw,38px);margin:0 0 10px;font-weight:900}.hero p{color:rgba(255,255,255,.78);max-width:600px;line-height:1.8;margin:0 0 20px}.hero .level-tag{font-size:13px;font-weight:800;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);padding:7px 12px;border-radius:999px;display:inline-flex;margin-bottom:14px}.hero-progress{max-width:560px}.progress-label{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.86);margin-bottom:8px}.progress-track{height:10px;border-radius:99px;background:rgba(255,255,255,.17);overflow:hidden}.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#50dec9,#b9fff1);box-shadow:0 0 16px rgba(80,222,201,.5);transition:width .4s}.hero-side{align-self:center;display:flex;align-items:center;justify-content:center;gap:20px;position:relative;z-index:1}.hero-emblem{width:132px;height:132px;border-radius:38px;background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.23);display:grid;place-items:center;font-size:66px;transform:rotate(7deg);box-shadow:0 18px 35px rgba(18,12,53,.18)}.hero-score{text-align:center}.hero-score strong{font-size:36px;display:block}.hero-score span{font-size:12px;color:rgba(255,255,255,.72)}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}.section-title h3{font-size:19px;margin:0;font-weight:900}.section-title small{color:var(--muted)}.challenge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.challenge-card{padding:22px;position:relative;overflow:hidden;transition:.25s;min-height:195px}.challenge-card:hover{transform:translateY(-5px);border-color:rgba(155,123,255,.4)}.challenge-card.vocab{background:linear-gradient(135deg,rgba(128,95,237,.22),var(--surface))}.challenge-card.grammar{background:linear-gradient(135deg,rgba(52,190,178,.18),var(--surface))}.challenge-icon{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:25px;background:rgba(255,255,255,.11);margin-bottom:15px}.challenge-card h3{margin:0 0 7px;font-size:21px}.challenge-card p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.7}.btn{border:0;border-radius:14px;padding:11px 17px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--purple2),var(--purple));box-shadow:0 8px 20px rgba(117,83,225,.2);transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}.btn.secondary{background:var(--surface2);border:1px solid var(--line);color:var(--text);box-shadow:none}.btn.teal{background:linear-gradient(120deg,#159c91,#50dec9);color:#092e2b}.btn.danger{background:linear-gradient(120deg,#d94c6b,#ff718c)}.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat-card{padding:19px;display:flex;align-items:center;gap:14px}.stat-ico{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:rgba(155,123,255,.15)}.stat-card strong{font-size:25px;display:block;line-height:1.1}.stat-card span{font-size:12px;color:var(--muted)}.best-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.best-card{padding:16px}.best-card small{color:var(--muted)}.best-card b{display:block;font-size:20px;margin-top:5px}
+    .filter-panel{padding:23px;margin-bottom:20px}.filter-title{font-size:16px;margin:0 0 12px}.chips{display:flex;flex-wrap:wrap;gap:9px}.chip{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:999px;padding:9px 15px;font-weight:700;font-size:13px;transition:.2s}.chip.active,.chip:hover{color:var(--text);border-color:rgba(155,123,255,.5);background:rgba(139,106,240,.2)}.filter-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.muted{color:var(--muted)}
+    .question-shell{max-width:850px;margin:0 auto}.challenge-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:15px}.challenge-top .counter{font-weight:800}.quiz-progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-bottom:20px}.quiz-progress div{height:100%;background:linear-gradient(90deg,var(--purple),var(--teal));transition:width .3s}.question-card{padding:clamp(20px,4vw,34px);position:relative;overflow:hidden}.question-label{font-size:12px;color:var(--teal);font-weight:800;margin-bottom:12px}.question-text{font-size:clamp(21px,3vw,29px);font-weight:800;line-height:1.55;margin:0 0 24px;direction:auto;text-align:right}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.option{background:var(--surface2);border:1px solid var(--line);border-radius:17px;padding:15px;display:flex;align-items:center;gap:12px;text-align:right;color:var(--text);font-weight:700;min-height:64px;transition:.18s;direction:ltr;justify-content:flex-start}.option .option-no{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:rgba(155,123,255,.16);display:grid;place-items:center;color:var(--purple);font-size:13px;font-weight:900}.option .option-text{flex:1;text-align:start;unicode-bidi:plaintext}.option:hover:not(:disabled){transform:translateY(-2px);border-color:var(--purple);background:rgba(155,123,255,.12)}.option.correct{border-color:var(--green);background:rgba(54,190,128,.14)}.option.wrong{border-color:var(--red);background:rgba(255,113,140,.13);animation:shake .32s}.option:disabled{cursor:default}.feedback{margin-top:18px;border-radius:17px;padding:16px 18px;line-height:1.7;animation:rise .25s}.feedback.good{background:rgba(54,190,128,.12);border:1px solid rgba(54,190,128,.3)}.feedback.bad{background:rgba(255,113,140,.11);border:1px solid rgba(255,113,140,.3)}.feedback b{display:block;margin-bottom:4px}.quiz-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}.keyboard-hint{font-size:12px;color:var(--muted)}.xp-float{position:absolute;left:24px;top:22px;color:var(--teal);font-size:21px;font-weight:900;animation:rise .5s both}.complete{text-align:center;padding:40px 24px}.complete .trophy{font-size:68px;margin-bottom:12px}.complete h2{font-size:32px;margin:0 0 8px}.complete p{color:var(--muted);line-height:1.8}.complete-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px 0}.complete-stats span{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-weight:800}
+    .search{width:min(100%,390px);border:1px solid var(--line);background:var(--surface);color:var(--text);padding:13px 16px;border-radius:15px;outline:none}.search:focus{border-color:var(--purple)}.unit-details,.grammar-details{padding:0;margin-bottom:13px;overflow:hidden}.unit-details summary,.grammar-details summary{list-style:none;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-weight:900}.unit-details summary::-webkit-details-marker,.grammar-details summary::-webkit-details-marker{display:none}.unit-details summary:after,.grammar-details summary:after{content:'＋';color:var(--teal);font-size:20px}.unit-details[open] summary:after,.grammar-details[open] summary:after{content:'−'}.unit-details summary:hover,.grammar-details summary:hover{background:rgba(155,123,255,.07)}.unit-words{padding:0 18px 18px}.word-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border-top:1px solid var(--line)}.word-row strong{direction:ltr;unicode-bidi:plaintext;text-align:left}.word-row span{color:var(--muted);text-align:left}.word-tag{font-size:10px;color:var(--teal);border:1px solid rgba(80,222,201,.25);padding:3px 7px;border-radius:20px;margin-right:7px}.source-note{padding:14px 16px;border:1px dashed var(--line);color:var(--muted);border-radius:15px;font-size:13px;line-height:1.8;margin-bottom:16px}.grammar-body{padding:0 20px 20px;line-height:1.85;color:var(--muted)}.grammar-body h4{color:var(--text);margin:14px 0 5px}.grammar-body code,.example{direction:ltr;unicode-bidi:plaintext;text-align:left;display:block;padding:11px 13px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;color:var(--text);margin:8px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:normal}.example em{display:block;color:var(--teal);font-style:normal;font-family:'Tajawal',sans-serif;text-align:right;margin-top:6px}
+    .mistake-card{padding:17px;margin-bottom:12px}.mistake-card h4{margin:0 0 7px;line-height:1.6}.mistake-card p{color:var(--muted);line-height:1.6;margin:0 0 9px}.mistake-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.empty{text-align:center;padding:45px 20px}.empty .empty-ico{font-size:50px}.empty h3{margin:12px 0 6px}.empty p{color:var(--muted);margin:0 0 18px}
+    .source-list{display:grid;gap:10px}.source-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--surface2);border-radius:14px;text-decoration:none}.source-link:hover{border-color:var(--purple)}.source-link small{color:var(--muted)}.confetti{position:fixed;top:-15px;width:9px;height:13px;z-index:100;pointer-events:none;animation:confetti-fall 1.7s linear forwards}@keyframes confetti-fall{to{transform:translate(var(--drift),110vh) rotate(720deg);opacity:0}}
+    .toast{position:fixed;bottom:24px;left:24px;z-index:120;background:var(--surface2);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:12px 16px;animation:rise .25s;max-width:min(90vw,360px)}
+    @media(max-width:1000px){:root{--sidebar:220px}.hero{grid-template-columns:1.25fr .7fr}.hero-emblem{width:108px;height:108px;font-size:53px}.hero-side{gap:12px}}
+    @media(max-width:760px){.sidebar{top:auto;right:0;left:0;bottom:0;width:100%;height:calc(76px + env(safe-area-inset-bottom));padding:7px 7px calc(7px + env(safe-area-inset-bottom));border-left:0;border-top:1px solid var(--line);background:rgba(18,15,35,.83);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}[data-theme="light"] .sidebar{background:rgba(249,247,255,.94)}.brand,.nav-title,.sidebar-bottom{display:none}.nav-list{height:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;align-items:center}.nav-btn{padding:7px 2px;min-width:0;flex-direction:column;justify-content:center;gap:2px;border-radius:12px;font-size:10px;white-space:nowrap}.nav-btn .nav-icon{font-size:18px;width:auto}.nav-btn.active{box-shadow:inset 0 2px var(--purple)}.main{width:100%;margin-right:0;padding-bottom:calc(82px + env(safe-area-inset-bottom))}.topbar{height:76px;padding:10px 16px}.top-welcome b{font-size:15px}.level-ring{width:49px;height:49px}.level-meta{min-width:72px}.level-meta b{font-size:12px}.level-meta small{font-size:10px}.streak-pill{padding:8px 9px;font-size:12px}.streak-pill span{font-size:15px}.content{padding:22px 15px 40px}.hero{padding:22px;grid-template-columns:1fr}.hero-side{justify-content:flex-start;position:absolute;left:20px;bottom:22px;opacity:.3}.hero-emblem{width:90px;height:90px;font-size:45px}.hero-score{display:none}.hero p{max-width:70%}.challenge-grid{gap:11px}.challenge-card{padding:17px;min-height:190px}.challenge-card h3{font-size:18px}.stats-grid{gap:9px}.stat-card{padding:13px;gap:8px;flex-direction:column;align-items:flex-start}.stat-card strong{font-size:21px}.stat-card span{font-size:11px}.best-grid{grid-template-columns:1fr 1fr}.options{grid-template-columns:1fr}.question-card{padding:20px}.option{min-height:56px}.page-head{align-items:flex-start;flex-direction:column}.page-head .search{width:100%}}
+    @media(max-width:390px){.nav-btn{font-size:9px}.nav-btn .nav-icon{font-size:16px}.level-meta{display:none}.challenge-grid{grid-template-columns:1fr}.hero p{max-width:100%}.hero-side{display:none}.streak-pill{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="ambient"><div class="blob one"></div><div class="blob two"></div><div class="blob three"></div></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">⚡</div><div><h1>English Arena</h1><small>ساحة الإنجليزي</small></div></div>
+      <div class="nav-title">القائمة الرئيسية</div>
+      <nav class="nav-list" id="navList">
+        <button class="nav-btn active" data-nav="home"><span class="nav-icon">🏠</span><span>الرئيسية</span></button>
+        <button class="nav-btn" data-nav="setup-vocab"><span class="nav-icon">📚</span><span>تحدي الكلمات</span></button>
+        <button class="nav-btn" data-nav="setup-grammar"><span class="nav-icon">🧠</span><span>تحدي القواعد</span></button>
+        <button class="nav-btn" data-nav="words"><span class="nav-icon">📖</span><span>كلمات المنهج</span></button>
+        <button class="nav-btn" data-nav="grammar"><span class="nav-icon">✍️</span><span>القواعد</span></button>
+        <button class="nav-btn" data-nav="mistakes"><span class="nav-icon">🧩</span><span>بنك الأخطاء</span></button>
+        <button class="nav-btn" data-action="toggle-theme"><span class="nav-icon" id="themeIcon">🌙</span><span id="themeText">الوضع النهاري</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="mini-note"><b>معلومة مهمة</b><br>دي نسخة أوفلاين. تقدمك بيتحفظ على نفس المتصفح والجهاز.</div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="top-welcome">جاهز تكسب XP النهارده؟<b>أهلاً بيك في English Arena 👋</b></div>
+        <div class="top-progress">
+          <div class="level-ring" id="levelRing" style="--progress:0deg"><span id="levelNumber">1</span></div>
+          <div class="level-meta"><b>LEVEL <span id="levelTop">1</span></b><small><span id="xpTop">0</span> / 100 XP</small></div>
+          <div class="streak-pill"><span>🔥</span><b id="streakTop">0</b><small>يوم</small></div>
+        </div>
+      </header>
+      <div class="content" id="appContent"></div>
+    </main>
+  </div>
+  <script>
+  /* =========================================================
+     ENGLISH ARENA — بيانات المحتوى أولًا، ثم منطق اللعبة.
+     بنك الكلمات الحالي أولي وموثّق من مراجع تعليمية مفتوحة.
+     الكلمات غير المتحقق منها لا يتم توليدها تلقائيًا.
+  ========================================================= */
+  const curriculum = [
+    {id:1,title:'Inside the World of Care',range:'ص 12–23',topic:'Present Perfect & Present Perfect Continuous',status:'قائمة أولية موثقة',source:'مرجع الوحدة الأولى؛ الكلمات من الدرسين 1 و2 و4 وبعض التعبيرات.',words:[
+      ['shift','نوبة عمل'],['buzz','ضجيج وحركة'],['administer','يعطي دواء / يُعطي'],['attention','عناية واهتمام'],['victim','ضحية / مصاب'],['chaos','فوضى'],['heartbreaking','محزن جدًا'],['rewarding','مُرضٍ ويبعث على الإنجاز'],['rollercoaster','أحداث متقلبة'],['kick off','يبدأ'],['beep','صوت تنبيه'],['collapse','ينهار / يقع فجأة'],['grab','يمسك بسرعة'],['chest','الصدر'],['pulse','النبض'],['CPR','الإنعاش القلبي الرئوي'],['consciousness','الوعي'],['paramedics','المسعفون'],['stitch','غرزة / يخيط جرحًا'],['forehead','الجبهة'],['groan','يئن'],['moan','يئن / يتأوه'],['clutch','يمسك بقوة'],['swallow','يبلع'],['scope','منظار'],['urgency','إلحاح / ضرورة عاجلة']
+    ],expressions:[['spring into action','يتحرك بسرعة فورًا'],['teamwork makes the dream work','التعاون هو سر النجاح'],['go the extra mile','يبذل مجهودًا أكبر من المطلوب'],['no pain, no gain','لا نجاح من غير تعب'],['it rained cats and dogs','أمطرت بغزارة شديدة'],['soaked to the skin','مبلل تمامًا'],['jump into action','يبدأ العمل بسرعة'],['pale as a ghost','شاحب جدًا من الخوف أو الصدمة']]},
+    {id:2,title:'The Power of Machines',range:'ص 24–35',topic:'Reported Statements & Commands',status:'قائمة جزئية موثقة',source:'أمثلة مفردات ظاهرة في تدريبات الوحدة؛ القائمة الكاملة غير متاحة في المصدر المفتوح.',words:[
+      ['levers','روافع'],['ramps','منحدرات'],['dynasty','سلالة حاكمة'],['lay the groundwork','يمهّد الطريق / يضع الأساس'],['offline','غير متصل بالشبكة'],['drivers','برامج تشغيل الأجهزة'],['troubleshoot','يكتشف الأعطال ويحلها'],['solar energy','الطاقة الشمسية'],['3D model','نموذج ثلاثي الأبعاد'],['machine-driven','قائم على الآلات']
+    ],expressions:[]},
+    {id:3,title:'Protect Nature, Protect Future',range:'ص 36–46',topic:'Modals of Deduction, Blame & Regret',status:'قائمة أولية موثقة',source:'مفردات وتعبيرات ظاهرة في شرح الوحدة ومراجعتها.',words:[
+      ['greenhouse gas emissions','انبعاثات الغازات الدفيئة'],['marginalized communities','مجتمعات مهمشة'],['equity','إنصاف / عدالة'],['meteorologist','خبير أرصاد جوية'],['forecast','توقعات الطقس'],['heat wave','موجة حر'],['extreme weather','طقس شديد / متطرف'],['scorching','شديد الحرارة'],['pessimistic','متشائم'],['adaptation','التكيف'],['mitigation','التخفيف من حدة الأثر'],['indicate','يشير إلى'],['potential','إمكانات / محتمل'],['migration','هجرة'],['expansion','تمدد / توسع'],['accompanied','مصاحب'],['large-scale','واسع النطاق'],['phenomenon','ظاهرة'],['amphibious architecture','عمارة برمائية']
+    ],expressions:[['bear the brunt','يتحمل الجزء الأكبر من الضرر'],['take the heat','يتحمل النقد'],['shoulder the burden','يتحمل العبء'],['face the music','يواجه عواقب أفعاله']]},
+    {id:4,title:'Marine Life',range:'ص 55–67',topic:'Adjectives & Compound Adjectives',status:'قائمة أولية موثقة',source:'مفردات من درسي الشعاب المرجانية والحيتان ومراجعة الوحدة.',words:[
+      ['vivid','زاهي / قوي اللون'],['fragile','هش'],['erosion','تعرية'],['thrive','يزدهر / ينمو'],['bleached','فاقد لونه / مبيض'],['species','أنواع الكائنات'],['haunting','مؤثر ويظل في الذاكرة'],['struggle','يكافح'],['disrupt','يعطل / يربك'],['hazardous','خطير'],['dedicated','مخلص / متفانٍ'],['non-invasive','غير تدخلي'],['entangled','متشابك'],['magnificent','رائع / مهيب'],['conservation','الحفاظ على البيئة'],['coral reefs','الشعاب المرجانية'],['eco-friendly','صديق للبيئة'],['crystal-clear','صافٍ تمامًا']
+    ],expressions:[['a stitch in time saves nine','حل المشكلة بدري يمنع مشاكل أكبر'],['a thing of the past','شيء من الماضي لم يعد مستخدمًا']]},
+    {id:5,title:'From Muscles to Mindset',range:'ص 68–81',topic:'Causative: Have & Get',status:'قائمة أولية موثقة',source:'مفردات من درس مهارات المستقبل وملخص الوحدة.',words:[
+      ['repetitive','متكرر'],['human insight','فهم / بصيرة إنسانية'],['mindset','عقلية / طريقة تفكير'],['collaboration','تعاون'],['construction','بناء / إنشاءات'],['digital literacy','إلمام رقمي'],['soft skills','مهارات شخصية / ناعمة'],['critical thinking','التفكير النقدي'],['emotional intelligence','الذكاء العاطفي'],['remote work','العمل عن بُعد']
+    ],expressions:[['stay ahead of the curve','يظل متقدمًا على الآخرين'],['think outside the box','يفكر بطريقة مبتكرة'],['climb the career ladder','يتدرج ويترقى في حياته المهنية']]},
+    {id:6,title:"Let's Hang Out!",range:'ص 82–95',topic:'Reported Questions',status:'قائمة أولية موثقة',source:'مفردات من ملخصات الدروس ومراجعة الوحدة.',words:[
+      ['socializing','التواصل / الاختلاط الاجتماعي'],['hormones','هرمونات'],['strengthen','يقوي'],['maintain','يحافظ على'],['depression','اكتئاب'],['anxiety','قلق'],['superficially','بشكل سطحي'],['well-being','الرفاهية / الصحة العامة'],['mortifying','محرج جدًا'],['clumsy','أخرق / غير متناسق'],['promotion','ترقية'],['dull','ممل'],['disaster','كارثة'],['unaware','غير مدرك'],['compromise','حل وسط / تسوية']
+    ],expressions:[['pale as a ghost','شاحب جدًا من الصدمة'],['stand by your side','يقف بجانبك ويدعمك'],['hang out','يقضي وقتًا مع الأصدقاء']]}
+  ];
+
+  // أسئلة مفردات في سياق جملة — صياغة تدريبية أصلية مبنية على الكلمات الموثقة.
+  // [رقم الوحدة، السؤال، الصح، غلط1، غلط2، غلط3، الشرح]
+  const vocabularyContextQuestions = [
+    [1,'Sarah works a 12-hour ____ at the hospital.','shift','pulse','scope','beep','كلمة shift معناها نوبة عمل أو فترة دوام.'],
+    [1,'The hospital was buzzing with ____ .','activity','consciousness','forehead','urgency','تعبير buzzing with activity يصف مكانًا مليئًا بالحركة والضوضاء.'],
+    [1,'The emergency workers who arrive to help are called ____ .','paramedics','victims','colleagues','patients','paramedics هم المسعفون الذين يقدمون المساعدة الطارئة.'],
+    [2,'Ancient Egyptians used simple machines such as ____ .','levers and ramps','drones and nets','soft skills','hormones','الروافع والمنحدرات من أمثلة الآلات البسيطة المذكورة في تدريبات الوحدة.'],
+    [2,'To find and fix a technical problem step by step means to ____ .','troubleshoot','socialize','administer','thrive','الفعل troubleshoot يُستخدم عند فحص العطل ومحاولة إصلاحه.'],
+    [2,'A device that is not connected to the network is ____ .','offline','vivid','fragile','repetitive','offline معناها غير متصل بالشبكة.'],
+    [3,'Marginalized communities often ____ the brunt of climate change.','bear','make','do','take','التعبير bear the brunt معناه يتحمل الجزء الأكبر من الضرر.'],
+    [3,'A person who studies and predicts the weather is a ____ .','meteorologist','paramedic','collaborator','victim','meteorologist هو خبير الأرصاد الجوية.'],
+    [4,'Coral reefs protect coastal areas from storms and ____ .','erosion','anxiety','consciousness','collaboration','erosion معناها التعرية، وهي من المخاطر التي تحمي الشعاب المرجانية السواحل منها.'],
+    [4,'A person or thing that is easily damaged is ____ .','fragile','magnificent','dedicated','scorching','fragile معناها هش أو سهل التلف.'],
+    [5,'Machines can perform ____ tasks while people focus on creative work.','repetitive','haunting','mortifying','marginalized','repetitive معناها متكرر.'],
+    [5,'The ability to use digital tools and information is called ____ .','digital literacy','human insight','socializing','erosion','digital literacy معناها الإلمام الرقمي.'],
+    [6,'Spending time with friends is a form of ____ .','socializing','troubleshooting','erosion','construction','socializing معناها التواصل أو الاختلاط الاجتماعي.'],
+    [6,'The word ____ means a feeling of worry or nervousness.','anxiety','equity','species','shift','anxiety معناها القلق.']
+  ];
+
+  // [الموضوع، السؤال، الصح، غلط1، غلط2، غلط3، الشرح، رقم الوحدة]
+  const grammarQuestions = [
+    // Unit 1 — Present Perfect
+    ['Present Perfect','She ____ here since 2020, and she still works here.','has been working','worked','is working','works','لما نركز على الاستمرار والمدة مع since، نستخدم has/have been + V-ing.',1],
+    ['Present Perfect','He ____ three reports today.','has written','has been writing','writes','is writing','وجود عدد محدد (three reports) يركز على النتيجة والكم، فنستخدم Present Perfect Simple.',1],
+    ['Present Perfect','How long ____ you ____ English?','have / been studying','did / study','are / study','has / studied','How long مع فعل مستمر حتى الآن يناسب have/has been + V-ing.',1],
+    ['Present Perfect','My hands are dirty because I ____ in the garden.','have been working','have work','am worked','worked since','الأثر الظاهر الآن ناتج عن نشاط استمر فترة؛ نستخدم Present Perfect Continuous.',1],
+    ['Present Perfect','She ____ him for ten years.','has known','has been knowing','have known','is knowing','know من أفعال الحالة، وغالبًا لا يأتي في continuous؛ نستخدم has known.',1],
+    ['Present Perfect','The project ____ yet.','has not been finished','has not finished been','have not be finished','is not finish','المبني للمجهول في المضارع التام: has/have + been + past participle.',1],
+    ['Present Perfect','We ____ already ____ lunch, so we are not hungry.','have / eaten','has / eat','are / eating','did / ate','already مع نتيجة مرتبطة بالحاضر يناسب have/has + التصريف الثالث.',1],
+    ['Present Perfect','Nurses ____ since early morning, and they are still busy.','have been working','has worked','are work','worked','الفاعل جمع nurses، ومع الاستمرار نستخدم have been working.',1],
+
+    // Unit 2 — Reported statements and commands
+    ['Reported Statements & Commands','Ali said, “I am busy.” → Ali said that he ____ busy.','was','is','has been','will be','عند نقل كلام في الماضي، غالبًا نرجع am إلى was، ونحوّل I إلى he.',2],
+    ['Reported Statements & Commands','Mona said, “We have finished.” → Mona said they ____ .','had finished','have finished','finish','were finish','Present Perfect يرجع إلى Past Perfect في النقل المعتاد.',2],
+    ['Reported Statements & Commands','He said, “I will call you tomorrow.” → He said he ____ me the next day.','would call','will call','called','has called','will تتحول إلى would، وtomorrow تتحول إلى the next day.',2],
+    ['Reported Statements & Commands','“Don’t touch the controls,” she said. → She warned us ____ the controls.','not to touch','to not touched','not touching','don’t touch','النهي في الكلام المنقول: warned/told + object + not to + infinitive.',2],
+    ['Reported Statements & Commands','“Turn off the machine,” the supervisor said. → He told me ____ the machine.','to turn off','turning off','turn off','to turning off','الأمر المنقول يأتي بعد told + مفعول + to + المصدر.',2],
+    ['Reported Statements & Commands','“Could you check the system?” he said. → He asked me ____ the system.','to check','checking','check','that check','الطلب المنقول: asked + object + to + infinitive.',2],
+    ['Reported Statements & Commands','Choose the correct reporting verb: She ____ me that the test was easy.','told','said to','asked to','spoke','نستخدم told متبوعًا بالمفعول مباشرة: told me. أما said فلا يأتي بنفس التركيب.',2],
+    ['Reported Statements & Commands','“We use solar energy,” the engineer said. → The engineer said they ____ solar energy.','used','use','had use','are using yesterday','في النقل المعتاد نرجع المضارع البسيط إلى الماضي البسيط.',2],
+
+    // Unit 3 — Modals of deduction, blame and regret
+    ['Modals of Deduction, Blame & Regret','The lights are on. They ____ be at home.','must','can’t','should have','would have','must + مصدر يعبر عن استنتاج قوي في الحاضر.',3],
+    ['Modals of Deduction, Blame & Regret','He is not answering. He ____ be asleep.','might','must have','shouldn’t have','can’t have','might + مصدر يعبر عن احتمال في الحاضر.',3],
+    ['Modals of Deduction, Blame & Regret','The streets are flooded. There ____ been a heavy storm.','must have','must be','should','can’t be','استنتاج قوي عن حدث ماضٍ: must have + past participle.',3],
+    ['Modals of Deduction, Blame & Regret','She was at school all day, so she ____ have taken the train at noon.','can’t','must','should','may','can’t have + التصريف الثالث يعبر عن استنتاج أن الحدث لم يحدث في الماضي.',3],
+    ['Modals of Deduction, Blame & Regret','You ____ have checked your answers before submitting the test.','should','must be','may','can’t','should have + التصريف الثالث يستخدم للنصيحة المتأخرة أو اللوم.',3],
+    ['Modals of Deduction, Blame & Regret','I ____ have wasted so much time. I regret it now.','shouldn’t','must','can','may be','shouldn’t have + التصريف الثالث يعبر عن الندم على فعل حدث في الماضي.',3],
+    ['Modals of Deduction, Blame & Regret','The ground is wet. It ____ have rained last night.','may','must be','should','can’t be','may have + التصريف الثالث يعبر عن احتمال حدوث شيء في الماضي.',3],
+    ['Modals of Deduction, Blame & Regret','He ____ be the new meteorologist; I am almost certain.','must','might have','should have','can’t have','must be تعبر عن استنتاج قوي في الحاضر.',3],
+
+    // Unit 4 — Adjectives and compound adjectives
+    ['Adjectives & Compound Adjectives','She is a ____ scientist who works with marine animals.','well-known','well known','well-knownly','known-well','قبل الاسم نكتب الصفة المركبة well-known بشرطة وصل.',4],
+    ['Adjectives & Compound Adjectives','The scientist is ____ in her field.','well known','well-known','a well-known','known-well','بعد فعل الربط مثل is، غالبًا لا نستخدم شرطة الوصل في well known.',4],
+    ['Adjectives & Compound Adjectives','We swam in ____ water.','crystal-clear','crystal clear','clearly-crystal','crystals-clear','قبل الاسم water، الصفة المركبة crystal-clear تُكتب بشرطة.',4],
+    ['Adjectives & Compound Adjectives','The project supports ____ tourism.','eco-friendly','eco friendly','friendly-eco','eco-friend','eco-friendly صفة مركبة تصف tourism وتكتب بشرطة.',4],
+    ['Adjectives & Compound Adjectives','Choose the correct sentence.','The ocean is well known for its beauty.','The ocean is a well-known for its beauty.','The ocean well-known is for its beauty.','The ocean is well-known for its beauty always.','well known بعد فعل الربط is تأتي من غير شرطة هنا.',4],
+    ['Adjectives & Compound Adjectives','A journey that lasts two hours is a ____ journey.','two-hour','two-hours','two-hours-longly','two hour','في الصفة المركبة قبل الاسم نستخدم hour بالمفرد ونصل الجزأين بشرطة.',4],
+    ['Adjectives & Compound Adjectives','Which word is an adjective in “a fragile coral reef”?','fragile','coral','reef','a','fragile تصف الاسم coral reef، لذلك هي الصفة في المثال.',4],
+    ['Adjectives & Compound Adjectives','Choose the correct form: “The whales are ____.”','magnificent','magnificently','magnificance','magnify','بعد are نحتاج صفة تصف whales، وهي magnificent.',4],
+
+    // Unit 5 — Causative have/get
+    ['Causative: Have & Get','I ____ my car repaired yesterday. A mechanic did it.','had','have','made','did','لما شخص آخر ينفذ الخدمة لنا: have + object + past participle.',5],
+    ['Causative: Have & Get','They get their teams ____ in workshops.','to participate','participate','participated','participating','بعد get + مفعول نستخدم غالبًا to + infinitive.',5],
+    ['Causative: Have & Get','Employers have staff ____ soft skills.','develop','to develop','developed','developing','بعد have + مفعول في معنى التكليف نستخدم المصدر بدون to.',5],
+    ['Causative: Have & Get','We are going to ____ the office painted.','have','having','had been','make to','الصيغة السببية للخدمة: have + object + past participle.',5],
+    ['Causative: Have & Get','She got her phone ____ last week.','fixed','fix','to fix','fixing','بعد get + مفعول في معنى الخدمة نستخدم التصريف الثالث.',5],
+    ['Causative: Have & Get','The manager had the technician ____ the system.','check','to check','checked','checking','have + person + base verb تعني تكليف الشخص بتنفيذ الفعل.',5],
+    ['Causative: Have & Get','I got my brother ____ me with the project.','to help','help','helped','helping','get + شخص + to + infinitive لطلب أو جعل شخص يقوم بشيء.',5],
+    ['Causative: Have & Get','Which sentence means someone else cleaned the windows for us?','We had the windows cleaned.','We cleaned the windows ourselves.','We had cleaned the windows ourselves.','We have the windows cleaning.','had the windows cleaned تعني أن شخصًا آخر قام بالتنظيف لنا.',5],
+
+    // Unit 6 — Reported questions
+    ['Reported Questions','“Do you want to hang out?” → She asked ____ I wanted to hang out.','if','that','what','do','سؤال نعم/لا يتحول باستخدام if أو whether، ثم ترتيب خبري.',6],
+    ['Reported Questions','“Where did you stay?” → He asked where I ____ .','had stayed','did I stay','stay','have stay','نستخدم أداة السؤال نفسها ثم ترتيب الجملة الخبرية، مع رجوع الزمن عند الحاجة.',6],
+    ['Reported Questions','“Will you come?” → She asked if I ____ come.','would','will','did','am','will تتحول إلى would في الكلام المنقول المعتاد.',6],
+    ['Reported Questions','Choose the correct reported question.','She asked me where I lived.','She asked me where did I live.','She asked me where do I live.','She asked me where I live?','السؤال المنقول يأخذ ترتيب الجملة الخبرية: الفاعل ثم الفعل.',6],
+    ['Reported Questions','“Can we meet earlier?” → They asked if we ____ meet earlier.','could','can','will','would can','can تتحول إلى could في النقل المعتاد.',6],
+    ['Reported Questions','Reported questions usually end with ____ .','a full stop','a question mark','an exclamation mark','no punctuation','السؤال المنقول يصبح جملة خبرية، لذلك ينتهي بنقطة.',6],
+    ['Reported Questions','“Did you enjoy the film?” → Dad asked if I ____ the film.','had enjoyed','did enjoy','have enjoyed','enjoy','Did + past simple يرجع غالبًا إلى Past Perfect في الكلام المنقول.',6],
+    ['Reported Questions','“Why are you late?” → He asked me why I ____ late.','was','am','were I','did be','نستخدم why ثم ترتيب خبري، ويتحول are إلى was مع I.',6]
+  ];
+
+  const grammarGuides = [
+    {unit:1,title:'Present Perfect & Present Perfect Continuous',summary:'المضارع التام البسيط والمستمر',parts:[
+      ['Present Perfect Simple','have / has + past participle','للنتيجة الحالية أو الخبرة أو عدد المرات والكمية. مثال: She has finished her shift. = هي خلصت نوبتها.'],
+      ['Present Perfect Continuous','have / has + been + V-ing','للفعل اللي بدأ في الماضي ولسه مستمر، أو لما نركز على المدة. مثال: Nurses have been working since morning. = الممرضات بيشتغلوا من الصبح.'],
+      ['الفرق بينهم','Simple = النتيجة أو العدد. Continuous = المدة والاستمرار.','مع how many / عدد مرات غالبًا نستخدم البسيط. مع how long / since / for لفعل مستمر غالبًا نستخدم المستمر.'],
+      ['ملاحظات','since + نقطة بداية، for + مدة','أفعال الحالة مثل know غالبًا لا تستخدم في continuous: I have known him for years. ويمكن تكوين المضارع التام للمجهول: has/have + been + p.p.']
+    ]},
+    {unit:2,title:'Reported Statements & Commands',summary:'الكلام المنقول: الجمل والأوامر والطلبات',parts:[
+      ['الجمل الخبرية','said (that) + subject + verb','عند النقل بفعل قول في الماضي، غالبًا نرجع الزمن خطوة: am/is → was، have done → had done، will → would، can → could.'],
+      ['تغيير الضمائر والظروف','I → he/she، today → that day، tomorrow → the next day','التغيير حسب المتكلم والمخاطب وزمن ومكان نقل الكلام، وليس بشكل آلي في كل سياق.'],
+      ['الأوامر والطلبات','told / asked + object + (not) to + infinitive','أمر: “Turn it off.” → He told me to turn it off. نهي: “Don’t touch it.” → He warned me not to touch it.'],
+      ['فرق مهم','said + (that) / told + object','نقول: She said that… أو She told me that… ولا نقول عادةً She said me.']
+    ]},
+    {unit:3,title:'Modals of Deduction, Blame & Regret',summary:'الأفعال الناقصة للاستنتاج واللوم والندم',parts:[
+      ['استنتاج في الحاضر','must / may / might / can’t + infinitive','must = استنتاج قوي، may/might = احتمال، can’t = استنتاج قوي بالنفي. مثال: The lights are on. They must be home.'],
+      ['استنتاج عن الماضي','must / may / might / can’t + have + past participle','مثال: The streets are wet. It may have rained. = ممكن تكون أمطرت.'],
+      ['اللوم والندم','should / shouldn’t + have + past participle','should have = كان المفروض، وshouldn’t have = ماكانش المفروض. مثال: You should have checked your work.'],
+      ['خد بالك','must have ≠ should have','must have للتخمين عن حدث في الماضي، أما should have فغالبًا للوم أو الندم على تصرف سابق.']
+    ]},
+    {unit:4,title:'Adjectives & Compound Adjectives',summary:'الصفات والصفات المركبة',parts:[
+      ['Adjectives','الصفة بتوصف الاسم أو الضمير','مثال: a fragile coral reef = شعاب مرجانية هشة. بعد أفعال الربط مثل be نستخدم الصفة: The ocean is beautiful.'],
+      ['Compound Adjectives','كلمتان أو أكثر تعملان كصفة واحدة','مثال: a well-known scientist، crystal-clear water، eco-friendly tourism. غالبًا نستخدم hyphen قبل الاسم لتوضيح إن التعبير صفة مركبة.'],
+      ['مكان الشرطة','قبل الاسم غالبًا بشرطة، وبعد فعل الربط غالبًا بدونها','مثال: a well-known scientist / The scientist is well known. اتبع تركيب المثال الموجود في السؤال.'],
+      ['أمثلة أخرى','a two-hour journey','في الصفات المركبة التي تبدأ بعدد، يبقى الاسم مفردًا: two-hour وليس two-hours.']
+    ]},
+    {unit:5,title:'Causative: Have & Get',summary:'الأفعال السببية Have وGet',parts:[
+      ['خدمة اتعملت لك','have / get + object + past participle','I had my car repaired. = خليت حد يصلّح عربيتي / اتصلحت لي عند ميكانيكي.'],
+      ['تكليف شخص بفعل','have + person + base verb','They have machines perform repetitive tasks. بعد have + شخص نستخدم المصدر بدون to.'],
+      ['Get someone to do something','get + person + to + infinitive','They get their teams to participate. مع get نستخدم to قبل المصدر في هذا التركيب.'],
+      ['الخلاصة','Have/get something done ≠ have someone do something','الأولى تركّز على خدمة اتعملت للمفعول، والتانية على شخص تم تكليفه بالفعل.']
+    ]},
+    {unit:6,title:'Reported Questions',summary:'الأسئلة المنقولة',parts:[
+      ['أسئلة Yes / No','asked + if / whether + subject + verb','“Do you want to go?” → She asked if I wanted to go.'],
+      ['أسئلة Wh','asked + question word + subject + verb','“Where do you live?” → He asked where I lived. بنحتفظ بأداة السؤال نفسها.'],
+      ['ترتيب الجملة','ترتيب خبري: فاعل ثم فعل','لا نستخدم ترتيب السؤال المباشر بعد asked: where I lived وليس where did I live.'],
+      ['الزمن وعلامة الترقيم','نرجع الزمن عند الحاجة، وننهي بنقطة','will → would، can → could، وReported Question لا تنتهي بعلامة استفهام لأنها أصبحت جملة خبرية.']
+    ]}
+  ];
+
+  // ---------- التخزين الآمن ----------
+  const STORAGE_KEY = 'englishArena.progress.v1';
+  const defaultProgress = () => ({xp:0,streak:0,lastDay:null,mistakes:[],bestAttempts:{vocab:null,grammar:null,errors:null},totalAttempts:0,completedChallenges:0,theme:null});
+  function safeGetJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch(_e){return fallback}}
+  function safeSetJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_e){return false}}
+  function safeRemove(key){try{localStorage.removeItem(key);return true}catch(_e){return false}}
+  let progress = {...defaultProgress(),...safeGetJSON(STORAGE_KEY,{})};
+  if(!Array.isArray(progress.mistakes)) progress.mistakes=[];
+  if(!progress.bestAttempts) progress.bestAttempts={vocab:null,grammar:null,errors:null};
+  function saveProgress(){safeSetJSON(STORAGE_KEY,progress);updateHeader()}
+  function currentLevel(){return Math.floor(progress.xp/100)+1}
+  function xpInLevel(){return progress.xp%100}
+  function localDay(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+  function dayNumber(s){if(!s)return null;const [y,m,d]=s.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/86400000)}
+
+  // ---------- إعداد الثيم ----------
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  let theme = progress.theme || (prefersDark?'dark':'light');
+  function applyTheme(){document.documentElement.dataset.theme=theme;const icon=document.getElementById('themeIcon');const text=document.getElementById('themeText');if(icon)icon.textContent=theme==='dark'?'☀️':'🌙';if(text)text.textContent=theme==='dark'?'الوضع النهاري':'الوضع الليلي';}
+  function toggleTheme(){theme=theme==='dark'?'light':'dark';progress.theme=theme;saveProgress();applyTheme()}
+  applyTheme();
+  if(window.matchMedia){window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',e=>{if(!progress.theme){theme=e.matches?'dark':'light';applyTheme()}})}
+
+  // ---------- أدوات عامة ----------
+  const $ = s => document.querySelector(s);
+  const appContent=$('#appContent');
+  const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const shuffle = arr => {const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const unique = arr => [...new Set(arr)];
+  const allVocab = curriculum.flatMap(u=>[
+    ...u.words.map((w,i)=>({id:`u${u.id}-w${i}`,unit:u.id,en:w[0],ar:w[1],kind:'كلمة'})),
+    ...u.expressions.map((w,i)=>({id:`u${u.id}-e${i}`,unit:u.id,en:w[0],ar:w[1],kind:'تعبير'}))
+  ]);
+  const unitById = id => curriculum.find(u=>u.id===Number(id));
+  function questionFromContext(row,index){return {id:`context-u${row[0]}-${index}`,type:'vocab-context',unit:row[0],topic:'Vocabulary in Context',prompt:row[1],correct:row[2],wrong:row.slice(3,6),explanation:row[6]}}
+  const contextQuestions=vocabularyContextQuestions.map(questionFromContext);
+  function makeWordQuestion(word,direction){
+    const candidates=allVocab.filter(x=>x.id!==word.id && (direction==='meaning'?x.ar!==word.ar:x.en!==word.en));
+    const preferred=candidates.filter(x=>x.unit===word.unit);
+    const pool=preferred.length>=3?preferred.concat(candidates.filter(x=>x.unit!==word.unit)):candidates;
+    const target=direction==='meaning'?word.ar:word.en;
+    const wrong=unique(shuffle(pool.map(x=>direction==='meaning'?x.ar:x.en).filter(x=>x!==target))).slice(0,3);
+    if(wrong.length<3)return null;
+    return {id:`word-${word.id}-${direction}`,type:'vocab',unit:word.unit,topic:'Vocabulary',prompt:direction==='meaning'?`ما معنى <bdi dir="ltr">${esc(word.en)}</bdi>؟`:`إيه الكلمة الإنجليزية اللي معناها: <bdi>${esc(word.ar)}</bdi>؟`,correct:target,wrong,explanation:`<bdi dir="ltr">${esc(word.en)}</bdi> معناها: ${esc(word.ar)}.`,wordId:word.id};
+  }
+  function vocabQuestionPool(filter='all'){
+    const units=filter==='review1'?[1,2,3]:filter==='review2'?[4,5,6]:filter==='all'?[1,2,3,4,5,6]:[Number(filter)];
+    const list=allVocab.filter(w=>units.includes(w.unit));
+    const generated=list.flatMap(w=>[makeWordQuestion(w,'meaning'),makeWordQuestion(w,'term')]).filter(Boolean);
+    return [...generated,...contextQuestions.filter(q=>units.includes(q.unit))];
+  }
+  function grammarQuestionPool(filter='all'){
+    const units=filter==='review1'?[1,2,3]:filter==='review2'?[4,5,6]:filter==='all'?[1,2,3,4,5,6]:null;
+    return grammarQuestions.filter(row=>{
+      const topic=row[0],unit=row[7];
+      if(filter==='all')return true;
+      if(filter==='review1'||filter==='review2')return units.includes(unit);
+      if(!Number.isNaN(Number(filter)))return unit===Number(filter);
+      return topic===filter;
+    }).map((r,i)=>({id:`grammar-u${r[7]}-${i}`,type:'grammar',unit:r[7],topic:r[0],prompt:r[1],correct:r[2],wrong:r.slice(3,6),explanation:r[6]}));
+  }
+  function getPool(type,filter){return type==='vocab'?vocabQuestionPool(filter):grammarQuestionPool(filter)}
+
+  // ---------- حالة واجهة اللعبة ----------
+  let view='home';let setupType='vocab';let selectedFilter='all';let searchTerm='';let challenge=null;let toastTimer=null;
+  const filters = [
+    {id:'all',label:'كل الوحدات'},{id:'1',label:'Unit 1'},{id:'2',label:'Unit 2'},{id:'3',label:'Unit 3'},{id:'4',label:'Unit 4'},{id:'5',label:'Unit 5'},{id:'6',label:'Unit 6'},{id:'review1',label:'Review 1'},{id:'review2',label:'Review 2'}
+  ];
+  const grammarFilters=[
+    {id:'all',label:'كل القواعد'},{id:'Present Perfect',label:'Present Perfect'},{id:'Reported Statements & Commands',label:'Reported Speech'},{id:'Modals of Deduction, Blame & Regret',label:'Modals'},{id:'Adjectives & Compound Adjectives',label:'Adjectives'},{id:'Causative: Have & Get',label:'Causative'},{id:'Reported Questions',label:'Reported Questions'},{id:'review1',label:'Review 1'},{id:'review2',label:'Review 2'}
+  ];
+  function navigate(next){view=next;searchTerm='';if(next==='setup-vocab'){setupType='vocab';selectedFilter='all'}if(next==='setup-grammar'){setupType='grammar';selectedFilter='all'}render()}
+  function updateHeader(){const level=currentLevel(),xp=xpInLevel();$('#levelNumber').textContent=level;$('#levelTop').textContent=level;$('#xpTop').textContent=xp;$('#streakTop').textContent=progress.streak;$('#levelRing').style.setProperty('--progress',`${xp*3.6}deg`)}
+  function toast(message){let el=document.querySelector('.toast');if(el)el.remove();el=document.createElement('div');el.className='toast';el.textContent=message;document.body.appendChild(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),2600)}
+  function confetti(amount=34){for(let i=0;i<amount;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=['#9b7bff','#50dec9','#ff76b7','#ffd27a','#65e7a4'][i%5];p.style.animationDelay=(Math.random()*.35)+'s';p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');p.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(p);setTimeout(()=>p.remove(),2300)}}
+  function markMistake(q){if(!progress.mistakes.some(m=>m.id===q.id)){progress.mistakes.push({...q,wrong:q.wrong||[]});}saveProgress()}
+  function removeMistake(id){const before=progress.mistakes.length;progress.mistakes=progress.mistakes.filter(m=>m.id!==id);if(progress.mistakes.length!==before)saveProgress()}
+  function shuffleOptions(q){return shuffle([q.correct,...q.wrong]).map((text)=>({text,correct:text===q.correct}))}
+  function startChallenge(type,filter='all',isErrors=false){
+    let pool=isErrors?[...progress.mistakes]:getPool(type,filter);
+    pool=pool.filter((q,i,a)=>a.findIndex(x=>x.id===q.id)===i);
+    if(!pool.length){toast('مفيش أسئلة متاحة في التصنيف ده لسه.');return}
+    const size=isErrors?Math.min(8,pool.length):8;
+    if(pool.length<size){toast(`المتاح ${pool.length} سؤال بس؛ محتاجين 8 أسئلة مختلفة للجولة.`);return}
+    const chosen=shuffle(pool).slice(0,size);
+    challenge={type:isErrors?'errors':type,filter,isErrors,questions:chosen,index:0,attempts:1,combo:0,earned:[],phase:'question',options:shuffleOptions(chosen[0]),lastEarned:0};
+    view='challenge';render();
+  }
+  function chooseAnswer(index){if(!challenge||challenge.phase!=='question')return;const q=challenge.questions[challenge.index],choice=challenge.options[index];if(!choice)return;
+    if(choice.correct){challenge.phase='correct';challenge.combo=Math.min(challenge.combo+1,6);const already=challenge.earned.includes(q.id);let gained=0;if(!already){const bonus=Math.min((challenge.combo-1)*2,10);gained=10+bonus;progress.xp+=gained;challenge.earned.push(q.id);challenge.lastEarned=gained;if(q.type==='vocab'||q.type==='vocab-context')removeMistake(q.id);else removeMistake(q.id);saveProgress()}else{challenge.lastEarned=0}render();confetti(18);if(progress.xp%100<gained&&gained>0){toast('LEVEL UP! 🔥 وصلت لمستوى جديد');confetti(50)}return;
+    }
+    q.selected=choice.text;challenge.phase='wrong';challenge.combo=0;progress.totalAttempts++;markMistake(q);saveProgress();render();
+  }
+  function nextAfterCorrect(){if(!challenge||challenge.phase!=='correct')return;if(challenge.index===challenge.questions.length-1){finishChallenge();return}challenge.index++;challenge.phase='question';challenge.options=shuffleOptions(challenge.questions[challenge.index]);challenge.lastEarned=0;render()}
+  function restartChallenge(){if(!challenge)return;challenge.attempts++;challenge.index=0;challenge.combo=0;challenge.phase='question';challenge.options=shuffleOptions(challenge.questions[0]);challenge.lastEarned=0;render()}
+  function finishChallenge(){const key=challenge.type;const old=progress.bestAttempts[key];progress.bestAttempts[key]=old===null||old===undefined?challenge.attempts:Math.min(old,challenge.attempts);progress.completedChallenges++;const today=localDay();if(progress.lastDay!==today){const diff=progress.lastDay?dayNumber(today)-dayNumber(progress.lastDay):null;progress.streak=diff===1?progress.streak+1:1;progress.lastDay=today;}saveProgress();challenge.phase='complete';render();confetti(65)}
+
+  // ---------- رسم الصفحات ----------
+  function shellHead(kicker,title,desc,extra=''){return `<div class="page-head"><div><div class="eyebrow">${kicker}</div><h2>${title}</h2><p>${desc}</p></div>${extra}</div>`}
+  function renderHome(){const level=currentLevel(),xp=xpInLevel(),total=allVocab.length,err=progress.mistakes.length;return `<section class="page">
+    <div class="hero glass"><div><span class="level-tag">🏆 LEVEL ${level} · ${progress.xp} XP</span><h2>كل سؤال صح بيقرّبك من القمة!</h2><p>ذاكر كلمات وقواعد منهج تالتة ثانوي في تحديات قصيرة. اجمع XP، حافظ على الـ Streak، وخلّي بنك أخطائك يقل سؤال ورا سؤال.</p><div class="hero-progress"><div class="progress-label"><span>تقدم المستوى</span><b>${xp} / 100 XP</b></div><div class="progress-track"><div class="progress-fill" style="width:${xp}%"></div></div></div></div><div class="hero-side"><div class="hero-emblem">⚡</div><div class="hero-score"><strong>${progress.streak} 🔥</strong><span>أيام متتالية</span></div></div></div>
+    <div class="section-title"><h3>اختار ساحتك 🎯</h3><small>كل جولة = 8 أسئلة</small></div>
+    <div class="challenge-grid"><article class="challenge-card glass vocab"><div class="challenge-icon">📚</div><h3>Vocabulary Arena</h3><p>اختبر حفظك للكلمات والتعبيرات ومعانيها، واكتشفها في سياق الجملة.</p><button class="btn" data-nav="setup-vocab">ابدأ تحدي الكلمات <span>←</span></button></article><article class="challenge-card glass grammar"><div class="challenge-icon">🧠</div><h3>Grammar Arena</h3><p>طبّق قواعد الوحدات الست بأسئلة اختيار من متعدد وتفسير بعد الإجابة.</p><button class="btn teal" data-nav="setup-grammar">ابدأ تحدي القواعد <span>←</span></button></article></div>
+    <div class="section-title"><h3>إحصائياتك 📊</h3><small>تتحدث تلقائيًا مع تقدمك</small></div><div class="stats-grid"><div class="stat-card glass"><div class="stat-ico">⭐</div><div><strong>${progress.xp}</strong><span>إجمالي XP</span></div></div><div class="stat-card glass"><div class="stat-ico">🔥</div><div><strong>${progress.streak}</strong><span>أيام متتالية</span></div></div><div class="stat-card glass"><div class="stat-ico">🧩</div><div><strong>${err}</strong><span>سؤال في بنك الأخطاء</span></div></div></div>
+    <div class="section-title"><h3>أفضل محاولاتك 🥇</h3><small>أقل عدد محاولات لإكمال جولة</small></div><div class="best-grid"><div class="best-card glass"><small>تحدي الكلمات</small><b>${progress.bestAttempts.vocab??'—'} ${progress.bestAttempts.vocab?'محاولة':''}</b></div><div class="best-card glass"><small>تحدي القواعد</small><b>${progress.bestAttempts.grammar??'—'} ${progress.bestAttempts.grammar?'محاولة':''}</b></div><div class="best-card glass"><small>بنك الأخطاء</small><b>${progress.bestAttempts.errors??'—'} ${progress.bestAttempts.errors?'محاولة':''}</b></div></div>
+    <div class="source-note" style="margin-top:20px"><b>📌 عن المحتوى:</b> اللعبة مبنية على وحدات الترم الأول 2026/2027. بنك الكلمات الحالي أولي من مصادر تعليمية منشورة، وليس تفريغًا كاملًا لكل صفحات كتاب الوزارة؛ قائمة Unit 2 جزئية بوضوح. راجع قسم المصادر لمعرفة التفاصيل.</div>
+  </section>`}
+  function renderSetup(){const type=setupType,fs=type==='vocab'?filters:grammarFilters,pool=getPool(type,selectedFilter),count=pool.length;return `<section class="page">${shellHead(type==='vocab'?'VOCABULARY ARENA':'GRAMMAR ARENA',type==='vocab'?'جهّز تحدي الكلمات':'جهّز تحدي القواعد',type==='vocab'?'اختار الوحدة أو المراجعة اللي عايز تذاكرها.':'اختار موضوع الجرامر أو المراجعة اللي عايز تختبر نفسك فيها.')}
+      <div class="filter-panel glass"><h3 class="filter-title">${type==='vocab'?'فلترة الكلمات':'فلترة القواعد'}</h3><div class="chips">${fs.map(f=>`<button class="chip ${selectedFilter===f.id?'active':''}" data-action="filter" data-filter="${esc(f.id)}">${esc(f.label)}</button>`).join('')}</div><div class="filter-foot"><div><b>${count}</b> <span class="muted">سؤال متاح في الاختيار الحالي</span><div class="muted" style="font-size:12px;margin-top:5px">الجولة تحتاج 8 أسئلة مختلفة.</div></div><button class="btn" data-action="start-setup" ${count<8?'disabled':''}>ابدأ الجولة ⚔️</button></div></div>
+      <div class="source-note">${type==='vocab'?'الأسئلة بتتولد من مفردات وتعبيرات قائمة البيانات، بنوعي السؤال: معنى الكلمة أو الكلمة الإنجليزية للمعنى.':'الأسئلة أصلية للتدريب على القواعد الموضحة في صفحة القواعد، وليست منسوبة لامتحان رسمي.'}</div>
+      <button class="btn secondary" data-nav="home">رجوع للرئيسية</button></section>`}
+  function renderChallenge(){if(!challenge)return renderHome();if(challenge.phase==='complete')return renderComplete();const q=challenge.questions[challenge.index],opts=challenge.options;const pct=(challenge.index/challenge.questions.length)*100;const isWrong=challenge.phase==='wrong',isCorrect=challenge.phase==='correct';return `<section class="page question-shell">
+      <div class="challenge-top"><button class="btn secondary" data-nav="home">✕ خروج</button><div class="counter">السؤال ${challenge.index+1} من ${challenge.questions.length}</div><div class="counter">🔥 Combo ${challenge.combo}</div></div><div class="quiz-progress"><div style="width:${pct}%"></div></div>
+      <div class="question-card glass ${isWrong?'':' '}">${isCorrect&&challenge.lastEarned?`<div class="xp-float">+${challenge.lastEarned} XP</div>`:''}<div class="question-label">${challenge.type==='vocab'?'VOCABULARY':challenge.type==='grammar'?'GRAMMAR':'ERROR BANK'} · ${esc(unitById(q.unit)?.title||'سؤال من بنك الأخطاء')}</div><h2 class="question-text">${q.prompt}</h2>
+        <div class="options">${opts.map((o,i)=>{const selected=isWrong&&o.correct?'correct':isWrong&&!o.correct&&q.selected===o.text?'wrong':isCorrect&&o.correct?'correct':'';return `<button class="option ${selected}" data-action="answer" data-index="${i}" ${challenge.phase!=='question'?'disabled':''}><span class="option-no">${i+1}</span><span class="option-text">${esc(o.text)}</span></button>`}).join('')}</div>
+        ${isCorrect?`<div class="feedback good"><b>إجابة صحيحة! جامد جدًا ✅</b>${q.explanation||''}${challenge.lastEarned?`<br><strong>كسبت ${challenge.lastEarned} XP</strong>`:'<br>السؤال ده اتحسبت نقاطه قبل كده في نفس الجولة.'}</div>`:''}
+        ${isWrong?`<div class="feedback bad"><b>مش دي الإجابة الصحيحة ❌</b><div>الإجابة الصح: <strong>${esc(q.correct)}</strong></div><div>${q.explanation||''}</div></div>`:''}
+        <div class="quiz-actions">${isCorrect?`<button class="btn teal" data-action="next">${challenge.index===challenge.questions.length-1?'إنهاء الجولة 🏆':'السؤال التالي ←'}</button>`:isWrong?`<button class="btn danger" data-action="restart">أعد الجولة من الأول ↻</button>`:`<span class="keyboard-hint">⌨️ اختار بـ 1–4 · Enter للتالي</span><span class="muted" style="font-size:12px">المحاولة ${challenge.attempts}</span>`}</div>
+      </div></section>`}
+  function renderComplete(){return `<section class="page question-shell"><div class="complete glass"><div class="trophy">🏆</div><div class="eyebrow">CHALLENGE COMPLETE</div><h2>أحسنت! خلصت الجولة 🎉</h2><p>جاوبت على كل الأسئلة صح في ${challenge.attempts} ${challenge.attempts===1?'محاولة':'محاولات'}. كمل بنفس الحماس!</p><div class="complete-stats"><span>⭐ ${progress.xp} XP إجمالي</span><span>🔥 ${progress.streak} أيام متتالية</span><span>🧩 ${progress.mistakes.length} أخطاء متبقية</span></div><button class="btn" data-action="play-again">جولة جديدة</button> <button class="btn secondary" data-nav="home">الرئيسية</button></div></section>`}
+  function renderWords(){const filtered=curriculum.map(u=>({...u,all:[...u.words.map(x=>({en:x[0],ar:x[1],kind:'كلمة'})),...u.expressions.map(x=>({en:x[0],ar:x[1],kind:'تعبير'}))].filter(w=>!searchTerm||`${w.en} ${w.ar}`.toLowerCase().includes(searchTerm.toLowerCase()))})).filter(u=>u.all.length);return `<section class="page">${shellHead('CURRICULUM VOCABULARY','كلمات المنهج 📖','ابحث بالإنجليزي أو بالعربي، وافتح الوحدة عشان تشوف الكلمات والتعبيرات.',`<input class="search" id="wordSearch" placeholder="🔎 ابحث عن كلمة أو معنى..." value="${esc(searchTerm)}">`)}<div class="source-note">القوائم دي بنك مذاكرة أولي مبني على المفردات التي ظهرت في شروحات ومراجعات منشورة للترم الأول. بعض الوحدات لم يتوفر لها تفريغ كامل من كتاب الوزارة؛ لذلك لا تعتبر القوائم حصرًا نهائيًا للكلمات. Unit 2 موضحة كقائمة جزئية.</div>${filtered.length?filtered.map(u=>`<details class="unit-details glass" open><summary><span>Unit ${u.id} — ${esc(u.title)} <small class="muted">(${u.all.length} كلمة/تعبير)</small></span><span class="muted" style="font-size:11px">${esc(u.range)} · ${esc(u.status)}</span></summary><div class="unit-words">${u.all.map(w=>`<div class="word-row"><div><strong>${esc(w.en)}</strong><small class="word-tag">${w.kind}</small></div><span>${esc(w.ar)}</span></div>`).join('')}</div></details>`).join(''):'<div class="empty glass"><div class="empty-ico">🔎</div><h3>مفيش نتائج</h3><p>جرّب كلمة تانية أو معنى مختلف.</p></div>'}</section>`}
+  function renderGrammar(){return `<section class="page">${shellHead('GRAMMAR GUIDE','مراجعة القواعد ✍️','افتح كل وحدة عشان تشوف القاعدة والتكوين والاستخدام وأمثلة مترجمة.')}
+    <div class="source-note">المحاور الستة أدناه متوافقة مع خريطة قواعد الوحدات المنشورة للترم الأول 2026/2027. الشرح مبسّط للمذاكرة، والأمثلة التدريبية مكتوبة للتوضيح.</div>
+    ${grammarGuides.map(g=>`<details class="grammar-details glass"><summary><span>Unit ${g.unit} — ${esc(g.title)}</span><small class="muted">${esc(g.summary)}</small></summary><div class="grammar-body">${g.parts.map(p=>`<h4>${esc(p[0])}</h4><code>${esc(p[1])}</code><p>${esc(p[2])}</p>`).join('')}</div></details>`).join('')}
+    <div class="source-note" style="margin-top:18px">الترم الأول يتضمن أيضًا Start Smart وReview 1 وReview 2 ورواية <b>The Count of Monte Cristo</b> بحسب فهرس الكتاب. اللعبة هنا مركزة على مفردات وقواعد الوحدات الست، ولا تتضمن أسئلة الرواية حاليًا.</div></section>`}
+  function renderMistakes(){const list=progress.mistakes;if(!list.length)return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩','كل سؤال غلطت فيه بيتحفظ هنا، ولما تجاوبه صح بيتشال تلقائيًا.') }<div class="empty glass"><div class="empty-ico">🎉</div><h3>بنك الأخطاء فاضي!</h3><p>مفيش أسئلة محتاجة مراجعة دلوقتي. حافظ على مستواك!</p><button class="btn" data-nav="setup-vocab">ابدأ تحدي جديد</button></div></section>`;return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩',`عندك ${list.length} سؤال محتاج مراجعة. الإجابة الصحيحة عليه هتشيله من البنك.`)}<div class="filter-panel glass"><div class="filter-foot" style="border:0;padding:0;margin:0"><div><b>${list.length}</b> <span class="muted">سؤال محفوظ</span></div><button class="btn" data-action="start-errors">ابدأ تحدي الأخطاء 🎯</button></div></div>${list.map(q=>`<article class="mistake-card glass"><h4>${q.prompt}</h4><p>الإجابة الصحيحة: <b>${esc(q.correct)}</b></p><div class="mistake-meta"><span>${esc(unitById(q.unit)?.title||'سؤال محفوظ')} · ${esc(q.topic||'')}</span><span>${esc(q.type==='grammar'?'Grammar':'Vocabulary')}</span></div></article>`).join('')}</section>`}
+  function renderSources(){const sources=[['فهرس كتاب English Secondary للصف الثالث الثانوي — سهل','عرض ترتيب وحدات الترم الأول والثاني والدروس والرواية.','https://sahl.io/eg/book/1430/ثالث-ثانوي/English'],['Unit 1 — Inside the World of Care','مفردات أولية وقاعدة Present Perfect ومصطلحات الطوارئ.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-1-inside-the-world-of-care/'],['Unit 2 — The Power of Machines','قاعدة Reported Speech وأمثلة مفردات من تدريبات الوحدة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-2-the-power-of-machines/'],['Unit 3 — Protect Nature, Protect Future','مفردات العدالة المناخية وقاعدة Modal Verbs.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-3-protect-nature-protect-future/'],['Unit 4 — Marine Life','مفردات الحياة البحرية والصفات المركبة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-4-marine-life/'],['Unit 5 — From Muscles to Mindset','مفردات مهارات المستقبل وقاعدة Causative Have/Get.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-5-from-muscles-to-mindset/'],['Unit 6 — Let’s Hang Out!','مفردات التواصل الاجتماعي وقاعدة Reported Questions.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-6-lets-hang-out/'],['كتاب الوزارة — رابط الترم الأول المذكور في المواصفات','الرابط الرسمي المُشار إليه لكتاب الطالب؛ لم تنجح أداة التصفح في فتحه أثناء إعداد النسخة.','https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf']];return `<section class="page">${shellHead('CONTENT REFERENCES','مصادر المحتوى 🔎','المراجع اللي اتبني عليها ترتيب الوحدات وقوائم الكلمات والقواعد.') }<div class="source-note">تنبيه للشفافية: فهرس الوحدات والقواعد تم التحقق منه عبر مصادر تعليمية تعرض طبعة 2026/2027. رابط PDF لكتاب الوزارة لم يكن قابلًا للفتح من أداة التصفح وقت إعداد الملف؛ لذلك لم أزعم استخراج كل مفردات الكتاب الرسمي. القائمة الحالية أولية وتحتاج مطابقة نهائية بالكتاب أو صور الصفحات.</div><div class="source-list">${sources.map(s=>`<a class="source-link" href="${esc(s[2])}" target="_blank" rel="noopener"><span><b>${esc(s[0])}</b><br><small>${esc(s[1])}</small></span><span>↗</span></a>`).join('')}</div></section>`}
+  function render(){updateHeader();applyTheme();document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view||((view==='setup'&&b.dataset.nav==='setup-'+setupType))));let html='';if(view==='home')html=renderHome();else if(view==='setup-vocab'||view==='setup-grammar'){setupType=view==='setup-vocab'?'vocab':'grammar';html=renderSetup()}else if(view==='challenge')html=renderChallenge();else if(view==='words')html=renderWords();else if(view==='grammar')html=renderGrammar();else if(view==='mistakes')html=renderMistakes();else if(view==='sources')html=renderSources();appContent.innerHTML=html;updateHeader()}
+
+  // ---------- أحداث الواجهة ----------
+  document.addEventListener('click',e=>{
+    const nav=e.target.closest('[data-nav]');if(nav){navigate(nav.dataset.nav);return}
+    const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action;
+    if(action==='toggle-theme'){toggleTheme();return}
+    if(action==='filter'){selectedFilter=b.dataset.filter;render();return}
+    if(action==='start-setup'){startChallenge(setupType,selectedFilter,false);return}
+    if(action==='answer'){chooseAnswer(Number(b.dataset.index));return}
+    if(action==='next'){nextAfterCorrect();return}
+    if(action==='restart'){restartChallenge();return}
+    if(action==='start-errors'){startChallenge('errors','all',true);return}
+    if(action==='play-again'){view=challenge.type==='grammar'?'setup-grammar':challenge.type==='errors'?'mistakes':'setup-vocab';setupType=challenge.type==='grammar'?'grammar':'vocab';selectedFilter='all';challenge=null;render();return}
+  });
+  document.addEventListener('input',e=>{if(e.target.id==='wordSearch'){searchTerm=e.target.value;const y=window.scrollY;const html=renderWords();appContent.innerHTML=html;const input=$('#wordSearch');input?.focus();input?.setSelectionRange(searchTerm.length,searchTerm.length);window.scrollTo(0,y)}});
+  document.addEventListener('keydown',e=>{
+    if(view!=='challenge'||!challenge)return;const tag=document.activeElement?.tagName?.toLowerCase();if(tag==='input'||tag==='textarea')return;
+    if(challenge.phase==='question'&&['1','2','3','4'].includes(e.key)){e.preventDefault();chooseAnswer(Number(e.key)-1)}
+    if(e.key==='Enter'){e.preventDefault();if(challenge.phase==='correct')nextAfterCorrect();else if(challenge.phase==='wrong')restartChallenge()}
+  });
+
+  // keep last state in memory if localStorage is unavailable; show a gentle hint once.
+  if(!safeSetJSON(STORAGE_KEY,progress)){toast('التخزين المحلي مش متاح؛ التقدم الحالي ممكن مايتحفظش بعد قفل الصفحة.')}
+  render();
+  </script>
+</body>
+</html>
