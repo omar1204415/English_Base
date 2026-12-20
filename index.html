@@ -1773,6 +1773,22 @@
       .top-welcome b{font-size:13px}
     }
 
+
+    /* ===== Lazy vocabulary rendering ===== */
+    .unit-words-slot{min-width:0}
+    .word-load-sentinel{
+      display:flex;align-items:center;justify-content:center;min-height:34px;
+      margin:4px 16px 13px;color:var(--muted);font-size:11px;font-weight:700;
+      opacity:.82;user-select:none;
+    }
+    .word-more-btn{
+      display:block;margin:5px auto 14px;padding:7px 13px;border-radius:10px;
+      border:1px solid var(--line);background:var(--surface);color:var(--text);
+      font:inherit;font-size:11px;font-weight:800;cursor:pointer;
+    }
+    .word-more-btn:hover{border-color:var(--gold);background:var(--surface2)}
+    @media(max-width:760px){.word-load-sentinel{margin:4px 11px 11px}}
+
   </style>
 </head>
 <body>
@@ -2281,17 +2297,96 @@
         <div class="quiz-actions">${isCorrect?`<button class="btn teal" data-action="next">${challenge.index===challenge.questions.length-1?'إنهاء الجولة 🏆':'السؤال التالي ←'}</button>`:isWrong?`<button class="btn danger" data-action="restart">أعد الجولة من الأول ↻</button>`:`<span class="keyboard-hint">⌨️ اختار بـ 1–4 · Enter للتالي</span><span class="muted" style="font-size:12px">المحاولة ${challenge.attempts}</span>`}</div>
       </div></section>`}
   function renderComplete(){return `<section class="page question-shell"><div class="complete glass"><div class="trophy">🏆</div><div class="eyebrow">CHALLENGE COMPLETE</div><h2>أحسنت! خلصت الجولة 🎉</h2><p>جاوبت على كل الأسئلة صح في ${challenge.attempts} ${challenge.attempts===1?'محاولة':'محاولات'}. كمل بنفس الحماس!</p><div class="complete-stats"><span>⭐ ${progress.xp} XP إجمالي</span><span>🔥 ${progress.streak} أيام متتالية</span><span>🧩 ${progress.mistakes.length} أخطاء متبقية</span></div><button class="btn" data-action="play-again">جولة جديدة</button> <button class="btn secondary" data-nav="home">الرئيسية</button></div></section>`}
+  const WORD_BATCH_SIZE=24;
+  let wordCardsObserver=null;
+  function getVisibleWordsForUnit(unitId){
+    const query=searchTerm.toLowerCase();
+    return allVocab.filter(w=>
+      w.unit===Number(unitId) &&
+      `${w.en} ${w.ar}`.toLowerCase().includes(query) &&
+      (wordFilterMode==='all'||favoriteWordIds.includes(w.id))
+    );
+  }
+  function renderWordTile(w,index){
+    const isFavorite=favoriteWordIds.includes(w.id);
+    return `
+      <article class="word-tile">
+        <div class="word-tile-head">
+          <span class="word-index">${String(index+1).padStart(2,'0')}</span>
+          <div class="word-tile-head-actions">
+            <span class="word-kind">${w.kind}</span>
+            <button class="favorite-btn ${isFavorite?'is-favorite':''}" type="button" data-action="toggle-favorite" data-word-id="${w.id}" aria-label="${isFavorite?'إزالة من':'إضافة إلى'} المفضلة: ${esc(w.en)}" aria-pressed="${String(isFavorite)}" title="${isFavorite?'إزالة من المفضلة':'إضافة إلى المفضلة'}">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.75 5.58 6.16.9-4.45 4.33 1.05 6.12L12 17.04l-5.51 2.89 1.05-6.12L3.1 9.48l6.15-.9L12 3Z"/></svg>
+            </button>
+          </div>
+        </div>
+        <strong class="word-term" lang="en" dir="ltr">${esc(w.en)}</strong>
+        <span class="word-meaning">${esc(w.ar)}</span>
+        <div class="word-tile-footer">
+          <span class="word-language">ENGLISH</span>
+          <button class="sound-btn" type="button" data-action="speak-word" data-word="${esc(w.en)}" aria-label="استمع إلى نطق ${esc(w.en)}" title="اسمع النطق">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></svg>
+            <span>اسمع</span>
+          </button>
+        </div>
+      </article>`;
+  }
+  function disconnectWordCardsObserver(){
+    if(wordCardsObserver){wordCardsObserver.disconnect();wordCardsObserver=null}
+  }
+  function appendWordBatch(slot){
+    if(!slot||!slot.isConnected)return;
+    const unitId=Number(slot.dataset.wordSlot);
+    const words=getVisibleWordsForUnit(unitId);
+    const offset=Number(slot.dataset.offset||0);
+    const next=words.slice(offset,offset+WORD_BATCH_SIZE);
+    const grid=slot.querySelector('[data-word-grid]');
+    if(!grid)return;
+    if(next.length)grid.insertAdjacentHTML('beforeend',next.map((w,i)=>renderWordTile(w,offset+i)).join(''));
+    const newOffset=offset+next.length;
+    slot.dataset.offset=String(newOffset);
+    const sentinel=slot.querySelector('.word-load-sentinel');
+    if(newOffset>=words.length){
+      if(sentinel){if(wordCardsObserver)wordCardsObserver.unobserve(sentinel);sentinel.remove()}
+    }
+  }
+  function observeWordLoadSentinels(){
+    if(typeof IntersectionObserver==='undefined')return;
+    if(!wordCardsObserver){
+      wordCardsObserver=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(!entry.isIntersecting)return;
+          const sentinel=entry.target;
+          const slot=sentinel.closest('.unit-words-slot');
+          wordCardsObserver?.unobserve(sentinel);
+          if(slot)appendWordBatch(slot);
+          const remaining=slot?.querySelector('.word-load-sentinel');
+          if(remaining&&wordCardsObserver)requestAnimationFrame(()=>wordCardsObserver?.observe(remaining));
+        });
+      },{rootMargin:'320px 0px'});
+    }
+    document.querySelectorAll('.word-load-sentinel').forEach(s=>wordCardsObserver.observe(s));
+  }
+  function loadWordUnit(slot){
+    if(!slot||slot.dataset.loaded==='true')return;
+    const unitId=Number(slot.dataset.wordSlot);
+    const words=getVisibleWordsForUnit(unitId);
+    const initial=words.slice(0,WORD_BATCH_SIZE);
+    const sentinel=words.length>WORD_BATCH_SIZE?
+      (typeof IntersectionObserver!=='undefined'?
+        '<div class="word-load-sentinel" aria-hidden="true">انزل لعرض المزيد من الكلمات</div>':
+        `<button class="word-load-sentinel word-more-btn" type="button" data-action="load-word-batch">تحميل المزيد من الكلمات</button>`):'';
+    slot.innerHTML=`<div class="unit-words word-grid" data-word-grid="${unitId}">${initial.map((w,i)=>renderWordTile(w,i)).join('')}</div>${sentinel}`;
+    slot.dataset.offset=String(initial.length);
+    slot.dataset.loaded='true';
+    observeWordLoadSentinels();
+  }
+  function hydrateOpenWordUnits(){
+    document.querySelectorAll('.unit-details[open] .unit-words-slot').forEach(loadWordUnit);
+    observeWordLoadSentinels();
+  }
   function renderWords(){
-    const filtered=curriculum.map(u=>({
-      ...u,
-      all:[
-        ...u.words.map((x,i)=>({id:`u${u.id}-w${i}`,en:x[0],ar:x[1],kind:'كلمة'})),
-        ...u.expressions.map((x,i)=>({id:`u${u.id}-e${i}`,en:x[0],ar:x[1],kind:'تعبير'}))
-      ].filter(w=>
-        `${w.en} ${w.ar}`.toLowerCase().includes(searchTerm.toLowerCase()) &&
-        (wordFilterMode==='all'||favoriteWordIds.includes(w.id))
-      )
-    })).filter(u=>u.all.length);
+    const filtered=curriculum.map(u=>({...u,visible:getVisibleWordsForUnit(u.id)})).filter(u=>u.visible.length);
     const totalFavorites=favoriteWordIds.length;
     return `<section class="page">
       ${shellHead('CURRICULUM VOCABULARY','كلمات المنهج 📖','ابحث بالإنجليزي أو بالعربي، واضغط على السماعة لسماع النطق.',`<input class="search" id="wordSearch" placeholder="🔎 ابحث عن كلمة أو معنى..." value="${esc(searchTerm)}">`)}
@@ -2303,36 +2398,14 @@
         </div>
         <span class="word-favorite-summary">⭐ ${totalFavorites} كلمة محفوظة</span>
       </div>
-      ${filtered.length?filtered.map((u,unitIndex)=>`
+      ${filtered.length?filtered.map(u=>`
         <details class="unit-details glass" data-unit-id="${u.id}" ${openWordUnits.has(u.id)?'open':''}>
           <summary>
-            <span>Unit ${u.id} — ${esc(u.title)} <small class="muted">(${u.all.length} كلمة/تعبير)</small></span>
+            <span>Unit ${u.id} — ${esc(u.title)} <small class="muted">(${u.visible.length} كلمة/تعبير)</small></span>
             <span class="muted" style="font-size:11px">${esc(u.range)} · ${esc(u.status)}</span>
           </summary>
           <div class="unit-audio-note"><span class="audio-note-icon">♫</span><span>اضغط على زر السماعة لسماع النطق الإنجليزي · الصوت حسب المتاح في متصفحك</span></div>
-          <div class="unit-words word-grid">${u.all.map((w,index)=>{
-            const isFavorite=favoriteWordIds.includes(w.id);
-            return `
-            <article class="word-tile">
-              <div class="word-tile-head">
-                <span class="word-index">${String(index+1).padStart(2,'0')}</span>
-                <div class="word-tile-head-actions">
-                  <span class="word-kind">${w.kind}</span>
-                  <button class="favorite-btn ${isFavorite?'is-favorite':''}" type="button" data-action="toggle-favorite" data-word-id="${w.id}" aria-label="${isFavorite?'إزالة من':'إضافة إلى'} المفضلة: ${esc(w.en)}" aria-pressed="${String(isFavorite)}" title="${isFavorite?'إزالة من المفضلة':'إضافة إلى المفضلة'}">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.75 5.58 6.16.9-4.45 4.33 1.05 6.12L12 17.04l-5.51 2.89 1.05-6.12L3.1 9.48l6.15-.9L12 3Z"/></svg>
-                  </button>
-                </div>
-              </div>
-              <strong class="word-term" lang="en" dir="ltr">${esc(w.en)}</strong>
-              <span class="word-meaning">${esc(w.ar)}</span>
-              <div class="word-tile-footer">
-                <span class="word-language">ENGLISH</span>
-                <button class="sound-btn" type="button" data-action="speak-word" data-word="${esc(w.en)}" aria-label="استمع إلى نطق ${esc(w.en)}" title="اسمع النطق">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></svg>
-                  <span>اسمع</span>
-                </button>
-              </div>
-            </article>`}).join('')}</div>
+          <div class="unit-words-slot" data-word-slot="${u.id}" data-loaded="false"></div>
         </details>`).join(''):(wordFilterMode==='favorites'&&totalFavorites===0?
         '<div class="empty glass"><div class="empty-ico">⭐</div><h3>لسه مفيش كلمات مفضلة</h3><p>اضغط على النجمة في أي بطاقة عشان تحفظ الكلمة هنا.</p></div>':
         '<div class="empty glass"><div class="empty-ico">🔎</div><h3>مفيش نتائج</h3><p>جرّب كلمة تانية أو معنى مختلف.</p></div>')}
@@ -2340,13 +2413,15 @@
   }
   function rememberOpenWordUnits(){
     const openNow=[...document.querySelectorAll('.unit-details[open]')].map(el=>Number(el.dataset.unitId)).filter(Boolean);
-    if(openNow.length)openWordUnits=new Set(openNow);
+    openWordUnits=new Set(openNow);
   }
   function refreshWords(){
     const y=window.scrollY;
     const hadSearchFocus=document.activeElement?.id==='wordSearch';
     const cursor=hadSearchFocus?$('#wordSearch').selectionStart:null;
+    disconnectWordCardsObserver();
     appContent.innerHTML=renderWords();
+    hydrateOpenWordUnits();
     window.scrollTo(0,y);
     if(hadSearchFocus){const input=$('#wordSearch');input?.focus();if(cursor!==null)input?.setSelectionRange(cursor,cursor)}
   }
@@ -2386,7 +2461,7 @@
     <div class="source-note" style="margin-top:18px">الترم الأول يتضمن أيضًا Start Smart وReview 1 وReview 2 ورواية <b>The Count of Monte Cristo</b> بحسب فهرس الكتاب. اللعبة هنا مركزة على مفردات وقواعد الوحدات الست، ولا تتضمن أسئلة الرواية حاليًا.</div></section>`}
   function renderMistakes(){const list=progress.mistakes;if(!list.length)return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩','كل سؤال غلطت فيه بيتحفظ هنا، ولما تجاوبه صح بيتشال تلقائيًا.') }<div class="empty glass"><div class="empty-ico">🎉</div><h3>بنك الأخطاء فاضي!</h3><p>مفيش أسئلة محتاجة مراجعة دلوقتي. حافظ على مستواك!</p><button class="btn" data-nav="setup-vocab">ابدأ تحدي جديد</button></div></section>`;return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩',`عندك ${list.length} سؤال محتاج مراجعة. الإجابة الصحيحة عليه هتشيله من البنك.`)}<div class="filter-panel glass"><div class="filter-foot" style="border:0;padding:0;margin:0"><div><b>${list.length}</b> <span class="muted">سؤال محفوظ</span></div><button class="btn" data-action="start-errors">ابدأ تحدي الأخطاء 🎯</button></div></div>${list.map(q=>`<article class="mistake-card glass"><h4>${q.prompt}</h4><p>الإجابة الصحيحة: <b>${esc(q.correct)}</b></p><div class="mistake-meta"><span>${esc(unitById(q.unit)?.title||'سؤال محفوظ')} · ${esc(q.topic||'')}</span><span>${esc(q.type==='grammar'?'Grammar':'Vocabulary')}</span></div></article>`).join('')}</section>`}
   function renderSources(){const sources=[['فهرس كتاب English Secondary للصف الثالث الثانوي — سهل','عرض ترتيب وحدات الترم الأول والثاني والدروس والرواية.','https://sahl.io/eg/book/1430/ثالث-ثانوي/English'],['Unit 1 — Inside the World of Care','مفردات أولية وقاعدة Present Perfect ومصطلحات الطوارئ.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-1-inside-the-world-of-care/'],['Unit 2 — The Power of Machines','قاعدة Reported Speech وأمثلة مفردات من تدريبات الوحدة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-2-the-power-of-machines/'],['Unit 3 — Protect Nature, Protect Future','مفردات العدالة المناخية وقاعدة Modal Verbs.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-3-protect-nature-protect-future/'],['Unit 4 — Marine Life','مفردات الحياة البحرية والصفات المركبة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-4-marine-life/'],['Unit 5 — From Muscles to Mindset','مفردات مهارات المستقبل وقاعدة Causative Have/Get.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-5-from-muscles-to-mindset/'],['Unit 6 — Let’s Hang Out!','مفردات التواصل الاجتماعي وقاعدة Reported Questions.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-6-lets-hang-out/'],['كتاب الوزارة — رابط الترم الأول المذكور في المواصفات','الرابط الرسمي المُشار إليه لكتاب الطالب؛ لم تنجح أداة التصفح في فتحه أثناء إعداد النسخة.','https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf'],['كتاب الوزارة — English Secondary 3, Term 1 (2025/2026)','مرجع رسمي لترتيب الوحدات ومفردات الدروس المتاحة؛ أسماء الوحدات الست تطابق الوحدات المستخدمة هنا.','https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3.pdf'],['DooDoo — كلمات الوحدات الست','يعرض أعدادًا إجمالية كبيرة لكل وحدة، لكنه يتيح علنًا أول 20 كلمة فقط من كل قائمة؛ استخدمناه للتحقق من كلمات ظاهرة لا لادعاء اكتمالها.','https://learndoodoo.com/grades/secondary-3/'],['Darslab — خطة دروس English Secondary 3','مطابقة ترتيب الدروس وصفحات الوحدات ومفردات سياقية من دروس الترم الأول 2026/2027.','https://darslab.com/eg/en/eg12/english/'],['Englishway — Unit 1 vocabulary reference','مرجع إضافي لبعض مفردات وتعبيرات الوحدة الأولى وصيغ الكلمات.','https://cdn1.mrenglishawy.com/files/Unit-1-Englishawy.pdf'],['المعاصر 2027 — كراسة التسميع (مقتطفات منشورة)','المقال يعرض عينات من أسئلة وكلمات الكراسة، وليس قائمة المفردات الكاملة.','https://shbabbek.com/show/280118']];return `<section class="page">${shellHead('CONTENT REFERENCES','مصادر المحتوى 🔎','المراجع اللي اتبني عليها ترتيب الوحدات وقوائم الكلمات والقواعد.') }<div class="source-note">تنبيه للشفافية: فهرس الوحدات والقواعد تم التحقق منه عبر مصادر تعليمية تعرض طبعة 2026/2027. رابط PDF لكتاب الوزارة لم يكن قابلًا للفتح من أداة التصفح وقت إعداد الملف؛ لذلك لم أزعم استخراج كل مفردات الكتاب الرسمي. القائمة الحالية أولية وتحتاج مطابقة نهائية بالكتاب أو صور الصفحات.</div><div class="source-list">${sources.map(s=>`<a class="source-link" href="${esc(s[2])}" target="_blank" rel="noopener"><span><b>${esc(s[0])}</b><br><small>${esc(s[1])}</small></span><span>↗</span></a>`).join('')}</div></section>`}
-  function render(){updateHeader();applyTheme();document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view||((view==='setup'&&b.dataset.nav==='setup-'+setupType))));let html='';if(view==='home')html=renderHome();else if(view==='setup-vocab'||view==='setup-grammar'){setupType=view==='setup-vocab'?'vocab':'grammar';html=renderSetup()}else if(view==='challenge')html=renderChallenge();else if(view==='words')html=renderWords();else if(view==='grammar')html=renderGrammar();else if(view==='mistakes')html=renderMistakes();else if(view==='sources')html=renderSources();appContent.classList.remove('frame-refresh');appContent.innerHTML=html;void appContent.offsetWidth;appContent.classList.add('frame-refresh');updateHeader()}
+  function render(){updateHeader();applyTheme();document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view||((view==='setup'&&b.dataset.nav==='setup-'+setupType))));let html='';if(view==='home')html=renderHome();else if(view==='setup-vocab'||view==='setup-grammar'){setupType=view==='setup-vocab'?'vocab':'grammar';html=renderSetup()}else if(view==='challenge')html=renderChallenge();else if(view==='words')html=renderWords();else if(view==='grammar')html=renderGrammar();else if(view==='mistakes')html=renderMistakes();else if(view==='sources')html=renderSources();disconnectWordCardsObserver();appContent.classList.remove('frame-refresh');appContent.innerHTML=html;void appContent.offsetWidth;appContent.classList.add('frame-refresh');if(view==='words')hydrateOpenWordUnits();updateHeader()}
 
   // ---------- أحداث الواجهة ----------
   document.addEventListener('click',e=>{
@@ -2396,6 +2471,7 @@
     if(action==='toggle-ui-sound'){uiSoundEnabled=!uiSoundEnabled;safeSetJSON(UI_SOUND_KEY,uiSoundEnabled);updateSoundButton();if(uiSoundEnabled)playUiSound();return}
     playUiSound();
     if(action==='toggle-favorite'){toggleFavoriteWord(b.dataset.wordId);return}
+    if(action==='load-word-batch'){const slot=b.closest('.unit-words-slot');if(slot)appendWordBatch(slot);return}
     if(action==='word-filter'){
       rememberOpenWordUnits();wordFilterMode=b.dataset.wordFilter||'all';
       if(wordFilterMode==='favorites'){
@@ -2416,10 +2492,21 @@
   document.addEventListener('toggle',e=>{
     if(e.target.matches?.('.unit-details')){
       const id=Number(e.target.dataset.unitId);
-      if(id){if(e.target.open)openWordUnits.add(id);else openWordUnits.delete(id)}
+      const slot=e.target.querySelector('.unit-words-slot');
+      if(id){
+        if(e.target.open){
+          openWordUnits.add(id);
+          if(slot)loadWordUnit(slot);
+        }else{
+          openWordUnits.delete(id);
+          const sentinel=slot?.querySelector('.word-load-sentinel');
+          if(sentinel&&wordCardsObserver)wordCardsObserver.unobserve(sentinel);
+          if(slot){slot.innerHTML='';slot.dataset.loaded='false';slot.dataset.offset='0'}
+        }
+      }
     }
   },true);
-  document.addEventListener('input',e=>{if(e.target.id==='wordSearch'){searchTerm=e.target.value;const y=window.scrollY;const html=renderWords();appContent.innerHTML=html;const input=$('#wordSearch');input?.focus();input?.setSelectionRange(searchTerm.length,searchTerm.length);window.scrollTo(0,y)}});
+  document.addEventListener('input',e=>{if(e.target.id==='wordSearch'){searchTerm=e.target.value;const y=window.scrollY;disconnectWordCardsObserver();const html=renderWords();appContent.innerHTML=html;hydrateOpenWordUnits();const input=$('#wordSearch');input?.focus();input?.setSelectionRange(searchTerm.length,searchTerm.length);window.scrollTo(0,y)}});
   document.addEventListener('keydown',e=>{
     if(view!=='challenge'||!challenge)return;const tag=document.activeElement?.tagName?.toLowerCase();if(tag==='input'||tag==='textarea')return;
     if(challenge.phase==='question'&&['1','2','3','4'].includes(e.key)){e.preventDefault();chooseAnswer(Number(e.key)-1)}
