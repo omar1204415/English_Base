@@ -2146,39 +2146,34 @@
       ].filter(w=>`${w.en} ${w.ar}`.toLowerCase().includes(searchTerm.toLowerCase()))
     })).filter(u=>u.all.length);
     return `<section class="page">
-      ${shellHead('CURRICULUM VOCABULARY','كلمات المنهج 📖','ابحث بالإنجليزي أو بالعربي، وافتح الوحدة عشان تشوف الكلمات والتعبيرات.',`<input class="search" id="wordSearch" placeholder="🔎 ابحث عن كلمة أو معنى..." value="${esc(searchTerm)}">`)}
+      ${shellHead('CURRICULUM VOCABULARY','كلمات المنهج 📖','ابحث بالإنجليزي أو بالعربي، واضغط على السماعة لسماع النطق.',`<input class="search" id="wordSearch" placeholder="🔎 ابحث عن كلمة أو معنى..." value="${esc(searchTerm)}">`)}
       <div class="source-note">القوائم دي اتوسعت بمفردات من صفحات كتاب الطالب المتاحة، ومصادر شرح متوافقة مع الوحدات الست. لكنها لسه مش حصرًا كاملًا لكل كلمات الكتب الخارجية؛ بعض المواقع تعرض أجزاء فقط من قوائم أطول.</div>
-      ${filtered.length?filtered.map(u=>`
-        <details class="unit-details glass" open>
+      ${filtered.length?filtered.map((u,unitIndex)=>`
+        <details class="unit-details glass" ${unitIndex===0?'open':''}>
           <summary>
             <span>Unit ${u.id} — ${esc(u.title)} <small class="muted">(${u.all.length} كلمة/تعبير)</small></span>
             <span class="muted" style="font-size:11px">${esc(u.range)} · ${esc(u.status)}</span>
           </summary>
-          ${u.id===1?`
-            <div class="unit-audio-note"><span class="audio-note-icon">♫</span><span>اضغط على زر السماعة لسماع النطق الإنجليزي · الصوت حسب المتاح في متصفحك</span></div>
-            <div class="unit-words word-grid">${u.all.map((w,index)=>`
-              <article class="word-tile">
-                <div class="word-tile-head">
-                  <span class="word-index">${String(index+1).padStart(2,'0')}</span>
-                  <span class="word-kind">${w.kind}</span>
-                </div>
-                <strong class="word-term" lang="en" dir="ltr">${esc(w.en)}</strong>
-                <span class="word-meaning">${esc(w.ar)}</span>
-                <div class="word-tile-footer">
-                  <span class="word-language">ENGLISH</span>
-                  <button class="sound-btn" type="button" data-action="speak-word" data-word="${esc(w.en)}" aria-label="استمع إلى نطق ${esc(w.en)}" title="اسمع النطق">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></svg>
-                    <span>اسمع</span>
-                  </button>
-                </div>
-              </article>`).join('')}</div>
-          `:`
-            <div class="unit-words">${u.all.map(w=>`<div class="word-row"><div><strong>${esc(w.en)}</strong><small class="word-tag">${w.kind}</small></div><span>${esc(w.ar)}</span></div>`).join('')}</div>
-          `}
+          <div class="unit-audio-note"><span class="audio-note-icon">♫</span><span>اضغط على زر السماعة لسماع النطق الإنجليزي · الصوت حسب المتاح في متصفحك</span></div>
+          <div class="unit-words word-grid">${u.all.map((w,index)=>`
+            <article class="word-tile">
+              <div class="word-tile-head">
+                <span class="word-index">${String(index+1).padStart(2,'0')}</span>
+                <span class="word-kind">${w.kind}</span>
+              </div>
+              <strong class="word-term" lang="en" dir="ltr">${esc(w.en)}</strong>
+              <span class="word-meaning">${esc(w.ar)}</span>
+              <div class="word-tile-footer">
+                <span class="word-language">ENGLISH</span>
+                <button class="sound-btn" type="button" data-action="speak-word" data-word="${esc(w.en)}" aria-label="استمع إلى نطق ${esc(w.en)}" title="اسمع النطق">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></svg>
+                  <span>اسمع</span>
+                </button>
+              </div>
+            </article>`).join('')}</div>
         </details>`).join(''):'<div class="empty glass"><div class="empty-ico">🔎</div><h3>مفيش نتائج</h3><p>جرّب كلمة تانية أو معنى مختلف.</p></div>'}
     </section>`;
   }
-
   function speakWord(word){
     const speech=window.speechSynthesis;
     if(!word)return;
