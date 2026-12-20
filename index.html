@@ -1648,6 +1648,32 @@
       .hero-emblem,.brand-mark{transition:none}
     }
 
+  
+    /* ===== Unit 1 vocabulary cards + tap-to-pronounce ===== */
+    .unit-audio-note{display:flex;align-items:center;gap:9px;margin:0 18px 14px;padding:10px 12px;border:1px solid rgba(181,139,78,.25);border-radius:11px;background:var(--gold-wash);color:var(--muted);font-size:12px;line-height:1.5}
+    .audio-note-icon{width:25px;height:25px;flex:0 0 25px;border-radius:8px;display:grid;place-items:center;background:var(--surface);color:var(--gold);font-size:17px;font-weight:900}
+    .unit-words.word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:0 18px 19px}
+    .word-tile{min-width:0;min-height:145px;display:flex;flex-direction:column;gap:9px;padding:13px 14px 12px;border:1px solid var(--line);border-radius:13px;background:var(--surface2);position:relative;overflow:hidden;transition:border-color .18s,transform .18s,background .18s}
+    .word-tile:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--gold),transparent 75%);opacity:.68}
+    .word-tile:hover{border-color:rgba(181,139,78,.48);transform:translateY(-2px);background:var(--surface)}
+    [data-theme="dark"] .word-tile:hover{border-color:rgba(210,177,122,.5)}
+    .word-tile-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .word-index{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums}
+    .word-kind{color:var(--muted);font-size:10px;padding:3px 7px;border-radius:20px;border:1px solid var(--line);background:var(--surface)}
+    .word-term{display:block;direction:ltr;text-align:left;unicode-bidi:plaintext;font-size:16px;line-height:1.4;font-weight:900;color:var(--text);overflow-wrap:anywhere}
+    .word-meaning{display:block;margin-top:auto;color:var(--muted);font-size:13px;line-height:1.55;text-align:right;min-height:22px}
+    .word-tile-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+    .word-language{font-size:9px;letter-spacing:1.1px;font-weight:900;color:var(--muted);opacity:.8}
+    .sound-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:66px;padding:6px 9px;border-radius:9px;border:1px solid rgba(181,139,78,.34);background:var(--gold-wash);color:var(--purple2);font:inherit;font-size:11px;font-weight:900;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+    [data-theme="dark"] .sound-btn{color:var(--gold);border-color:rgba(210,177,122,.35)}
+    .sound-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .sound-btn:hover{background:rgba(181,139,78,.22);border-color:var(--gold);transform:translateY(-1px)}
+    .sound-btn:active{transform:translateY(0)}
+    .sound-btn:focus-visible{outline:3px solid rgba(181,139,78,.35);outline-offset:2px}
+    @media(max-width:1050px){.unit-words.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:760px){.unit-audio-note{margin:0 13px 12px;font-size:11px}.unit-words.word-grid{padding:0 13px 15px;gap:9px}.word-tile{min-height:138px;padding:11px 12px 10px}.word-term{font-size:15px}.word-meaning{font-size:12px}}
+    @media(max-width:390px){.unit-words.word-grid{grid-template-columns:1fr}}
+
   </style>
 </head>
 <body>
@@ -2111,7 +2137,70 @@
         <div class="quiz-actions">${isCorrect?`<button class="btn teal" data-action="next">${challenge.index===challenge.questions.length-1?'إنهاء الجولة 🏆':'السؤال التالي ←'}</button>`:isWrong?`<button class="btn danger" data-action="restart">أعد الجولة من الأول ↻</button>`:`<span class="keyboard-hint">⌨️ اختار بـ 1–4 · Enter للتالي</span><span class="muted" style="font-size:12px">المحاولة ${challenge.attempts}</span>`}</div>
       </div></section>`}
   function renderComplete(){return `<section class="page question-shell"><div class="complete glass"><div class="trophy">🏆</div><div class="eyebrow">CHALLENGE COMPLETE</div><h2>أحسنت! خلصت الجولة 🎉</h2><p>جاوبت على كل الأسئلة صح في ${challenge.attempts} ${challenge.attempts===1?'محاولة':'محاولات'}. كمل بنفس الحماس!</p><div class="complete-stats"><span>⭐ ${progress.xp} XP إجمالي</span><span>🔥 ${progress.streak} أيام متتالية</span><span>🧩 ${progress.mistakes.length} أخطاء متبقية</span></div><button class="btn" data-action="play-again">جولة جديدة</button> <button class="btn secondary" data-nav="home">الرئيسية</button></div></section>`}
-  function renderWords(){const filtered=curriculum.map(u=>({...u,all:[...u.words.map(x=>({en:x[0],ar:x[1],kind:'كلمة'})),...u.expressions.map(x=>({en:x[0],ar:x[1],kind:'تعبير'}))].filter(w=>!searchTerm||`${w.en} ${w.ar}`.toLowerCase().includes(searchTerm.toLowerCase()))})).filter(u=>u.all.length);return `<section class="page">${shellHead('CURRICULUM VOCABULARY','كلمات المنهج 📖','ابحث بالإنجليزي أو بالعربي، وافتح الوحدة عشان تشوف الكلمات والتعبيرات.',`<input class="search" id="wordSearch" placeholder="🔎 ابحث عن كلمة أو معنى..." value="${esc(searchTerm)}">`)}<div class="source-note">القوائم دي اتوسعت بمفردات من صفحات كتاب الطالب المتاحة، ومصادر شرح متوافقة مع ترتيب الوحدات، ومراجع كلمات مفتوحة. لكنها لسه مش حصرًا كاملًا لكل كلمات الكتب الخارجية؛ بعض المواقع تعرض أول 20 كلمة فقط من قوائم أطول. أي كلمة مش متأكدين من ارتباطها بالوحدة مش بنضيفها.</div>${filtered.length?filtered.map(u=>`<details class="unit-details glass" open><summary><span>Unit ${u.id} — ${esc(u.title)} <small class="muted">(${u.all.length} كلمة/تعبير)</small></span><span class="muted" style="font-size:11px">${esc(u.range)} · ${esc(u.status)}</span></summary><div class="unit-words">${u.all.map(w=>`<div class="word-row"><div><strong>${esc(w.en)}</strong><small class="word-tag">${w.kind}</small></div><span>${esc(w.ar)}</span></div>`).join('')}</div></details>`).join(''):'<div class="empty glass"><div class="empty-ico">🔎</div><h3>مفيش نتائج</h3><p>جرّب كلمة تانية أو معنى مختلف.</p></div>'}</section>`}
+  function renderWords(){
+    const filtered=curriculum.map(u=>({
+      ...u,
+      all:[
+        ...u.words.map(x=>({en:x[0],ar:x[1],kind:'كلمة'})),
+        ...u.expressions.map(x=>({en:x[0],ar:x[1],kind:'تعبير'}))
+      ].filter(w=>`${w.en} ${w.ar}`.toLowerCase().includes(searchTerm.toLowerCase()))
+    })).filter(u=>u.all.length);
+    return `<section class="page">
+      ${shellHead('CURRICULUM VOCABULARY','كلمات المنهج 📖','ابحث بالإنجليزي أو بالعربي، وافتح الوحدة عشان تشوف الكلمات والتعبيرات.',`<input class="search" id="wordSearch" placeholder="🔎 ابحث عن كلمة أو معنى..." value="${esc(searchTerm)}">`)}
+      <div class="source-note">القوائم دي اتوسعت بمفردات من صفحات كتاب الطالب المتاحة، ومصادر شرح متوافقة مع الوحدات الست. لكنها لسه مش حصرًا كاملًا لكل كلمات الكتب الخارجية؛ بعض المواقع تعرض أجزاء فقط من قوائم أطول.</div>
+      ${filtered.length?filtered.map(u=>`
+        <details class="unit-details glass" open>
+          <summary>
+            <span>Unit ${u.id} — ${esc(u.title)} <small class="muted">(${u.all.length} كلمة/تعبير)</small></span>
+            <span class="muted" style="font-size:11px">${esc(u.range)} · ${esc(u.status)}</span>
+          </summary>
+          ${u.id===1?`
+            <div class="unit-audio-note"><span class="audio-note-icon">♫</span><span>اضغط على زر السماعة لسماع النطق الإنجليزي · الصوت حسب المتاح في متصفحك</span></div>
+            <div class="unit-words word-grid">${u.all.map((w,index)=>`
+              <article class="word-tile">
+                <div class="word-tile-head">
+                  <span class="word-index">${String(index+1).padStart(2,'0')}</span>
+                  <span class="word-kind">${w.kind}</span>
+                </div>
+                <strong class="word-term" lang="en" dir="ltr">${esc(w.en)}</strong>
+                <span class="word-meaning">${esc(w.ar)}</span>
+                <div class="word-tile-footer">
+                  <span class="word-language">ENGLISH</span>
+                  <button class="sound-btn" type="button" data-action="speak-word" data-word="${esc(w.en)}" aria-label="استمع إلى نطق ${esc(w.en)}" title="اسمع النطق">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l4 3V7l-4 3H4Z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></svg>
+                    <span>اسمع</span>
+                  </button>
+                </div>
+              </article>`).join('')}</div>
+          `:`
+            <div class="unit-words">${u.all.map(w=>`<div class="word-row"><div><strong>${esc(w.en)}</strong><small class="word-tag">${w.kind}</small></div><span>${esc(w.ar)}</span></div>`).join('')}</div>
+          `}
+        </details>`).join(''):'<div class="empty glass"><div class="empty-ico">🔎</div><h3>مفيش نتائج</h3><p>جرّب كلمة تانية أو معنى مختلف.</p></div>'}
+    </section>`;
+  }
+
+  function speakWord(word){
+    const speech=window.speechSynthesis;
+    if(!word)return;
+    if(!speech||typeof SpeechSynthesisUtterance==='undefined'){
+      toast('النطق الصوتي مش مدعوم في المتصفح ده. جرّب Chrome أو Edge.');
+      return;
+    }
+    speech.cancel();
+    const utterance=new SpeechSynthesisUtterance(word);
+    utterance.lang='en-GB';
+    utterance.rate=.88;
+    utterance.pitch=1;
+    const voices=speech.getVoices?speech.getVoices():[];
+    const voice=voices.find(v=>/^en-GB$/i.test(v.lang||''))||
+      voices.find(v=>/^en-US$/i.test(v.lang||''))||
+      voices.find(v=>/^en/i.test(v.lang||''));
+    if(voice)utterance.voice=voice;
+    utterance.onerror=event=>{
+      if(event.error!=='canceled'&&event.error!=='interrupted')toast('تعذر تشغيل النطق. تأكد من إعدادات الصوت في المتصفح.');
+    };
+    speech.speak(utterance);
+  }
   function renderGrammar(){return `<section class="page">${shellHead('GRAMMAR GUIDE','مراجعة القواعد ✍️','افتح كل وحدة عشان تشوف القاعدة والتكوين والاستخدام وأمثلة مترجمة.')}
     <div class="source-note">المحاور الستة أدناه متوافقة مع خريطة قواعد الوحدات المنشورة للترم الأول 2026/2027. الشرح مبسّط للمذاكرة، والأمثلة التدريبية مكتوبة للتوضيح.</div>
     ${grammarGuides.map(g=>`<details class="grammar-details glass"><summary><span>Unit ${g.unit} — ${esc(g.title)}</span><small class="muted">${esc(g.summary)}</small></summary><div class="grammar-body">${g.parts.map(p=>`<h4>${esc(p[0])}</h4><code>${esc(p[1])}</code><p>${esc(p[2])}</p>`).join('')}</div></details>`).join('')}
@@ -2124,6 +2213,7 @@
   document.addEventListener('click',e=>{
     const nav=e.target.closest('[data-nav]');if(nav){navigate(nav.dataset.nav);return}
     const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action;
+    if(action==='speak-word'){speakWord(b.dataset.word);return}
     if(action==='toggle-theme'){toggleTheme();return}
     if(action==='filter'){selectedFilter=b.dataset.filter;render();return}
     if(action==='start-setup'){startChallenge(setupType,selectedFilter,false);return}
