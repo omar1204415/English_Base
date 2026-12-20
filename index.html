@@ -1503,6 +1503,12 @@
       .topbar,[data-theme="light"] .topbar{background:var(--bg)}
     }
 
+  
+    /* Refresh animation for the active content frame only (no full-page reload). */
+    @keyframes frame-refresh{from{opacity:.78;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    #appContent.frame-refresh{animation:frame-refresh .20s ease both}
+    @media(prefers-reduced-motion:reduce){#appContent.frame-refresh{animation:none}}
+
   </style>
 </head>
 <body>
@@ -1586,6 +1592,68 @@
     [5,'The ability to use digital tools and information is called ____ .','digital literacy','human insight','socializing','erosion','digital literacy معناها الإلمام الرقمي.'],
     [6,'Spending time with friends is a form of ____ .','socializing','troubleshooting','erosion','construction','socializing معناها التواصل أو الاختلاط الاجتماعي.'],
     [6,'The word ____ means a feeling of worry or nervousness.','anxiety','equity','species','shift','anxiety معناها القلق.']
+
+    // ===== بنك إضافي: 60 سؤالًا أصليًا على مفردات الوحدات الست =====
+    [1,"The emergency room was in complete ____ after several patients arrived together.","chaos","shift","rewarding","attention","chaos معناها فوضى، وبتوصف المكان وقت الزحمة والطوارئ."],
+    [1,"Before giving the medicine, the nurse must ____ it carefully.","administer","swallow","grab","collapse","administer medication يعني يعطي الدواء للمريض."],
+    [1,"A person who is hurt in an accident is called a ____ .","victim","paramedic","patient chart","nurse","victim معناها ضحية أو شخص مصاب في حادث."],
+    [1,"Sarah finished her twelve-hour ____ at the hospital.","shift","scope","beep","urgency","shift معناها نوبة أو فترة عمل."],
+    [1,"The monitor made a short ____ to alert the medical team.","beep","groan","moan","clutch","beep هو صوت التنبيه القصير الصادر من الجهاز."],
+    [1,"The patient began to ____ softly because of the pain.","groan","swallow","grab","kick off","groan يعني يئن أو يصدر صوتًا بسبب الألم."],
+    [1,"Although nursing can be exhausting, Sarah finds it ____ .","rewarding","heartbreaking","chaotic","offline","rewarding معناها مُرضٍ ويعطي إحساسًا بالإنجاز."],
+    [1,"The doctor paid close ____ to the patient's condition.","attention","rollercoaster","forehead","stitch","attention معناها اهتمام أو عناية."],
+    [1,"When the emergency alarm rang, the team had to ____ immediately.","spring into action","go the extra mile","no pain, no gain","teamwork makes the dream work","spring into action يعني يبدأ التحرك بسرعة فورًا."],
+    [1,"After the fall, the patient briefly lost ____ .","consciousness","urgency","scope","rollercoaster","consciousness معناها الوعي."],
+    [2,"A family that rules a country for many generations may be called a ____ .","dynasty","lever","driver","ramp","dynasty معناها سلالة أو أسرة حاكمة."],
+    [2,"Early inventions helped ____ for modern machines.","lay the groundwork","take the heat","face the music","hang out","lay the groundwork معناها يضع الأساس أو يمهّد لشيء."],
+    [2,"Ancient builders used ____ to move heavy stones.","levers","hormones","species","foreheads","levers هي الروافع، وهي من الآلات البسيطة."],
+    [2,"Workers used ____ to move equipment up a slope.","ramps","drivers","dynasties","forecasts","ramps معناها منحدرات أو أسطح مائلة."],
+    [2,"When a computer develops a fault, a technician may ____ to find and fix it.","troubleshoot","socialize","administer","thrive","troubleshoot يعني يفحص المشكلة التقنية ويحاول حلها."],
+    [2,"A device that is not connected to a network is ____ .","offline","machine-driven","crystal-clear","heartbreaking","offline معناها غير متصل بالشبكة."],
+    [2,"A digital picture of an object showing its length, width and height is a ____ .","3D model","solar energy","soft skill","heat wave","3D model يعني نموذج ثلاثي الأبعاد."],
+    [2,"Energy produced from sunlight is called ____ .","solar energy","digital literacy","human insight","remote work","solar energy معناها الطاقة الشمسية."],
+    [2,"A factory system operated mainly by machines can be described as ____ .","machine-driven","eco-friendly","well-being","large-scale","machine-driven معناها قائم أو مُدار بالآلات."],
+    [2,"Computer ____ help the operating system communicate with connected hardware.","drivers","ramps","dynasties","victims","drivers هنا معناها برامج تشغيل الأجهزة."],
+    [3,"A person who studies and predicts the weather is a ____ .","meteorologist","paramedic","collaborator","victim","meteorologist معناها خبير أرصاد جوية."],
+    [3,"The weather ____ says it may rain tomorrow.","forecast","migration","equity","expansion","forecast معناها توقعات الطقس."],
+    [3,"A period of unusually hot weather is called a ____ .","heat wave","cold front","solar panel","species","heat wave معناها موجة حر."],
+    [3,"Learning to live with the effects of climate change is called ____ .","adaptation","mitigation","migration","erosion","adaptation معناها التكيف مع الظروف أو الآثار الجديدة."],
+    [3,"Reducing the causes of climate change is known as ____ .","mitigation","adaptation","expansion","consciousness","mitigation معناها التخفيف من حدة الأثر أو أسبابه."],
+    [3,"Communities with fewer resources and less power may be described as ____ .","marginalized communities","coastal cities","marine species","medical teams","marginalized communities معناها مجتمعات مهمشة."],
+    [3,"Fairness in sharing opportunities and responsibilities is called ____ .","equity","chaos","urgency","phenomenon","equity معناها الإنصاف أو العدالة."],
+    [3,"The desert sun was so ____ that people avoided going outside at midday.","scorching","vivid","fragile","dull","scorching معناها شديد الحرارة أو حارق."],
+    [3,"The movement of people from one place to another is called ____ .","migration","adaptation","mitigation","erosion","migration معناها الهجرة."],
+    [3,"Poor coastal communities often ____ the brunt of severe storms.","bear","make","do","give","bear the brunt معناها يتحمل الجزء الأكبر من الضرر."],
+    [4,"The artist used ____ colours to show the beauty of the coral reef.","vivid","fragile","hazardous","dull","vivid معناها زاهٍ أو قوي وواضح اللون."],
+    [4,"Coral reefs are ____ and can be damaged easily.","fragile","magnificent","dedicated","scorching","fragile معناها هش أو سهل التلف."],
+    [4,"The gradual wearing away of rocks by water or wind is called ____ .","erosion","conservation","collaboration","anxiety","erosion معناها التعرية."],
+    [4,"Marine plants and animals can ____ when their environment is healthy.","thrive","disrupt","struggle","collapse","thrive معناها يزدهر أو ينمو بشكل جيد."],
+    [4,"Some corals become ____ and lose their colour under stress.","bleached","entangled","vivid","dedicated","bleached معناها مبيض أو فاقد للونه."],
+    [4,"A group of living things of the same kind is a ____ .","species","dynasty","shift","phenomenon","species معناها نوع من الكائنات الحية."],
+    [4,"The sea turtle became ____ in an abandoned fishing net.","entangled","magnificent","crystal-clear","non-invasive","entangled معناها متشابك أو عالق في شيء."],
+    [4,"Chemicals can make the water ____ for sea animals.","hazardous","vivid","rewarding","well-behaved","hazardous معناها خطير أو ينطوي على مخاطر."],
+    [4,"Protecting oceans, coral reefs and sea animals is called ____ .","conservation","erosion","expansion","socializing","conservation معناها الحفاظ على البيئة والكائنات."],
+    [4,"Hotels that reduce waste and protect nature support ____ tourism.","eco-friendly","machine-driven","heartbreaking","repetitive","eco-friendly معناها صديق للبيئة."],
+    [5,"Machines are useful for doing ____ tasks that need to be repeated many times.","repetitive","vivid","mortifying","fragile","repetitive معناها متكرر."],
+    [5,"Being able to use digital tools and understand online information is ____ .","digital literacy","emotional intelligence","human insight","remote work","digital literacy معناها الإلمام الرقمي."],
+    [5,"Communication, teamwork and problem-solving are examples of ____ .","soft skills","greenhouse gas emissions","compound adjectives","marine species","soft skills معناها المهارات الشخصية أو الناعمة."],
+    [5,"Understanding and managing feelings is part of ____ .","emotional intelligence","digital literacy","critical thinking","construction","emotional intelligence معناها الذكاء العاطفي."],
+    [5,"Working together to achieve a shared goal is called ____ .","collaboration","migration","erosion","consciousness","collaboration معناها التعاون."],
+    [5,"A growth ____ helps people learn from mistakes and challenges.","mindset","forecast","dynasty","shift","mindset معناها العقلية أو طريقة التفكير."],
+    [5,"To remain informed and more prepared than competitors means to ____ .","stay ahead of the curve","hang out","spring into action","take the heat","stay ahead of the curve معناها يظل متقدمًا ومواكبًا للتطور."],
+    [5,"The ability to understand people and situations deeply can be called ____ .","human insight","solar energy","digital transformation","remote work","human insight معناها الفهم أو البصيرة الإنسانية."],
+    [5,"Doing your job from home instead of the office is an example of ____ .","remote work","construction","socializing","conservation","remote work معناها العمل عن بُعد."],
+    [5,"Studying evidence carefully before making a decision is ____ .","critical thinking","emotional intelligence","digital literacy","soft skills","critical thinking معناها التفكير النقدي."],
+    [6,"Forgetting someone's name in front of a large group can be a ____ moment.","mortifying","magnificent","rewarding","vivid","mortifying معناها محرج جدًا."],
+    [6,"He is rather ____ and often drops things by accident.","clumsy","unaware","dedicated","pessimistic","clumsy معناها أخرق أو غير متناسق الحركة."],
+    [6,"The manager congratulated Salma on her ____ to team leader.","promotion","disaster","compromise","anxiety","promotion معناها ترقية."],
+    [6,"The lecture was so ____ that several students nearly fell asleep.","dull","vivid","magnificent","rewarding","dull معناها ممل أو غير مشوق."],
+    [6,"The flood was a serious ____ for the small village.","disaster","promotion","compromise","hormone","disaster معناها كارثة."],
+    [6,"He was completely ____ of the change in the meeting time.","unaware","clumsy","mortifying","superficially","unaware معناها غير مدرك أو غير منتبه."],
+    [6,"After discussing the problem, both friends reached a ____ .","compromise","disaster","promotion","depression","compromise معناها حل وسط أو تسوية."],
+    [6,"Spending time and talking with friends is a form of ____ .","socializing","mitigation","troubleshooting","erosion","socializing معناها التواصل أو الاختلاط الاجتماعي."],
+    [6,"Feeling nervous and worried before meeting new people may be ____ .","anxiety","equity","conservation","consciousness","anxiety معناها القلق."],
+    [6,"Exercise, friendship and rest can support a person's ____ .","well-being","dynasty","forecast","shift","well-being معناها الصحة والرفاهية العامة."],
   ];
 
   // [الموضوع، السؤال، الصح، غلط1، غلط2، غلط3، الشرح، رقم الوحدة]
@@ -1799,7 +1867,7 @@
   </section>`}
   function renderSetup(){const type=setupType,fs=type==='vocab'?filters:grammarFilters,pool=getPool(type,selectedFilter),count=pool.length;return `<section class="page">${shellHead(type==='vocab'?'VOCABULARY ARENA':'GRAMMAR ARENA',type==='vocab'?'جهّز تحدي الكلمات':'جهّز تحدي القواعد',type==='vocab'?'اختار الوحدة أو المراجعة اللي عايز تذاكرها.':'اختار موضوع الجرامر أو المراجعة اللي عايز تختبر نفسك فيها.')}
       <div class="filter-panel glass"><h3 class="filter-title">${type==='vocab'?'فلترة الكلمات':'فلترة القواعد'}</h3><div class="chips">${fs.map(f=>`<button class="chip ${selectedFilter===f.id?'active':''}" data-action="filter" data-filter="${esc(f.id)}">${esc(f.label)}</button>`).join('')}</div><div class="filter-foot"><div><b>${count}</b> <span class="muted">سؤال متاح في الاختيار الحالي</span><div class="muted" style="font-size:12px;margin-top:5px">الجولة تحتاج 8 أسئلة مختلفة.</div></div><button class="btn" data-action="start-setup" ${count<8?'disabled':''}>ابدأ الجولة ⚔️</button></div></div>
-      <div class="source-note">${type==='vocab'?'الأسئلة بتتولد من مفردات وتعبيرات قائمة البيانات، بنوعي السؤال: معنى الكلمة أو الكلمة الإنجليزية للمعنى.':'الأسئلة أصلية للتدريب على القواعد الموضحة في صفحة القواعد، وليست منسوبة لامتحان رسمي.'}</div>
+      <div class="source-note">${type==='vocab'?'الأسئلة بتتولد من مفردات وتعبيرات قائمة البيانات، بنوعي السؤال: معنى الكلمة أو الكلمة الإنجليزية للمعنى، ومعاها بنك كبير من أسئلة السياق الأصلية على كلمات الوحدات.':'الأسئلة أصلية للتدريب على القواعد الموضحة في صفحة القواعد، وليست منسوبة لامتحان رسمي.'}</div>
       <button class="btn secondary" data-nav="home">رجوع للرئيسية</button></section>`}
   function renderChallenge(){if(!challenge)return renderHome();if(challenge.phase==='complete')return renderComplete();const q=challenge.questions[challenge.index],opts=challenge.options;const pct=(challenge.index/challenge.questions.length)*100;const isWrong=challenge.phase==='wrong',isCorrect=challenge.phase==='correct';return `<section class="page question-shell">
       <div class="challenge-top"><button class="btn secondary" data-nav="home">✕ خروج</button><div class="counter">السؤال ${challenge.index+1} من ${challenge.questions.length}</div><div class="counter">🔥 Combo ${challenge.combo}</div></div><div class="quiz-progress"><div style="width:${pct}%"></div></div>
@@ -1817,7 +1885,7 @@
     <div class="source-note" style="margin-top:18px">الترم الأول يتضمن أيضًا Start Smart وReview 1 وReview 2 ورواية <b>The Count of Monte Cristo</b> بحسب فهرس الكتاب. اللعبة هنا مركزة على مفردات وقواعد الوحدات الست، ولا تتضمن أسئلة الرواية حاليًا.</div></section>`}
   function renderMistakes(){const list=progress.mistakes;if(!list.length)return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩','كل سؤال غلطت فيه بيتحفظ هنا، ولما تجاوبه صح بيتشال تلقائيًا.') }<div class="empty glass"><div class="empty-ico">🎉</div><h3>بنك الأخطاء فاضي!</h3><p>مفيش أسئلة محتاجة مراجعة دلوقتي. حافظ على مستواك!</p><button class="btn" data-nav="setup-vocab">ابدأ تحدي جديد</button></div></section>`;return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩',`عندك ${list.length} سؤال محتاج مراجعة. الإجابة الصحيحة عليه هتشيله من البنك.`)}<div class="filter-panel glass"><div class="filter-foot" style="border:0;padding:0;margin:0"><div><b>${list.length}</b> <span class="muted">سؤال محفوظ</span></div><button class="btn" data-action="start-errors">ابدأ تحدي الأخطاء 🎯</button></div></div>${list.map(q=>`<article class="mistake-card glass"><h4>${q.prompt}</h4><p>الإجابة الصحيحة: <b>${esc(q.correct)}</b></p><div class="mistake-meta"><span>${esc(unitById(q.unit)?.title||'سؤال محفوظ')} · ${esc(q.topic||'')}</span><span>${esc(q.type==='grammar'?'Grammar':'Vocabulary')}</span></div></article>`).join('')}</section>`}
   function renderSources(){const sources=[['فهرس كتاب English Secondary للصف الثالث الثانوي — سهل','عرض ترتيب وحدات الترم الأول والثاني والدروس والرواية.','https://sahl.io/eg/book/1430/ثالث-ثانوي/English'],['Unit 1 — Inside the World of Care','مفردات أولية وقاعدة Present Perfect ومصطلحات الطوارئ.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-1-inside-the-world-of-care/'],['Unit 2 — The Power of Machines','قاعدة Reported Speech وأمثلة مفردات من تدريبات الوحدة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-2-the-power-of-machines/'],['Unit 3 — Protect Nature, Protect Future','مفردات العدالة المناخية وقاعدة Modal Verbs.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-3-protect-nature-protect-future/'],['Unit 4 — Marine Life','مفردات الحياة البحرية والصفات المركبة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-4-marine-life/'],['Unit 5 — From Muscles to Mindset','مفردات مهارات المستقبل وقاعدة Causative Have/Get.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-5-from-muscles-to-mindset/'],['Unit 6 — Let’s Hang Out!','مفردات التواصل الاجتماعي وقاعدة Reported Questions.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-6-lets-hang-out/'],['كتاب الوزارة — رابط الترم الأول المذكور في المواصفات','الرابط الرسمي المُشار إليه لكتاب الطالب؛ لم تنجح أداة التصفح في فتحه أثناء إعداد النسخة.','https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf']];return `<section class="page">${shellHead('CONTENT REFERENCES','مصادر المحتوى 🔎','المراجع اللي اتبني عليها ترتيب الوحدات وقوائم الكلمات والقواعد.') }<div class="source-note">تنبيه للشفافية: فهرس الوحدات والقواعد تم التحقق منه عبر مصادر تعليمية تعرض طبعة 2026/2027. رابط PDF لكتاب الوزارة لم يكن قابلًا للفتح من أداة التصفح وقت إعداد الملف؛ لذلك لم أزعم استخراج كل مفردات الكتاب الرسمي. القائمة الحالية أولية وتحتاج مطابقة نهائية بالكتاب أو صور الصفحات.</div><div class="source-list">${sources.map(s=>`<a class="source-link" href="${esc(s[2])}" target="_blank" rel="noopener"><span><b>${esc(s[0])}</b><br><small>${esc(s[1])}</small></span><span>↗</span></a>`).join('')}</div></section>`}
-  function render(){updateHeader();applyTheme();document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view||((view==='setup'&&b.dataset.nav==='setup-'+setupType))));let html='';if(view==='home')html=renderHome();else if(view==='setup-vocab'||view==='setup-grammar'){setupType=view==='setup-vocab'?'vocab':'grammar';html=renderSetup()}else if(view==='challenge')html=renderChallenge();else if(view==='words')html=renderWords();else if(view==='grammar')html=renderGrammar();else if(view==='mistakes')html=renderMistakes();else if(view==='sources')html=renderSources();appContent.innerHTML=html;updateHeader()}
+  function render(){updateHeader();applyTheme();document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view||((view==='setup'&&b.dataset.nav==='setup-'+setupType))));let html='';if(view==='home')html=renderHome();else if(view==='setup-vocab'||view==='setup-grammar'){setupType=view==='setup-vocab'?'vocab':'grammar';html=renderSetup()}else if(view==='challenge')html=renderChallenge();else if(view==='words')html=renderWords();else if(view==='grammar')html=renderGrammar();else if(view==='mistakes')html=renderMistakes();else if(view==='sources')html=renderSources();appContent.classList.remove('frame-refresh');appContent.innerHTML=html;void appContent.offsetWidth;appContent.classList.add('frame-refresh');updateHeader()}
 
   // ---------- أحداث الواجهة ----------
   document.addEventListener('click',e=>{
