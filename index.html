@@ -670,6 +670,93 @@
       .topbar{background:var(--bg)}
     }
 
+  
+    /* ===== Signature palette: petrol + muted champagne gold ===== */
+    :root{
+      --gold:#a9854f;
+      --gold-light:#c2a575;
+      --gold-wash:rgba(169,133,79,.13);
+      --purple:#8c9e9c;
+      --purple2:#718c89;
+    }
+    [data-theme="dark"]{
+      --gold:#c9ad78;
+      --gold-light:#ddc594;
+      --gold-wash:rgba(201,173,120,.15);
+      --purple:#a2b6b0;
+      --purple2:#89a59d;
+    }
+
+    /* Keep petrol as the main identity color */
+    .hero{background:linear-gradient(115deg,#315e61 0%,#3d7070 100%)}
+    [data-theme="dark"] .hero{background:linear-gradient(115deg,#24494d 0%,#2e5958 100%)}
+    .brand-mark{background:#315e61}
+    [data-theme="dark"] .brand-mark{background:#47797a}
+    .btn{background:#315e61;color:#fff}
+    .btn:hover{background:#274f52}
+    [data-theme="dark"] .btn{background:#47797a;color:#f4f7f4}
+    [data-theme="dark"] .btn:hover{background:#568b89}
+
+    /* Gold carries progress, achievement and small highlights */
+    .level-ring{background:conic-gradient(var(--gold) var(--progress),var(--surface2) 0)}
+    .mini-xp-track span{background:var(--gold)}
+    .progress-fill{background:var(--gold-light);box-shadow:none}
+    .eyebrow,.xp-float{color:var(--gold)}
+    .section-title h3:after{background:var(--gold);opacity:.9}
+    .level-widget{border-color:rgba(169,133,79,.28)}
+    .nav-btn.active{
+      background:var(--gold-wash);
+      border-color:rgba(169,133,79,.30);
+      box-shadow:inset -3px 0 var(--gold);
+      color:var(--text);
+    }
+    [data-theme="dark"] .nav-btn.active{
+      border-color:rgba(201,173,120,.30);
+    }
+    .chip.active,.chip:hover{
+      border-color:var(--gold);
+      background:var(--gold-wash);
+      color:var(--text);
+    }
+    .challenge-card.vocab{border-right-color:var(--gold)}
+    .stat-ico{border-color:rgba(169,133,79,.22)}
+    .option .option-no{
+      background:var(--gold-wash);
+      color:var(--gold);
+    }
+    .option:hover:not(:disabled){
+      border-color:var(--gold);
+      background:var(--gold-wash);
+    }
+
+    /* A consistent gold streak badge, not a separate orange/yellow color */
+    .streak-pill{
+      background:var(--gold-wash);
+      border-color:rgba(169,133,79,.34);
+    }
+    .streak-flame{background:rgba(169,133,79,.17)}
+    .streak-copy b{color:var(--text)}
+    .streak-copy small{color:var(--muted)}
+    [data-theme="dark"] .streak-pill{
+      background:var(--gold-wash);
+      border-color:rgba(201,173,120,.34);
+    }
+    [data-theme="dark"] .streak-flame{background:rgba(201,173,120,.18)}
+
+    /* Success remains sage; errors remain muted rose */
+    .btn.teal{background:#648b7c;color:#fff}
+    .btn.teal:hover{background:#527968}
+    [data-theme="dark"] .btn.teal{background:#638f80;color:#f4f7f4}
+    .option.correct{border-color:var(--green);background:rgba(84,138,117,.10)}
+    .option.wrong{border-color:var(--red);background:rgba(184,117,120,.10)}
+    .feedback.good{background:rgba(84,138,117,.10);border-color:rgba(84,138,117,.25)}
+    .feedback.bad{background:rgba(184,117,120,.10);border-color:rgba(184,117,120,.25)}
+
+    @media(max-width:760px){
+      .sidebar{background:var(--surface);border-top:1px solid var(--line)}
+      .topbar{background:var(--bg)}
+    }
+
   </style>
 </head>
 <body>
