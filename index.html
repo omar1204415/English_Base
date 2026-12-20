@@ -757,6 +757,151 @@
       .topbar{background:var(--bg)}
     }
 
+  
+    /* ===== New direction: champagne gold + warm charcoal + ivory (no petrol/teal) ===== */
+    :root{
+      --bg:#eeeae3;
+      --bg2:#e8e2d9;
+      --surface:#faf7f1;
+      --surface2:#e9e2d8;
+      --line:#d8cec0;
+      --text:#332e29;
+      --muted:#7c7268;
+      --purple:#93808d;
+      --purple2:#806b79;
+      --teal:#8d796f;
+      --pink:#aa8791;
+      --yellow:#b18a4f;
+      --green:#64866f;
+      --red:#b66e6c;
+      --gold:#b18a4f;
+      --gold-light:#c7a96f;
+      --gold-wash:rgba(177,138,79,.14);
+      --shadow:0 9px 24px rgba(64,49,35,.08);
+    }
+    [data-theme="dark"]{
+      --bg:#191715;
+      --bg2:#211e1a;
+      --surface:#28231f;
+      --surface2:#332d27;
+      --line:#4a4035;
+      --text:#f1ece4;
+      --muted:#b5a99b;
+      --purple:#b39ca8;
+      --purple2:#a58b98;
+      --teal:#b49a8d;
+      --pink:#c49ca7;
+      --yellow:#d0b079;
+      --green:#8caf92;
+      --red:#d18b84;
+      --gold:#d0b079;
+      --gold-light:#dfc38e;
+      --gold-wash:rgba(208,176,121,.15);
+      --shadow:0 11px 28px rgba(0,0,0,.25);
+    }
+
+    body{background:var(--bg);color:var(--text)}
+    .ambient{background:linear-gradient(145deg,var(--bg),var(--bg2))}
+    .ambient .blob{display:none}
+    .sidebar{background:var(--surface);border-left:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+    .topbar{background:var(--bg);border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+    .glass,.filter-panel,.question-card,.stat-card,.best-card,.unit-details,.grammar-details,
+    .mistake-card,.complete,.empty{
+      background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+      backdrop-filter:none;-webkit-backdrop-filter:none;
+    }
+    .source-note,.source-link,.option,.chip,.btn.secondary,.mini-note,.toast{
+      background:var(--surface2);border-color:var(--line);
+    }
+
+    /* Warm charcoal feature panel */
+    .hero{background:linear-gradient(115deg,#39312b 0%,#51443a 100%);border:1px solid rgba(255,255,255,.09);box-shadow:var(--shadow)}
+    [data-theme="dark"] .hero{background:linear-gradient(115deg,#302923 0%,#43372d 100%)}
+    .hero:after{opacity:.13}
+    .hero-emblem{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);box-shadow:none;transform:none}
+    .hero .level-tag{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.13)}
+    .progress-track{background:rgba(255,255,255,.17)}
+    .progress-fill{background:var(--gold-light);box-shadow:none}
+
+    /* Gold is the main accent: XP, level, streak and selected states */
+    .level-widget{background:var(--surface);border:1px solid rgba(177,138,79,.32);box-shadow:0 3px 10px rgba(55,43,30,.04)}
+    .level-ring{background:conic-gradient(var(--gold) var(--progress),var(--surface2) 0);box-shadow:none}
+    .level-ring:before{background:var(--surface)}
+    .level-ring span{color:var(--text)}
+    .level-meta-line b{color:var(--text)}
+    .level-meta-line small{color:var(--muted)}
+    .mini-xp-track{background:var(--surface2)}
+    .mini-xp-track span{background:var(--gold)}
+    .streak-pill{background:var(--gold-wash);border:1px solid rgba(177,138,79,.34)}
+    .streak-flame{background:rgba(177,138,79,.18)}
+    .streak-copy b{color:var(--text)}
+    .streak-copy small{color:var(--muted)}
+
+    /* Brand and navigation */
+    .brand-mark{background:#80643d;box-shadow:none}
+    [data-theme="dark"] .brand-mark{background:#9d7c48}
+    .nav-btn.active{
+      background:var(--gold-wash);border-color:rgba(177,138,79,.30);
+      box-shadow:inset -3px 0 var(--gold);color:var(--text);
+    }
+    .nav-btn:hover{background:var(--surface2);transform:none}
+    .eyebrow,.question-label{color:var(--gold)}
+    .section-title h3:after{background:var(--gold);opacity:.9}
+
+    /* Secondary cards use a restrained dusty-mauve accent */
+    .challenge-card.vocab,.challenge-card.grammar{background:var(--surface);border:1px solid var(--line)}
+    .challenge-card.vocab{border-right:3px solid var(--gold)}
+    .challenge-card.grammar{border-right:3px solid var(--purple)}
+    .challenge-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line)}
+    .challenge-icon,.stat-ico{background:var(--surface2);border:1px solid var(--line)}
+    .btn{background:#9a7844;color:#fffaf2;box-shadow:none;border-radius:12px}
+    .btn:hover{background:#83643a;filter:none;transform:translateY(-1px)}
+    [data-theme="dark"] .btn{background:#b18a4f;color:#241d15}
+    [data-theme="dark"] .btn:hover{background:#c39a59}
+    .btn.teal{background:#806b79;color:#fff}
+    .btn.teal:hover{background:#6d5967}
+    [data-theme="dark"] .btn.teal{background:#927986;color:#fff}
+    .btn.secondary{color:var(--text);box-shadow:none}
+    .btn.secondary:hover{background:var(--surface)}
+    .btn.danger{background:#a65f5e;color:#fff}
+
+    /* Quiz controls and feedback */
+    .chip{color:var(--muted)}
+    .chip.active,.chip:hover{color:var(--text);border-color:var(--gold);background:var(--gold-wash)}
+    .quiz-progress{background:var(--surface2)}
+    .quiz-progress div{background:var(--gold)}
+    .option{color:var(--text)}
+    .option .option-no{background:var(--gold-wash);color:var(--gold)}
+    .option:hover:not(:disabled){border-color:var(--gold);background:var(--gold-wash)}
+    .option.correct{border-color:var(--green);background:rgba(100,134,111,.11)}
+    .option.wrong{border-color:var(--red);background:rgba(182,110,108,.11)}
+    .feedback.good{background:rgba(100,134,111,.10);border-color:rgba(100,134,111,.25)}
+    .feedback.bad{background:rgba(182,110,108,.10);border-color:rgba(182,110,108,.25)}
+    .xp-float{color:var(--gold)}
+    .search{background:var(--surface);color:var(--text);border-color:var(--line)}
+    .search::placeholder{color:var(--muted)}
+    .unit-details summary:hover,.grammar-details summary:hover{background:var(--surface2)}
+    .unit-details summary:after,.grammar-details summary:after{color:var(--gold)}
+    .word-row{border-top-color:var(--line)}
+    .source-link{color:var(--text)}
+    .source-link:hover{border-color:var(--gold)}
+    .toast{color:var(--text)}
+
+    /* Remove every leftover petrol/teal treatment from earlier experiments */
+    .nav-btn.active{box-shadow:inset -3px 0 var(--gold)}
+    .eyebrow,.question-label{color:var(--gold)}
+    .progress-fill{background:var(--gold-light)}
+    .mini-xp-track span{background:var(--gold)}
+    .level-ring{background:conic-gradient(var(--gold) var(--progress),var(--surface2) 0)}
+    .btn.teal{background:#806b79;color:#fff}
+    [data-theme="dark"] .btn.teal{background:#927986;color:#fff}
+    .tag,.word-tag{color:var(--gold);border-color:rgba(177,138,79,.28)}
+    .example em{color:var(--gold)}
+    @media(max-width:760px){
+      .sidebar{background:var(--surface);border-top:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+      .topbar{background:var(--bg)}
+    }
+
   </style>
 </head>
 <body>
