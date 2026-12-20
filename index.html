@@ -477,6 +477,21 @@
       .topbar{background:var(--bg)}
     }
 
+  
+    /* Explicit light-theme overrides so no old white/purple surfaces leak through */
+    [data-theme="light"] .sidebar{background:var(--surface);border-left-color:var(--line)}
+    [data-theme="light"] .topbar{background:var(--bg);border-bottom-color:var(--line)}
+    [data-theme="light"] .hero{background:linear-gradient(115deg,#405968 0%,#4b6570 100%)}
+    [data-theme="light"] .streak-pill{background:#eee7dc;border-color:#dfd1bc}
+    [data-theme="light"] .streak-flame{background:#e6d8c3}
+    [data-theme="light"] .streak-copy b{color:#795c39}
+    [data-theme="light"] .streak-copy small{color:#897965}
+    [data-theme="light"] .nav-btn.active{background:rgba(82,111,129,.12);border-color:rgba(82,111,129,.20);color:var(--text)}
+    @media(max-width:760px){
+      [data-theme="light"] .sidebar{background:var(--surface);border-top-color:var(--line)}
+      [data-theme="light"] .topbar{background:var(--bg)}
+    }
+
   </style>
 </head>
 <body>
