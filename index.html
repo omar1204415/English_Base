@@ -1051,6 +1051,207 @@
       .topbar{background:var(--bg)}
     }
 
+  
+    /* ===== Final theme fix: Gold & Royal Purple =====
+       One authoritative palette overrides earlier experiments.
+       Light mode uses warm ivory/lavender surfaces, never pure white. */
+
+    :root{
+      color-scheme:light;
+      --bg:#e9e2d9;
+      --bg2:#e3dad3;
+      --surface:#f1ebe4;
+      --surface2:#e7dde6;
+      --line:#d5c8d7;
+      --text:#332638;
+      --muted:#766a79;
+      --purple:#775b83;
+      --purple2:#5f456b;
+      --teal:#8d718d;
+      --pink:#ac899e;
+      --yellow:#b58b4e;
+      --green:#66846b;
+      --red:#b56e74;
+      --gold:#b58b4e;
+      --gold-light:#c9a76d;
+      --gold-wash:rgba(181,139,78,.14);
+      --shadow:0 9px 24px rgba(57,39,59,.075);
+      --radius:18px;
+    }
+    [data-theme="light"]{
+      color-scheme:light;
+      --bg:#e9e2d9;
+      --bg2:#e3dad3;
+      --surface:#f1ebe4;
+      --surface2:#e7dde6;
+      --line:#d5c8d7;
+      --text:#332638;
+      --muted:#766a79;
+      --purple:#775b83;
+      --purple2:#5f456b;
+      --teal:#8d718d;
+      --pink:#ac899e;
+      --yellow:#b58b4e;
+      --green:#66846b;
+      --red:#b56e74;
+      --gold:#b58b4e;
+      --gold-light:#c9a76d;
+      --gold-wash:rgba(181,139,78,.14);
+      --shadow:0 9px 24px rgba(57,39,59,.075);
+    }
+    [data-theme="dark"]{
+      color-scheme:dark;
+      --bg:#1b1722;
+      --bg2:#231c2b;
+      --surface:#2b2334;
+      --surface2:#382d42;
+      --line:#4b3d55;
+      --text:#f2edf2;
+      --muted:#b9aebd;
+      --purple:#b49abc;
+      --purple2:#a182aa;
+      --teal:#b39caf;
+      --pink:#c29bb3;
+      --yellow:#d5b477;
+      --green:#8fb59a;
+      --red:#d28d91;
+      --gold:#d5b477;
+      --gold-light:#e1c68f;
+      --gold-wash:rgba(213,180,119,.16);
+      --shadow:0 11px 28px rgba(0,0,0,.25);
+    }
+
+    html,body{background:var(--bg);color:var(--text)}
+    body{background-color:var(--bg)}
+    .ambient{background:linear-gradient(135deg,var(--bg),var(--bg2))}
+    .ambient .blob{display:none}
+
+    /* Explicitly neutralize old white sidebar/header declarations */
+    .sidebar,[data-theme="light"] .sidebar{
+      background:var(--surface);
+      border-color:var(--line);
+      backdrop-filter:none;-webkit-backdrop-filter:none;
+    }
+    .topbar,[data-theme="light"] .topbar{
+      background:var(--bg);
+      border-bottom:1px solid var(--line);
+      backdrop-filter:none;-webkit-backdrop-filter:none;
+    }
+    .glass,.filter-panel,.question-card,.stat-card,.best-card,.unit-details,
+    .grammar-details,.mistake-card,.complete,.empty{
+      background:var(--surface);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      backdrop-filter:none;-webkit-backdrop-filter:none;
+    }
+    .source-note,.source-link,.option,.chip,.btn.secondary,.mini-note,.toast{
+      background:var(--surface2);
+      border-color:var(--line);
+      color:var(--text);
+    }
+
+    /* Hero stays rich purple in both themes, with legible white copy */
+    .hero,[data-theme="light"] .hero{
+      color:#fff;
+      background:linear-gradient(118deg,#49384f 0%,#5a4261 58%,#684c67 100%);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:var(--shadow);
+    }
+    [data-theme="dark"] .hero{
+      color:#fff;
+      background:linear-gradient(118deg,#30243a 0%,#45324f 58%,#54384f 100%);
+    }
+    .hero h2,.hero .hero-score strong,.hero .level-tag,.hero .progress-label{color:#fff}
+    .hero p,.hero .hero-score span{color:rgba(255,255,255,.78)}
+    .hero:after{opacity:.14}
+    .hero-emblem{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);box-shadow:none;transform:none}
+    .hero .level-tag{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.14)}
+    .progress-track{background:rgba(255,255,255,.17)}
+    .progress-fill{background:var(--gold-light);box-shadow:none}
+
+    /* XP and streak */
+    .level-widget{background:var(--surface);border:1px solid rgba(181,139,78,.34);box-shadow:0 3px 10px rgba(57,39,59,.04)}
+    [data-theme="dark"] .level-widget{border-color:rgba(213,180,119,.34)}
+    .level-ring{background:conic-gradient(var(--gold) var(--progress),var(--surface2) 0);box-shadow:none}
+    .level-ring:before{background:var(--surface)}
+    .level-ring span,.level-meta-line b{color:var(--text)}
+    .level-meta-line small,.streak-copy small{color:var(--muted)}
+    .mini-xp-track{background:var(--surface2)}
+    .mini-xp-track span{background:var(--gold)}
+    .streak-pill,[data-theme="light"] .streak-pill{
+      background:var(--gold-wash);
+      border:1px solid rgba(181,139,78,.36);
+    }
+    [data-theme="dark"] .streak-pill{border-color:rgba(213,180,119,.36)}
+    .streak-flame{background:rgba(181,139,78,.18)}
+    [data-theme="dark"] .streak-flame{background:rgba(213,180,119,.18)}
+    .streak-copy b{color:var(--text)}
+
+    /* Brand, navigation, actions */
+    .brand-mark{background:var(--purple2);box-shadow:none}
+    .nav-btn{color:var(--muted)}
+    .nav-btn.active,[data-theme="light"] .nav-btn.active{
+      background:var(--gold-wash);
+      border-color:rgba(181,139,78,.32);
+      box-shadow:inset -3px 0 var(--gold);
+      color:var(--text);
+    }
+    [data-theme="dark"] .nav-btn.active{border-color:rgba(213,180,119,.32)}
+    .nav-btn:hover{background:var(--surface2);transform:none}
+    .eyebrow,.question-label{color:var(--purple2)}
+    [data-theme="dark"] .eyebrow,[data-theme="dark"] .question-label{color:var(--purple)}
+    .section-title h3:after{background:var(--gold);opacity:.9}
+    .challenge-card.vocab,.challenge-card.grammar{background:var(--surface);border:1px solid var(--line)}
+    .challenge-card.vocab{border-right:3px solid var(--gold)}
+    .challenge-card.grammar{border-right:3px solid var(--purple)}
+    .challenge-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line)}
+    .challenge-icon,.stat-ico{background:var(--surface2);border:1px solid var(--line)}
+    .btn{background:var(--purple2);color:#fff;box-shadow:none;border-radius:12px}
+    .btn:hover{background:#50395b;filter:none;transform:translateY(-1px)}
+    [data-theme="dark"] .btn{background:#8a6a91;color:#fff}
+    [data-theme="dark"] .btn:hover{background:#9b7aa1}
+    .btn.teal{background:#8b718e;color:#fff}
+    .btn.teal:hover{background:#755d79}
+    [data-theme="dark"] .btn.teal{background:#987ca0;color:#fff}
+    .btn.secondary{color:var(--text);box-shadow:none}
+    .btn.secondary:hover{background:var(--surface)}
+    .btn.danger{background:#a65f6b;color:#fff}
+
+    /* Inputs, chips and quiz states */
+    .chip{color:var(--muted)}
+    .chip.active,.chip:hover{color:var(--text);border-color:var(--gold);background:var(--gold-wash)}
+    .quiz-progress{background:var(--surface2)}
+    .quiz-progress div{background:var(--gold)}
+    .option{color:var(--text)}
+    .option .option-no{background:var(--gold-wash);color:var(--gold)}
+    .option:hover:not(:disabled){border-color:var(--gold);background:var(--gold-wash)}
+    .option.correct{border-color:var(--green);background:rgba(102,132,107,.11)}
+    .option.wrong{border-color:var(--red);background:rgba(181,110,116,.11)}
+    .feedback.good{background:rgba(102,132,107,.10);border-color:rgba(102,132,107,.25)}
+    .feedback.bad{background:rgba(181,110,116,.10);border-color:rgba(181,110,116,.25)}
+    .xp-float{color:var(--gold)}
+    .search{background:var(--surface);color:var(--text);border-color:var(--line)}
+    .search::placeholder{color:var(--muted)}
+    .unit-details summary:hover,.grammar-details summary:hover{background:var(--surface2)}
+    .unit-details summary:after,.grammar-details summary:after{color:var(--gold)}
+    .word-row{border-top-color:var(--line)}
+    .word-tag,.tag{color:var(--gold);border-color:rgba(181,139,78,.30)}
+    .example em{color:var(--gold)}
+    .source-link{color:var(--text)}
+    .source-link:hover{border-color:var(--gold)}
+    .toast{color:var(--text)}
+    button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{
+      outline:3px solid rgba(119,91,131,.48);outline-offset:3px;
+    }
+
+    @media(max-width:760px){
+      .sidebar,[data-theme="light"] .sidebar{
+        background:var(--surface);border-top:1px solid var(--line);
+        backdrop-filter:none;-webkit-backdrop-filter:none;
+      }
+      .topbar,[data-theme="light"] .topbar{background:var(--bg)}
+    }
+
   </style>
 </head>
 <body>
