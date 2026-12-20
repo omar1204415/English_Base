@@ -151,6 +151,141 @@
       [data-theme="light"] .topbar{background:rgba(243,245,248,.97)}
     }
 
+  
+    /* ===== Refined English Arena palette: calm navy, soft ivory, muted indigo ===== */
+    :root{
+      --bg:#101b2a;--bg2:#152438;--surface:#1b2b3e;--surface2:#22364c;
+      --line:#344a61;--text:#edf2f7;--muted:#a8b6c6;
+      --purple:#9b91df;--purple2:#796fca;--teal:#76b9ad;
+      --pink:#b58fa8;--yellow:#d7ad72;--green:#7fbd9b;--red:#d78995;
+      --shadow:0 10px 28px rgba(3,10,20,.20);--radius:18px;
+    }
+    [data-theme="light"]{
+      --bg:#f3f5f7;--bg2:#edf1f4;--surface:#ffffff;--surface2:#f6f8fa;
+      --line:#dce3ea;--text:#243246;--muted:#6f7e90;
+      --purple:#6f64bd;--purple2:#5c51a6;--teal:#398d82;
+      --pink:#a47791;--yellow:#a96e32;--green:#2d865e;--red:#bd596b;
+      --shadow:0 8px 24px rgba(34,51,72,.07);
+    }
+
+    body{background:var(--bg);line-height:1.58}
+    .ambient{background:linear-gradient(145deg,var(--bg),var(--bg2))}
+    .ambient .blob{display:none}
+    .sidebar{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none;border-left-color:var(--line)}
+    [data-theme="light"] .sidebar{background:#fff}
+    .topbar{height:auto;min-height:88px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--line)}
+    [data-theme="light"] .topbar{background:rgba(243,245,247,.97)}
+    .glass{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+    /* Header: separate level progress from daily streak */
+    .top-progress{gap:12px}
+    .level-widget{
+      display:flex;align-items:center;gap:12px;
+      padding:9px 14px;border:1px solid var(--line);
+      border-radius:17px;background:var(--surface);
+    }
+    .level-ring{
+      width:48px;height:48px;flex:0 0 48px;
+      background:conic-gradient(var(--purple) var(--progress),var(--surface2) 0);
+      box-shadow:none;
+    }
+    .level-ring:before{inset:5px;background:var(--surface)}
+    .level-ring span{font-size:16px}
+    .level-meta{min-width:142px}
+    .level-meta-line{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .level-meta-line b{font-size:13px;white-space:nowrap}
+    .level-meta-line small{color:var(--muted);font-size:11px;white-space:nowrap}
+    .mini-xp-track{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-top:7px}
+    .mini-xp-track span{display:block;height:100%;border-radius:99px;background:var(--purple);transition:width .35s ease}
+    .streak-pill{
+      min-width:116px;padding:10px 13px;gap:9px;
+      border:1px solid rgba(215,173,114,.25);
+      background:rgba(215,173,114,.08);border-radius:17px;
+    }
+    [data-theme="light"] .streak-pill{background:#fbf5ec;border-color:#ead9c2}
+    .streak-flame{
+      width:34px;height:34px;display:grid;place-items:center;
+      border-radius:11px;background:rgba(215,173,114,.16);font-size:18px;
+    }
+    .streak-copy{display:flex;flex-direction:column;line-height:1.15;gap:4px}
+    .streak-copy b{font-size:17px;color:var(--text)}
+    .streak-copy small{font-size:10px;color:var(--muted);white-space:nowrap}
+
+    /* Restrained surfaces and a single primary accent */
+    .brand-mark{background:var(--purple2);box-shadow:none;border-radius:13px}
+    .nav-btn.active{background:rgba(155,145,223,.12);border-color:rgba(155,145,223,.24);box-shadow:inset -3px 0 var(--purple)}
+    [data-theme="light"] .nav-btn.active{background:#f0effa}
+    .nav-btn:hover{transform:none;background:var(--surface2)}
+    .eyebrow,.question-label{color:var(--teal)}
+    .hero{background:linear-gradient(112deg,#343854 0%,#293e50 100%);border:1px solid rgba(255,255,255,.10);box-shadow:var(--shadow)}
+    [data-theme="light"] .hero{background:linear-gradient(112deg,#3b3c60 0%,#30485a 100%)}
+    .hero:after{opacity:.28}
+    .hero-emblem{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.14);box-shadow:none;transform:none}
+    .hero .level-tag{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.15)}
+    .progress-track{background:rgba(255,255,255,.16)}
+    .progress-fill{background:var(--teal);box-shadow:none}
+    .challenge-card{background:var(--surface);border:1px solid var(--line)}
+    .challenge-card.vocab,.challenge-card.grammar{background:var(--surface)}
+    .challenge-card.vocab{border-right:3px solid var(--purple)}
+    .challenge-card.grammar{border-right:3px solid var(--teal)}
+    .challenge-card:hover{transform:translateY(-2px);border-color:var(--line);box-shadow:var(--shadow)}
+    .challenge-icon,.stat-ico{background:var(--surface2);border:1px solid var(--line)}
+    .btn{background:var(--purple2);box-shadow:none;border-radius:12px}
+    .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .btn.teal{background:#287c73;color:#fff}
+    [data-theme="light"] .btn.teal{background:#287e75;color:#fff}
+    .btn.secondary{background:var(--surface2);border:1px solid var(--line);color:var(--text)}
+    .btn.danger{background:#a64f62}
+    .chip{background:var(--surface2);border-color:var(--line)}
+    .chip.active,.chip:hover{color:var(--text);border-color:var(--purple);background:rgba(155,145,223,.12)}
+    .quiz-progress div{background:var(--purple)}
+    .option{background:var(--surface2);border-color:var(--line)}
+    .option .option-no{background:rgba(155,145,223,.14);color:var(--purple)}
+    .option:hover:not(:disabled){border-color:var(--purple);background:rgba(155,145,223,.08)}
+    .option.correct{border-color:var(--green);background:rgba(127,189,155,.10)}
+    .option.wrong{border-color:var(--red);background:rgba(215,137,149,.10)}
+    .feedback.good{background:rgba(127,189,155,.09);border-color:rgba(127,189,155,.24)}
+    .feedback.bad{background:rgba(215,137,149,.09);border-color:rgba(215,137,149,.24)}
+    .xp-float{color:var(--teal)}
+    .source-note{background:var(--surface2);border-color:var(--line)}
+    .source-link{background:var(--surface2);border-color:var(--line)}
+    .toast{background:var(--surface);border-color:var(--line)}
+    button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid rgba(155,145,223,.58);outline-offset:3px}
+
+    @media(max-width:760px){
+      .sidebar{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+      [data-theme="light"] .sidebar{background:#fff}
+      .topbar{min-height:78px;padding:9px 13px;background:var(--bg)}
+      [data-theme="light"] .topbar{background:rgba(243,245,247,.98)}
+      .top-progress{gap:7px}
+      .level-widget{gap:8px;padding:7px 9px;border-radius:14px}
+      .level-ring{width:42px;height:42px;flex-basis:42px}
+      .level-meta{min-width:105px}
+      .level-meta-line{gap:7px}
+      .level-meta-line b{font-size:11px}
+      .level-meta-line small{font-size:10px}
+      .streak-pill{min-width:92px;padding:7px 9px;gap:7px;border-radius:14px}
+      .streak-flame{width:29px;height:29px;font-size:16px}
+      .streak-copy b{font-size:15px}
+      .streak-copy small{font-size:9px}
+    }
+    @media(max-width:430px){
+      .topbar{gap:8px}
+      .top-welcome{font-size:11px}
+      .top-welcome b{font-size:12px}
+      .top-progress{gap:5px}
+      .level-widget{gap:6px;padding:6px 7px}
+      .level-meta{min-width:86px}
+      .level-meta-line{gap:4px}
+      .level-meta-line b{font-size:10px}
+      .level-meta-line small{font-size:9px}
+      .streak-pill{min-width:80px;padding:6px 7px;gap:5px}
+      .streak-flame{width:25px;height:25px;font-size:14px}
+      .streak-copy b{font-size:14px}
+      .streak-copy small{font-size:8px}
+    }
+    @media(prefers-reduced-motion:reduce){.mini-xp-track span{transition:none}}
+
   </style>
 </head>
 <body>
@@ -172,11 +307,19 @@
     </aside>
     <main class="main">
       <header class="topbar">
-        <div class="top-welcome">جاهز تكسب XP النهارده؟<b>أهلاً بيك في English Arena 👋</b></div>
+        <div class="top-welcome">مساحة مذاكرتك<b>أهلاً بيك في English Arena 👋</b></div>
         <div class="top-progress">
-          <div class="level-ring" id="levelRing" style="--progress:0deg"><span id="levelNumber">1</span></div>
-          <div class="level-meta"><b>LEVEL <span id="levelTop">1</span></b><small><span id="xpTop">0</span> / 100 XP</small></div>
-          <div class="streak-pill"><span>🔥</span><b id="streakTop">0</b><small>يوم</small></div>
+          <div class="level-widget" aria-label="مستوى اللاعب ونقاط الخبرة">
+            <div class="level-ring" id="levelRing" style="--progress:0deg"><span id="levelNumber">1</span></div>
+            <div class="level-meta">
+              <div class="level-meta-line"><b>المستوى <span id="levelTop">1</span></b><small><span id="xpTop">0</span> / 100 XP</small></div>
+              <div class="mini-xp-track" aria-label="تقدم الخبرة"><span id="xpTopBar" style="width:0%"></span></div>
+            </div>
+          </div>
+          <div class="streak-pill" aria-label="الأيام المتتالية">
+            <span class="streak-flame">🔥</span>
+            <span class="streak-copy"><b id="streakTop">0</b><small>أيام متتالية</small></span>
+          </div>
         </div>
       </header>
       <div class="content" id="appContent"></div>
@@ -402,7 +545,7 @@
     {id:'all',label:'كل القواعد'},{id:'Present Perfect',label:'Present Perfect'},{id:'Reported Statements & Commands',label:'Reported Speech'},{id:'Modals of Deduction, Blame & Regret',label:'Modals'},{id:'Adjectives & Compound Adjectives',label:'Adjectives'},{id:'Causative: Have & Get',label:'Causative'},{id:'Reported Questions',label:'Reported Questions'},{id:'review1',label:'Review 1'},{id:'review2',label:'Review 2'}
   ];
   function navigate(next){view=next;searchTerm='';if(next==='setup-vocab'){setupType='vocab';selectedFilter='all'}if(next==='setup-grammar'){setupType='grammar';selectedFilter='all'}render()}
-  function updateHeader(){const level=currentLevel(),xp=xpInLevel();$('#levelNumber').textContent=level;$('#levelTop').textContent=level;$('#xpTop').textContent=xp;$('#streakTop').textContent=progress.streak;$('#levelRing').style.setProperty('--progress',`${xp*3.6}deg`)}
+  function updateHeader(){const level=currentLevel(),xp=xpInLevel();$('#levelNumber').textContent=level;$('#levelTop').textContent=level;$('#xpTop').textContent=xp;$('#streakTop').textContent=progress.streak;$('#levelRing').style.setProperty('--progress',`${xp*3.6}deg`);const xpBar=$('#xpTopBar');if(xpBar)xpBar.style.width=`${xp}%`;}
   function toast(message){let el=document.querySelector('.toast');if(el)el.remove();el=document.createElement('div');el.className='toast';el.textContent=message;document.body.appendChild(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),2600)}
   function confetti(amount=34){for(let i=0;i<amount;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=['#9b7bff','#50dec9','#ff76b7','#ffd27a','#65e7a4'][i%5];p.style.animationDelay=(Math.random()*.35)+'s';p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');p.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(p);setTimeout(()=>p.remove(),2300)}}
   function markMistake(q){if(!progress.mistakes.some(m=>m.id===q.id)){progress.mistakes.push({...q,wrong:q.wrong||[]});}saveProgress()}
