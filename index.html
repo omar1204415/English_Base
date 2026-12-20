@@ -492,6 +492,47 @@
       [data-theme="light"] .topbar{background:var(--bg)}
     }
 
+  
+    /* Subtle brushed-gold accent */
+    :root{
+      --gold:#b38a4c;
+      --gold-soft:#d1b17a;
+      --gold-wash:rgba(179,138,76,.13);
+    }
+    [data-theme="dark"]{
+      --gold:#c9a66a;
+      --gold-soft:#ddc18c;
+      --gold-wash:rgba(201,166,106,.14);
+    }
+    .level-ring{
+      background:conic-gradient(var(--gold) var(--progress),var(--surface2) 0);
+    }
+    .mini-xp-track span{background:var(--gold)}
+    .progress-fill{background:var(--gold-soft)}
+    .eyebrow{color:var(--gold)}
+    .section-title h3:after{
+      content:"";
+      display:inline-block;
+      width:5px;height:5px;margin-right:9px;
+      vertical-align:middle;border-radius:50%;
+      background:var(--gold);
+      opacity:.85;
+    }
+    .challenge-card.vocab{border-right-color:var(--gold)}
+    .stat-ico{border-color:rgba(179,138,76,.18)}
+    .xp-float{color:var(--gold)}
+    .level-widget{border-color:rgba(179,138,76,.25)}
+    .streak-pill{border-color:rgba(179,138,76,.34)}
+    .streak-flame{background:var(--gold-wash)}
+    .chip.active,.chip:hover{border-color:rgba(179,138,76,.52)}
+    .btn{background:#526f81}
+    .btn:hover{background:#435f70}
+    .btn.teal{background:#648b7c}
+    [data-theme="dark"] .btn{background:#6f8e9e;color:#102027}
+    [data-theme="dark"] .btn.teal{background:#668f7f;color:#10241d}
+    [data-theme="light"] .level-ring{background:conic-gradient(var(--gold) var(--progress),var(--surface2) 0)}
+    [data-theme="light"] .mini-xp-track span{background:var(--gold)}
+
   </style>
 </head>
 <body>
