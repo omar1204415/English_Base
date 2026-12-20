@@ -1721,6 +1721,58 @@
       .sound-btn{min-width:49px;font-size:10px}
     }
 
+
+    /* ===== Favorites, compact top controls, and gentle UI audio ===== */
+    .top-tools{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+    .top-tool-btn{
+      min-height:39px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+      padding:7px 11px;border:1px solid var(--line);border-radius:12px;
+      background:var(--surface);color:var(--text);font:inherit;font-size:12px;font-weight:800;
+      transition:background .18s,border-color .18s,transform .18s;
+    }
+    .top-tool-btn:hover{background:var(--surface2);border-color:var(--gold);transform:translateY(-1px)}
+    .top-tool-icon{font-size:17px;line-height:1}
+    .top-tool-label{white-space:nowrap}
+    .sound-tool-btn[aria-pressed="false"]{color:var(--muted);opacity:.82}
+    .word-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:-2px 0 13px}
+    .word-filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .word-filter{
+      display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;
+      border:1px solid var(--line);background:var(--surface);color:var(--muted);
+      font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:.18s;
+    }
+    .word-filter span{font-size:10px;color:var(--gold);font-variant-numeric:tabular-nums}
+    .word-filter.active,.word-filter:hover{color:var(--text);border-color:var(--gold);background:var(--gold-wash)}
+    .word-favorite-summary{font-size:11px;color:var(--muted);font-weight:700}
+    .word-tile-head-actions{display:flex;align-items:center;gap:5px}
+    .favorite-btn{
+      width:25px;height:25px;display:grid;place-items:center;padding:0;
+      border:1px solid var(--line);border-radius:8px;background:var(--surface);
+      color:var(--muted);cursor:pointer;transition:transform .16s,border-color .16s,color .16s,background .16s;
+    }
+    .favorite-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .favorite-btn:hover{transform:scale(1.08);border-color:var(--gold);color:var(--gold)}
+    .favorite-btn.is-favorite{color:var(--gold);background:var(--gold-wash);border-color:var(--gold)}
+    .favorite-btn.is-favorite svg{fill:currentColor}
+    .favorite-btn:focus-visible,.word-filter:focus-visible,.top-tool-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    @media(max-width:760px){
+      .top-tools{gap:5px}
+      .top-tool-btn{width:36px;min-height:36px;height:36px;padding:0;border-radius:11px}
+      .top-tool-label{display:none}
+      .word-toolbar{align-items:flex-start;margin-bottom:11px}
+      .word-filter{padding:7px 10px;font-size:11px}
+      .word-favorite-summary{padding-top:8px}
+      .favorite-btn{width:24px;height:24px}
+    }
+    @media(max-width:390px){
+      .topbar{gap:7px;padding-left:10px;padding-right:10px}
+      .top-progress{gap:6px}
+      .top-progress .streak-pill{display:none}
+      .top-tools{gap:4px}
+      .top-tool-btn{width:33px;height:33px;min-height:33px}
+      .top-welcome b{font-size:13px}
+    }
+
   </style>
 </head>
 <body>
@@ -1747,7 +1799,6 @@
         <button class="nav-btn" data-nav="words"><span class="nav-icon">📖</span><span>كلمات المنهج</span></button>
         <button class="nav-btn" data-nav="grammar"><span class="nav-icon">✍️</span><span>القواعد</span></button>
         <button class="nav-btn" data-nav="mistakes"><span class="nav-icon">🧩</span><span>بنك الأخطاء</span></button>
-        <button class="nav-btn" data-action="toggle-theme"><span class="nav-icon" id="themeIcon">🌙</span><span id="themeText">الوضع النهاري</span></button>
       </nav>
       <div class="sidebar-bottom"><div class="mini-note"><b>معلومة مهمة</b><br>دي نسخة أوفلاين. تقدمك بيتحفظ على نفس المتصفح والجهاز.</div></div>
     </aside>
@@ -1765,6 +1816,14 @@
           <div class="streak-pill" aria-label="الأيام المتتالية">
             <span class="streak-flame">🔥</span>
             <span class="streak-copy"><b id="streakTop">0</b><small>أيام متتالية</small></span>
+          </div>
+          <div class="top-tools" aria-label="إعدادات العرض والصوت">
+            <button class="top-tool-btn" type="button" data-action="toggle-theme" id="themeToggle" title="تبديل الوضع الليلي" aria-label="تبديل الوضع الليلي">
+              <span class="top-tool-icon" id="themeIcon">🌙</span><span class="top-tool-label" id="themeText">الوضع الليلي</span>
+            </button>
+            <button class="top-tool-btn sound-tool-btn" type="button" data-action="toggle-ui-sound" id="uiSoundToggle" title="تشغيل أو إيقاف أصوات الموقع" aria-label="إيقاف أصوات الموقع" aria-pressed="true">
+              <span class="top-tool-icon" id="uiSoundIcon">♪</span><span class="top-tool-label" id="uiSoundText">الصوت</span>
+            </button>
           </div>
         </div>
       </header>
@@ -2044,6 +2103,44 @@
   function safeGetJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch(_e){return fallback}}
   function safeSetJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_e){return false}}
   function safeRemove(key){try{localStorage.removeItem(key);return true}catch(_e){return false}}
+  const FAVORITES_KEY = 'englishArena.favorites.v1';
+  const UI_SOUND_KEY = 'englishArena.uiSound.v1';
+  let favoriteWordIds = safeGetJSON(FAVORITES_KEY,[]);
+  if(!Array.isArray(favoriteWordIds)) favoriteWordIds=[];
+  let wordFilterMode='all';
+  let openWordUnits=new Set([1]);
+  let uiSoundEnabled=safeGetJSON(UI_SOUND_KEY,true)!==false;
+  let uiAudioContext=null;
+  let lastUiSoundAt=0;
+  function updateSoundButton(){
+    const button=document.getElementById('uiSoundToggle');
+    const icon=document.getElementById('uiSoundIcon');
+    const label=document.getElementById('uiSoundText');
+    if(button){button.setAttribute('aria-pressed',String(uiSoundEnabled));button.setAttribute('aria-label',uiSoundEnabled?'إيقاف أصوات الموقع':'تشغيل أصوات الموقع');button.title=uiSoundEnabled?'أوقف أصوات الموقع':'شغّل أصوات الموقع'}
+    if(icon)icon.textContent=uiSoundEnabled?'♪':'🔇';
+    if(label)label.textContent=uiSoundEnabled?'الصوت':'صامت';
+  }
+  function playUiSound(){
+    if(!uiSoundEnabled)return;
+    try{
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass)return;
+      if(!uiAudioContext)uiAudioContext=new AudioContextClass();
+      if(uiAudioContext.state==='suspended')uiAudioContext.resume();
+      const now=uiAudioContext.currentTime;
+      if(now-lastUiSoundAt<.045)return;
+      lastUiSoundAt=now;
+      const oscillator=uiAudioContext.createOscillator();
+      const gain=uiAudioContext.createGain();
+      oscillator.type='sine';
+      oscillator.frequency.setValueAtTime(560,now);
+      oscillator.frequency.exponentialRampToValueAtTime(430,now+.045);
+      gain.gain.setValueAtTime(.012,now);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+.06);
+      oscillator.connect(gain);gain.connect(uiAudioContext.destination);
+      oscillator.start(now);oscillator.stop(now+.065);
+    }catch(_e){/* UI sound is optional; never interrupt study actions. */}
+  }
   let progress = {...defaultProgress(),...safeGetJSON(STORAGE_KEY,{})};
   if(!Array.isArray(progress.mistakes)) progress.mistakes=[];
   if(!progress.bestAttempts) progress.bestAttempts={vocab:null,grammar:null,errors:null};
@@ -2056,7 +2153,7 @@
   // ---------- إعداد الثيم ----------
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   let theme = progress.theme || (prefersDark?'dark':'light');
-  function applyTheme(){document.documentElement.dataset.theme=theme;const icon=document.getElementById('themeIcon');const text=document.getElementById('themeText');if(icon)icon.textContent=theme==='dark'?'☀️':'🌙';if(text)text.textContent=theme==='dark'?'الوضع النهاري':'الوضع الليلي';}
+  function applyTheme(){document.documentElement.dataset.theme=theme;const icon=document.getElementById('themeIcon');const text=document.getElementById('themeText');const button=document.getElementById('themeToggle');if(icon)icon.textContent=theme==='dark'?'☀️':'🌙';if(text)text.textContent=theme==='dark'?'نهاري':'ليلي';if(button){button.title=theme==='dark'?'التبديل إلى الوضع النهاري':'التبديل إلى الوضع الليلي';button.setAttribute('aria-label',button.title)}}
   function toggleTheme(){theme=theme==='dark'?'light':'dark';progress.theme=theme;saveProgress();applyTheme()}
   applyTheme();
   if(window.matchMedia){window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',e=>{if(!progress.theme){theme=e.matches?'dark':'light';applyTheme()}})}
@@ -2188,25 +2285,43 @@
     const filtered=curriculum.map(u=>({
       ...u,
       all:[
-        ...u.words.map(x=>({en:x[0],ar:x[1],kind:'كلمة'})),
-        ...u.expressions.map(x=>({en:x[0],ar:x[1],kind:'تعبير'}))
-      ].filter(w=>`${w.en} ${w.ar}`.toLowerCase().includes(searchTerm.toLowerCase()))
+        ...u.words.map((x,i)=>({id:`u${u.id}-w${i}`,en:x[0],ar:x[1],kind:'كلمة'})),
+        ...u.expressions.map((x,i)=>({id:`u${u.id}-e${i}`,en:x[0],ar:x[1],kind:'تعبير'}))
+      ].filter(w=>
+        `${w.en} ${w.ar}`.toLowerCase().includes(searchTerm.toLowerCase()) &&
+        (wordFilterMode==='all'||favoriteWordIds.includes(w.id))
+      )
     })).filter(u=>u.all.length);
+    const totalFavorites=favoriteWordIds.length;
     return `<section class="page">
       ${shellHead('CURRICULUM VOCABULARY','كلمات المنهج 📖','ابحث بالإنجليزي أو بالعربي، واضغط على السماعة لسماع النطق.',`<input class="search" id="wordSearch" placeholder="🔎 ابحث عن كلمة أو معنى..." value="${esc(searchTerm)}">`)}
       <div class="source-note">القوائم دي اتوسعت بمفردات من صفحات كتاب الطالب المتاحة، ومصادر شرح متوافقة مع الوحدات الست. لكنها لسه مش حصرًا كاملًا لكل كلمات الكتب الخارجية؛ بعض المواقع تعرض أجزاء فقط من قوائم أطول.</div>
+      <div class="word-toolbar">
+        <div class="word-filters" role="group" aria-label="تصفية الكلمات">
+          <button class="word-filter ${wordFilterMode==='all'?'active':''}" type="button" data-action="word-filter" data-word-filter="all">كل الكلمات <span>${allVocab.length}</span></button>
+          <button class="word-filter ${wordFilterMode==='favorites'?'active':''}" type="button" data-action="word-filter" data-word-filter="favorites">⭐ المفضلة <span>${totalFavorites}</span></button>
+        </div>
+        <span class="word-favorite-summary">⭐ ${totalFavorites} كلمة محفوظة</span>
+      </div>
       ${filtered.length?filtered.map((u,unitIndex)=>`
-        <details class="unit-details glass" ${unitIndex===0?'open':''}>
+        <details class="unit-details glass" data-unit-id="${u.id}" ${openWordUnits.has(u.id)?'open':''}>
           <summary>
             <span>Unit ${u.id} — ${esc(u.title)} <small class="muted">(${u.all.length} كلمة/تعبير)</small></span>
             <span class="muted" style="font-size:11px">${esc(u.range)} · ${esc(u.status)}</span>
           </summary>
           <div class="unit-audio-note"><span class="audio-note-icon">♫</span><span>اضغط على زر السماعة لسماع النطق الإنجليزي · الصوت حسب المتاح في متصفحك</span></div>
-          <div class="unit-words word-grid">${u.all.map((w,index)=>`
+          <div class="unit-words word-grid">${u.all.map((w,index)=>{
+            const isFavorite=favoriteWordIds.includes(w.id);
+            return `
             <article class="word-tile">
               <div class="word-tile-head">
                 <span class="word-index">${String(index+1).padStart(2,'0')}</span>
-                <span class="word-kind">${w.kind}</span>
+                <div class="word-tile-head-actions">
+                  <span class="word-kind">${w.kind}</span>
+                  <button class="favorite-btn ${isFavorite?'is-favorite':''}" type="button" data-action="toggle-favorite" data-word-id="${w.id}" aria-label="${isFavorite?'إزالة من':'إضافة إلى'} المفضلة: ${esc(w.en)}" aria-pressed="${String(isFavorite)}" title="${isFavorite?'إزالة من المفضلة':'إضافة إلى المفضلة'}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.75 5.58 6.16.9-4.45 4.33 1.05 6.12L12 17.04l-5.51 2.89 1.05-6.12L3.1 9.48l6.15-.9L12 3Z"/></svg>
+                  </button>
+                </div>
               </div>
               <strong class="word-term" lang="en" dir="ltr">${esc(w.en)}</strong>
               <span class="word-meaning">${esc(w.ar)}</span>
@@ -2217,9 +2332,31 @@
                   <span>اسمع</span>
                 </button>
               </div>
-            </article>`).join('')}</div>
-        </details>`).join(''):'<div class="empty glass"><div class="empty-ico">🔎</div><h3>مفيش نتائج</h3><p>جرّب كلمة تانية أو معنى مختلف.</p></div>'}
+            </article>`}).join('')}</div>
+        </details>`).join(''):(wordFilterMode==='favorites'&&totalFavorites===0?
+        '<div class="empty glass"><div class="empty-ico">⭐</div><h3>لسه مفيش كلمات مفضلة</h3><p>اضغط على النجمة في أي بطاقة عشان تحفظ الكلمة هنا.</p></div>':
+        '<div class="empty glass"><div class="empty-ico">🔎</div><h3>مفيش نتائج</h3><p>جرّب كلمة تانية أو معنى مختلف.</p></div>')}
     </section>`;
+  }
+  function rememberOpenWordUnits(){
+    const openNow=[...document.querySelectorAll('.unit-details[open]')].map(el=>Number(el.dataset.unitId)).filter(Boolean);
+    if(openNow.length)openWordUnits=new Set(openNow);
+  }
+  function refreshWords(){
+    const y=window.scrollY;
+    const hadSearchFocus=document.activeElement?.id==='wordSearch';
+    const cursor=hadSearchFocus?$('#wordSearch').selectionStart:null;
+    appContent.innerHTML=renderWords();
+    window.scrollTo(0,y);
+    if(hadSearchFocus){const input=$('#wordSearch');input?.focus();if(cursor!==null)input?.setSelectionRange(cursor,cursor)}
+  }
+  function toggleFavoriteWord(id){
+    rememberOpenWordUnits();
+    const exists=favoriteWordIds.includes(id);
+    favoriteWordIds=exists?favoriteWordIds.filter(x=>x!==id):[...favoriteWordIds,id];
+    safeSetJSON(FAVORITES_KEY,favoriteWordIds);
+    refreshWords();
+    toast(exists?'اتشالت الكلمة من المفضلة':'اتضافت الكلمة للمفضلة ⭐');
   }
   function speakWord(word){
     const speech=window.speechSynthesis;
@@ -2253,9 +2390,20 @@
 
   // ---------- أحداث الواجهة ----------
   document.addEventListener('click',e=>{
-    const nav=e.target.closest('[data-nav]');if(nav){navigate(nav.dataset.nav);return}
+    const nav=e.target.closest('[data-nav]');if(nav){playUiSound();navigate(nav.dataset.nav);return}
     const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action;
     if(action==='speak-word'){speakWord(b.dataset.word);return}
+    if(action==='toggle-ui-sound'){uiSoundEnabled=!uiSoundEnabled;safeSetJSON(UI_SOUND_KEY,uiSoundEnabled);updateSoundButton();if(uiSoundEnabled)playUiSound();return}
+    playUiSound();
+    if(action==='toggle-favorite'){toggleFavoriteWord(b.dataset.wordId);return}
+    if(action==='word-filter'){
+      rememberOpenWordUnits();wordFilterMode=b.dataset.wordFilter||'all';
+      if(wordFilterMode==='favorites'){
+        const units=allVocab.filter(w=>favoriteWordIds.includes(w.id)).map(w=>w.unit);
+        openWordUnits=new Set(units.length?units:[1]);
+      }
+      refreshWords();return;
+    }
     if(action==='toggle-theme'){toggleTheme();return}
     if(action==='filter'){selectedFilter=b.dataset.filter;render();return}
     if(action==='start-setup'){startChallenge(setupType,selectedFilter,false);return}
@@ -2265,6 +2413,12 @@
     if(action==='start-errors'){startChallenge('errors','all',true);return}
     if(action==='play-again'){view=challenge.type==='grammar'?'setup-grammar':challenge.type==='errors'?'mistakes':'setup-vocab';setupType=challenge.type==='grammar'?'grammar':'vocab';selectedFilter='all';challenge=null;render();return}
   });
+  document.addEventListener('toggle',e=>{
+    if(e.target.matches?.('.unit-details')){
+      const id=Number(e.target.dataset.unitId);
+      if(id){if(e.target.open)openWordUnits.add(id);else openWordUnits.delete(id)}
+    }
+  },true);
   document.addEventListener('input',e=>{if(e.target.id==='wordSearch'){searchTerm=e.target.value;const y=window.scrollY;const html=renderWords();appContent.innerHTML=html;const input=$('#wordSearch');input?.focus();input?.setSelectionRange(searchTerm.length,searchTerm.length);window.scrollTo(0,y)}});
   document.addEventListener('keydown',e=>{
     if(view!=='challenge'||!challenge)return;const tag=document.activeElement?.tagName?.toLowerCase();if(tag==='input'||tag==='textarea')return;
@@ -2275,6 +2429,7 @@
   // keep last state in memory if localStorage is unavailable; show a gentle hint once.
   if(!safeSetJSON(STORAGE_KEY,progress)){toast('التخزين المحلي مش متاح؛ التقدم الحالي ممكن مايتحفظش بعد قفل الصفحة.')}
   render();
+  updateSoundButton();
   </script>
 </body>
 </html>
