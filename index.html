@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#17132b" />
+  <meta name="theme-color" content="#6f523d" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='17' fill='%236f523d'/%3E%3Cpath d='M14 52V28a18 18 0 0 1 36 0v24' fill='none' stroke='%23f7f1e7' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M19 43h8v-7h8v-7h8m-5-6 6 6 6-5M18 52h28' fill='none' stroke='%23d2b17a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <title>English Arena | ساحة الإنجليزي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1509,13 +1510,162 @@
     #appContent.frame-refresh{animation:frame-refresh .20s ease both}
     @media(prefers-reduced-motion:reduce){#appContent.frame-refresh{animation:none}}
 
+  
+    /* ===== English Arena identity: the rising arena mark ===== */
+    .brand{gap:14px;padding-bottom:30px}
+    .brand-mark{
+      width:52px;height:52px;flex:0 0 52px;border-radius:16px;
+      display:grid;place-items:center;position:relative;overflow:hidden;
+      background:linear-gradient(145deg,#795a3f,#4d392b);
+      border:1px solid rgba(210,177,122,.55);
+      box-shadow:0 7px 16px rgba(61,43,29,.16);
+    }
+    .brand-mark:before{
+      content:"";position:absolute;inset:4px;border:1px solid rgba(247,241,231,.16);
+      border-radius:12px;pointer-events:none;
+    }
+    .brand-mark .arena-symbol{width:38px;height:38px;position:relative;z-index:1}
+    .arena-symbol{display:block;overflow:visible}
+    .arena-symbol path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .arena-symbol .arena-arch{stroke:#f7f1e7;stroke-width:3.7}
+    .arena-symbol .arena-steps,.arena-symbol .arena-arrow{stroke:#d9b77b;stroke-width:3.7}
+    .arena-symbol .arena-base{stroke:#f7f1e7;stroke-width:2.8;opacity:.78}
+    .arena-symbol .arena-star{fill:#d9b77b;stroke:none}
+    .brand-copy{min-width:0}
+    .brand h1{font-size:19px;letter-spacing:.15px}
+    .brand small{font-size:11px;letter-spacing:.25px;margin-top:6px;color:var(--muted)}
+
+    /* ===== Home hero: a calm, confident learning dashboard ===== */
+    .hero,.hero[data-theme="light"],[data-theme="light"] .hero{
+      position:relative;isolation:isolate;overflow:hidden;
+      display:grid;grid-template-columns:minmax(0,1.42fr) minmax(220px,.72fr);
+      align-items:center;gap:28px;min-height:270px;
+      padding:34px clamp(24px,3.2vw,44px);
+      color:#fbf5eb;background:linear-gradient(118deg,#493528 0%,#624832 55%,#76583b 100%);
+      border:1px solid rgba(91,62,39,.32);border-radius:20px;
+      box-shadow:0 12px 28px rgba(68,48,32,.13);
+    }
+    [data-theme="dark"] .hero{
+      color:#f5eadb;background:linear-gradient(118deg,#39291f 0%,#4a3527 56%,#5b4230 100%);
+      border-color:rgba(210,177,122,.25);box-shadow:0 12px 28px rgba(0,0,0,.2);
+    }
+    .hero:before{
+      content:"";position:absolute;z-index:-1;width:370px;height:370px;border-radius:50%;
+      left:-155px;top:-210px;border:1px solid rgba(239,216,179,.13);
+      box-shadow:0 0 0 26px rgba(239,216,179,.025),0 0 0 54px rgba(239,216,179,.02);
+      pointer-events:none;
+    }
+    .hero:after{
+      content:"";position:absolute;z-index:-1;right:34%;bottom:-170px;width:290px;height:290px;
+      border:1px solid rgba(239,216,179,.075);border-radius:50%;
+      box-shadow:0 0 0 25px rgba(239,216,179,.018);opacity:1;pointer-events:none;
+    }
+    .hero-copy{position:relative;z-index:2;min-width:0}
+    .hero-kicker{
+      display:flex;align-items:center;gap:9px;margin-bottom:16px;
+      font-size:12px;font-weight:800;letter-spacing:.35px;color:#e8d5b7;
+    }
+    .hero-kicker-dot{width:7px;height:7px;border-radius:50%;background:#d9b77b;box-shadow:0 0 0 4px rgba(217,183,123,.13)}
+    .hero .level-tag{
+      display:inline-flex;align-items:center;gap:8px;margin:0 0 13px;padding:7px 11px;
+      border-radius:9px;background:rgba(255,246,231,.09);
+      border:1px solid rgba(255,238,211,.18);color:#fff5e8;
+      font-size:11px;letter-spacing:.5px;font-weight:800;
+    }
+    .level-tag-icon{font-size:14px;color:#dfbf87}
+    .level-tag-divider{opacity:.48}
+    .hero h2{
+      margin:0 0 9px;max-width:630px;font-size:clamp(27px,3.1vw,39px);
+      line-height:1.34;letter-spacing:-.3px;font-weight:900;color:inherit;
+    }
+    .hero p{
+      max-width:590px;margin:0 0 22px;color:rgba(255,247,235,.78);
+      font-size:14px;line-height:1.9;
+    }
+    .hero-progress{max-width:560px}
+    .hero .progress-label{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:9px;color:rgba(255,247,235,.78);font-size:12px}
+    .hero .progress-label b{color:#f6e4c5;font-variant-numeric:tabular-nums}
+    .hero .progress-track{height:8px;background:rgba(255,246,231,.15);border-radius:30px}
+    .hero .progress-fill{background:linear-gradient(90deg,#c49b5e,#e5c992);box-shadow:0 0 14px rgba(217,183,123,.2);border-radius:30px}
+    .hero-side{
+      position:relative;z-index:1;align-self:center;justify-self:center;
+      width:min(100%,250px);height:218px;display:grid;place-items:center;
+    }
+    .hero-orbit{position:absolute;border:1px solid rgba(235,214,182,.18);border-radius:50%;pointer-events:none}
+    .hero-orbit-one{width:196px;height:196px;transform:rotate(-20deg) scaleX(.86)}
+    .hero-orbit-two{width:154px;height:154px;border-style:dashed;border-color:rgba(235,214,182,.20);transform:rotate(28deg) scaleX(.86)}
+    .hero-emblem{
+      width:126px;height:126px;border-radius:38px;transform:rotate(-6deg);
+      display:grid;place-items:center;position:relative;z-index:2;
+      background:linear-gradient(145deg,rgba(255,247,233,.15),rgba(255,247,233,.045));
+      border:1px solid rgba(255,239,214,.32);
+      box-shadow:0 14px 32px rgba(28,18,11,.18),inset 0 1px rgba(255,255,255,.16);
+    }
+    .hero-emblem:before{content:"";position:absolute;inset:7px;border:1px solid rgba(255,239,214,.16);border-radius:29px}
+    .hero-emblem .arena-symbol{width:88px;height:88px;filter:drop-shadow(0 5px 8px rgba(25,15,8,.15))}
+    .hero-score{
+      position:absolute;z-index:3;bottom:1px;left:-2px;
+      display:flex;align-items:center;gap:10px;padding:9px 13px;
+      min-width:134px;border:1px solid rgba(255,239,214,.22);
+      border-radius:12px;background:rgba(55,39,27,.78);
+      box-shadow:0 8px 18px rgba(30,20,13,.14);
+    }
+    .hero-score strong{font-size:28px;line-height:1;color:#f0d8ad;font-weight:900;font-variant-numeric:tabular-nums}
+    .hero-score span{display:flex;flex-direction:column;gap:2px;color:#f9eee0;line-height:1.2}
+    .hero-score span b{font-size:11px;font-weight:800}
+    .hero-score span small{font-size:9px;letter-spacing:1.3px;color:#d7bd96}
+    .hero-art-label{
+      position:absolute;z-index:2;top:10px;left:0;display:flex;align-items:center;gap:7px;
+      padding:7px 10px;border-radius:8px;background:rgba(255,246,231,.08);
+      border:1px solid rgba(255,239,214,.14);color:#ead6b8;font-size:9px;
+      font-weight:800;letter-spacing:1.15px;
+    }
+    .hero-art-label span{width:5px;height:5px;border-radius:50%;background:#d9b77b}
+    @media(max-width:1000px){
+      .hero,.hero[data-theme="light"],[data-theme="light"] .hero{grid-template-columns:minmax(0,1.25fr) minmax(190px,.65fr);gap:16px}
+      .hero-side{transform:scale(.92)}
+    }
+    @media(max-width:760px){
+      .hero,.hero[data-theme="light"],[data-theme="light"] .hero{
+        display:block;min-height:260px;padding:25px 23px;border-radius:17px;
+      }
+      .hero-copy{max-width:calc(100% - 116px)}
+      .hero-kicker{font-size:11px;margin-bottom:13px}
+      .hero h2{font-size:clamp(24px,4.6vw,31px);line-height:1.4}
+      .hero p{font-size:13px;line-height:1.75;margin-bottom:18px}
+      .hero-side{position:absolute;left:3px;top:50%;width:144px;height:164px;transform:translateY(-43%) scale(.78);transform-origin:center;opacity:.94}
+      .hero-score,.hero-art-label{display:none}
+      .hero-progress{max-width:100%}
+    }
+    @media(max-width:390px){
+      .hero,.hero[data-theme="light"],[data-theme="light"] .hero{min-height:0;padding:23px 19px}
+      .hero-copy{max-width:100%}
+      .hero-side{display:none}
+      .hero h2{font-size:25px}
+      .hero p{max-width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .hero-emblem,.brand-mark{transition:none}
+    }
+
   </style>
 </head>
 <body>
   <div class="ambient"><div class="blob one"></div><div class="blob two"></div><div class="blob three"></div></div>
   <div class="app">
     <aside class="sidebar">
-      <div class="brand"><div class="brand-mark">⚡</div><div><h1>English Arena</h1><small>ساحة الإنجليزي</small></div></div>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="arena-symbol" viewBox="0 0 64 64" focusable="false">
+            <path class="arena-arch" d="M14 52V28a18 18 0 0 1 36 0v24"/>
+            <path class="arena-steps" d="M19 43h8v-7h8v-7h8"/>
+            <path class="arena-arrow" d="m38 23 5 6 6-5"/>
+            <path class="arena-base" d="M18 52h28"/>
+            <circle class="arena-star" cx="45" cy="14" r="2.5"/>
+          </svg>
+        </div>
+        <div class="brand-copy"><h1>English Arena</h1><small>اتعلّم · اتدرّب · اتقدّم</small></div>
+      </div>
       <div class="nav-title">القائمة الرئيسية</div>
       <nav class="nav-list" id="navList">
         <button class="nav-btn active" data-nav="home"><span class="nav-icon">🏠</span><span>الرئيسية</span></button>
@@ -1915,7 +2065,33 @@
   // ---------- رسم الصفحات ----------
   function shellHead(kicker,title,desc,extra=''){return `<div class="page-head"><div><div class="eyebrow">${kicker}</div><h2>${title}</h2><p>${desc}</p></div>${extra}</div>`}
   function renderHome(){const level=currentLevel(),xp=xpInLevel(),total=allVocab.length,err=progress.mistakes.length;return `<section class="page">
-    <div class="hero glass"><div><span class="level-tag">🏆 LEVEL ${level} · ${progress.xp} XP</span><h2>كل سؤال صح بيقرّبك من القمة!</h2><p>ذاكر كلمات وقواعد منهج تالتة ثانوي في تحديات قصيرة. اجمع XP، حافظ على الـ Streak، وخلّي بنك أخطائك يقل سؤال ورا سؤال.</p><div class="hero-progress"><div class="progress-label"><span>تقدم المستوى</span><b>${xp} / 100 XP</b></div><div class="progress-track"><div class="progress-fill" style="width:${xp}%"></div></div></div></div><div class="hero-side"><div class="hero-emblem">⚡</div><div class="hero-score"><strong>${progress.streak} 🔥</strong><span>أيام متتالية</span></div></div></div>
+    <div class="hero glass">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="hero-kicker-dot"></span> مساحتك للتدريب اليومي</div>
+        <span class="level-tag"><span class="level-tag-icon">✦</span> LEVEL ${level} <span class="level-tag-divider">·</span> ${progress.xp} XP</span>
+        <h2>كل إجابة صح… بتبني مستواك.</h2>
+        <p>تدرّب على كلمات وقواعد تالتة ثانوي في جولات قصيرة. اجمع نقاط الخبرة، تابع تقدمك، وحوّل كل غلطة لخطوة جديدة.</p>
+        <div class="hero-progress">
+          <div class="progress-label"><span>التقدّم نحو المستوى التالي</span><b>${xp} / 100 XP</b></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${xp}%"></div></div>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-orbit hero-orbit-one"></div>
+        <div class="hero-orbit hero-orbit-two"></div>
+        <div class="hero-emblem" aria-hidden="true">
+          <svg class="arena-symbol" viewBox="0 0 64 64" focusable="false">
+            <path class="arena-arch" d="M14 52V28a18 18 0 0 1 36 0v24"/>
+            <path class="arena-steps" d="M19 43h8v-7h8v-7h8"/>
+            <path class="arena-arrow" d="m38 23 5 6 6-5"/>
+            <path class="arena-base" d="M18 52h28"/>
+            <circle class="arena-star" cx="45" cy="14" r="2.5"/>
+          </svg>
+        </div>
+        <div class="hero-score"><strong>${progress.streak}</strong><span><b>يوم متواصل</b><small>STREAK</small></span></div>
+        <div class="hero-art-label"><span></span> KEEP GOING</div>
+      </div>
+    </div>
     <div class="section-title"><h3>اختار ساحتك 🎯</h3><small>كل جولة = 8 أسئلة</small></div>
     <div class="challenge-grid"><article class="challenge-card glass vocab"><div class="challenge-icon">📚</div><h3>Vocabulary Arena</h3><p>اختبر حفظك للكلمات والتعبيرات ومعانيها، واكتشفها في سياق الجملة.</p><button class="btn" data-nav="setup-vocab">ابدأ تحدي الكلمات <span>←</span></button></article><article class="challenge-card glass grammar"><div class="challenge-icon">🧠</div><h3>Grammar Arena</h3><p>طبّق قواعد الوحدات الست بأسئلة اختيار من متعدد وتفسير بعد الإجابة.</p><button class="btn teal" data-nav="setup-grammar">ابدأ تحدي القواعد <span>←</span></button></article></div>
     <div class="section-title"><h3>إحصائياتك 📊</h3><small>تتحدث تلقائيًا مع تقدمك</small></div><div class="stats-grid"><div class="stat-card glass"><div class="stat-ico">⭐</div><div><strong>${progress.xp}</strong><span>إجمالي XP</span></div></div><div class="stat-card glass"><div class="stat-ico">🔥</div><div><strong>${progress.streak}</strong><span>أيام متتالية</span></div></div><div class="stat-card glass"><div class="stat-ico">🧩</div><div><strong>${err}</strong><span>سؤال في بنك الأخطاء</span></div></div></div>
