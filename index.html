@@ -2603,7 +2603,7 @@
     return '<section class="page cinema-page">'+
       '<div class="cinema-heading"><div><div class="eyebrow">THE COUNT OF MONTE CRISTO · CINEMATIC STORY</div><h2>Chapter 1 — The Arrival at Marseilles</h2><p>مشاهد القصة بترتيبها — شغّل الصوت أو أخفِ الترجمة واستمتع بالمشهد.</p></div><div class="cinema-count"><b>01</b><span>OF 06</span></div></div>'+
       '<div class="cinema-shell" id="cinemaMovie">'+
-        '<div class="cinema-topline"><span>THE COUNT OF MONTE CRISTO</span><span>SCENE '+String(cinemaSceneIndex+1).padStart(2,'0')+' / 04</span><span>1815 · MARSEILLE</span></div>'+
+        '<div class="cinema-topline"><span>THE COUNT OF MONTE CRISTO</span><span id="cinemaSceneNumber">SCENE '+String(cinemaSceneIndex+1).padStart(2,'0')+' / 04</span><span>1815 · MARSEILLE</span></div>'+
         '<div class="cinema-screen">'+
           '<img id="cinemaFrameImage" class="cinema-frame-image" src="'+esc(scene.image)+'" alt="'+esc(scene.imageAlt)+'" loading="eager" decoding="async" fetchpriority="high"><div class="cinema-vignette"></div>'+
           '<div class="cinema-scene-label">● <span id="cinemaScenePlace">'+esc(scene.place)+'</span></div>'+
@@ -2613,7 +2613,7 @@
             '<div class="cinema-arabic" id="cinemaArabicSubtitle" dir="rtl" '+(cinemaArabicVisible?'':'hidden')+'>'+esc(scene.ar)+'</div>'+
           '</div>'+
         '</div>'+
-        '<div class="cinema-player-controls"><div class="cinema-progress"><div class="cinema-progress-fill" style="width:'+((cinemaSceneIndex+1)/chapterOneScenes.length*100)+'%"></div></div>'+
+        '<div class="cinema-player-controls"><div class="cinema-progress"><div class="cinema-progress-fill" id="cinemaProgressFill" style="width:'+((cinemaSceneIndex+1)/chapterOneScenes.length*100)+'%"></div></div>'+
         '<div class="cinema-control-row"><div class="cinema-dots">'+dots+'</div><button class="cinema-utility" type="button" data-action="cinema-prev" title="المشهد السابق">⏮ السابق</button><button class="cinema-utility" type="button" data-action="cinema-next" title="المشهد التالي">التالي ⏭</button></div>'+
         '<div class="cinema-utility-row"><button class="cinema-utility" type="button" data-action="cinema-speak">🔊 تشغيل الإنجليزي</button><button class="cinema-utility" id="cinemaToggleArabic" type="button" data-action="cinema-toggle-ar">'+(cinemaArabicVisible?'إخفاء الترجمة العربية':'إظهار الترجمة العربية')+'</button><button class="cinema-utility" id="cinemaFullscreenButton" type="button" data-action="cinema-fullscreen">⛶ ملء الشاشة</button></div><div class="cinema-wheel-hint">حرّك عجلة الماوس داخل الفيلم للتنقل بين المشاهد · أو استخدم ↑ و ↓</div></div>'+
       '</div>'+
@@ -2671,6 +2671,20 @@
     if(action==='start-errors'){startChallenge('errors','all',true);return}
     if(action==='play-again'){view=challenge.type==='grammar'?'setup-grammar':challenge.type==='errors'?'mistakes':'setup-vocab';setupType=challenge.type==='grammar'?'grammar':'vocab';selectedFilter='all';challenge=null;render();return}
   });
+  let cinemaTouchStartY=null;
+  document.addEventListener('touchstart',e=>{
+    if(view!=='story'||!e.target.closest('#cinemaMovie'))return;
+    cinemaTouchStartY=e.touches?.[0]?.clientY??null;
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(view!=='story'||cinemaTouchStartY===null)return;
+    const endY=e.changedTouches?.[0]?.clientY;
+    const delta=cinemaTouchStartY-endY;
+    cinemaTouchStartY=null;
+    if(Math.abs(delta)<45)return;
+    updateCinemaScene(cinemaSceneIndex+(delta>0?1:-1));
+  },{passive:true});
+
   let cinemaWheelBusy=false;
   document.addEventListener('wheel',e=>{
     if(view!=='story'||!e.target.closest('#cinemaMovie'))return;
