@@ -1837,7 +1837,10 @@
     .cinema-player-controls{padding:11px 16px 13px;background:#100d0a;color:#f5e9d7}
     .cinema-progress{height:3px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:11px}
     .cinema-progress-fill{height:100%;background:linear-gradient(90deg,#aa7940,#f3d18f);border-radius:99px;transition:width .25s}
-    .cinema-control-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .cinema-control-row{display:flex;align-items:center;justify-content:center;gap:12px}
+    .cinema-wheel-navigation{position:relative;min-height:22px}
+    .cinema-wheel-navigation>span{color:#b9a98e;font-size:10px;font-weight:700;position:absolute;right:0}
+    .cinema-wheel-navigation .cinema-dots{justify-content:center}
     .cinema-control{min-height:34px;padding:7px 12px;border-radius:9px;font:inherit;font-size:11px;font-weight:900;cursor:pointer;transition:filter .2s,transform .2s}
     .cinema-control:disabled{opacity:.35;cursor:not-allowed}
     .cinema-control:not(:disabled):hover{filter:brightness(1.13);transform:translateY(-1px)}
@@ -2614,7 +2617,7 @@
           '</div>'+
         '</div>'+
         '<div class="cinema-player-controls"><div class="cinema-progress"><div class="cinema-progress-fill" id="cinemaProgressFill" style="width:'+((cinemaSceneIndex+1)/chapterOneScenes.length*100)+'%"></div></div>'+
-        '<div class="cinema-control-row"><div class="cinema-dots">'+dots+'</div><button class="cinema-utility" type="button" data-action="cinema-prev" title="المشهد السابق">⏮ السابق</button><button class="cinema-utility" type="button" data-action="cinema-next" title="المشهد التالي">التالي ⏭</button></div>'+
+        '<div class="cinema-control-row cinema-wheel-navigation"><div class="cinema-dots">'+dots+'</div><span>عجلة الماوس للتنقل بين الأحداث</span></div>'+
         '<div class="cinema-utility-row"><button class="cinema-utility" type="button" data-action="cinema-speak">🔊 تشغيل الإنجليزي</button><button class="cinema-utility" id="cinemaToggleArabic" type="button" data-action="cinema-toggle-ar">'+(cinemaArabicVisible?'إخفاء الترجمة العربية':'إظهار الترجمة العربية')+'</button><button class="cinema-utility" id="cinemaFullscreenButton" type="button" data-action="cinema-fullscreen">⛶ ملء الشاشة</button></div><div class="cinema-wheel-hint">حرّك عجلة الماوس داخل الفيلم للتنقل بين المشاهد · أو استخدم ↑ و ↓</div></div>'+
       '</div>'+
       '<details class="cinema-extra"><summary>تفاصيل المشهد والشخصيات</summary><div class="cinema-extra-body"><h3>'+esc(scene.title)+'</h3><p>'+esc(scene.ar)+'</p><p>الشخصيات الظاهرة في أحداث الفصل:</p><div class="cinema-people">'+peopleHtml+'</div><p>المشهد '+(cinemaSceneIndex+1)+' من 4. النص الإنجليزي هنا سرد تعليمي مبسّط للأحداث، وليس اقتباسًا حرفيًا من الرواية.</p></div></details>'+
