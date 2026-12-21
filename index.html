@@ -1814,6 +1814,13 @@
     .cinema-count{display:flex;align-items:baseline;gap:6px;color:var(--gold);border-right:1px solid var(--line);padding-right:18px;flex:0 0 auto}
     .cinema-count b{font:700 38px Georgia,serif}.cinema-count span{font-size:10px;font-weight:900;letter-spacing:1px}
     .cinema-shell{overflow:hidden;border:1px solid rgba(181,139,78,.34);border-radius:16px;background:#090807;box-shadow:0 24px 70px rgba(0,0,0,.38)}
+    .cinema-shell:fullscreen{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;display:block!important;overflow:hidden!important;background:#050505!important;z-index:999999!important}
+    .cinema-shell:fullscreen .cinema-topline{display:none!important}
+    .cinema-shell:fullscreen .cinema-screen{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto}
+    .cinema-shell:fullscreen .cinema-player-controls{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(7,7,8,0),rgba(7,7,8,.72) 20%,rgba(7,7,8,.94));padding:12px 24px 16px}
+    .cinema-shell:fullscreen .cinema-subtitle-card{bottom:88px}
+    .cinema-wheel-hint{margin:8px auto 0;text-align:center;color:var(--muted);font-size:11px;line-height:1.6}
+    .cinema-shell:fullscreen .cinema-wheel-hint{color:#e5d8c2}
     .cinema-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;background:linear-gradient(90deg,#100e0c,#21180f,#100e0c);color:#d8bc89;font-size:10px;font-weight:900;letter-spacing:1.4px}
     .cinema-screen{position:relative;isolation:isolate;aspect-ratio:16/9;min-height:0;max-height:760px;overflow:hidden;background:#080706}
     .cinema-frame-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#080706;image-rendering:auto;animation:cinemaSceneFade .8s ease both}
@@ -2550,6 +2557,44 @@
   ];
   let cinemaSceneIndex = 0;
   let cinemaArabicVisible = true;
+  function updateCinemaScene(nextIndex){
+    const next=Math.max(0,Math.min(chapterOneScenes.length-1,nextIndex));
+    if(next===cinemaSceneIndex)return;
+    cinemaSceneIndex=next;
+    if(window.speechSynthesis)window.speechSynthesis.cancel();
+    const scene=chapterOneScenes[cinemaSceneIndex];
+    const img=document.getElementById('cinemaFrameImage');
+    const place=document.getElementById('cinemaScenePlace');
+    const speaker=document.getElementById('cinemaSpeaker');
+    const english=document.getElementById('cinemaEnglishSubtitle');
+    const arabic=document.getElementById('cinemaArabicSubtitle');
+    const number=document.getElementById('cinemaSceneNumber');
+    const progressFill=document.getElementById('cinemaProgressFill');
+    if(!img||!place||!speaker||!english||!arabic||!number||!progressFill){render();return;}
+    img.src=scene.image;
+    img.alt=scene.imageAlt;
+    img.style.animation='none';
+    void img.offsetWidth;
+    img.style.animation='';
+    place.textContent=scene.place;
+    speaker.textContent=scene.speaker;
+    english.textContent=scene.en;
+    arabic.textContent=scene.ar;
+    arabic.hidden=!cinemaArabicVisible;
+    number.textContent='SCENE '+String(cinemaSceneIndex+1).padStart(2,'0')+' / 04';
+    progressFill.style.width=((cinemaSceneIndex+1)/chapterOneScenes.length*100)+'%';
+    document.querySelectorAll('.cinema-dot').forEach((dot,i)=>dot.classList.toggle('active',i===cinemaSceneIndex));
+    const toggleArabic=document.getElementById('cinemaToggleArabic');
+    if(toggleArabic)toggleArabic.textContent=cinemaArabicVisible?'إخفاء الترجمة العربية':'إظهار الترجمة العربية';
+    const extra=document.querySelector('.cinema-extra-body');
+    if(extra){
+      const title=extra.querySelector('h3');const paras=extra.querySelectorAll('p');
+      if(title)title.textContent=scene.title;
+      if(paras[0])paras[0].textContent=scene.ar;
+      if(paras.length>2)paras[2].textContent='المشهد '+(cinemaSceneIndex+1)+' من 4. النص الإنجليزي هنا سرد تعليمي مبسّط للأحداث، وليس اقتباسًا حرفيًا من الرواية.';
+    }
+  }
+
   function renderStory(){
     const scene=chapterOneScenes[cinemaSceneIndex];
     const dots=chapterOneScenes.map((item,i)=>'<button type="button" class="cinema-dot '+(i===cinemaSceneIndex?'active':'')+'" data-action="cinema-go" data-scene="'+i+'" aria-label="المشهد '+(i+1)+'"></button>').join('');
@@ -2560,17 +2605,17 @@
       '<div class="cinema-shell" id="cinemaMovie">'+
         '<div class="cinema-topline"><span>THE COUNT OF MONTE CRISTO</span><span>SCENE '+String(cinemaSceneIndex+1).padStart(2,'0')+' / 04</span><span>1815 · MARSEILLE</span></div>'+
         '<div class="cinema-screen">'+
-          '<img class="cinema-frame-image" src="'+esc(scene.image)+'" alt="'+esc(scene.imageAlt)+'" loading="eager" decoding="async" fetchpriority="high"><div class="cinema-vignette"></div>'+
-          '<div class="cinema-scene-label">● '+esc(scene.place)+'</div>'+
+          '<img id="cinemaFrameImage" class="cinema-frame-image" src="'+esc(scene.image)+'" alt="'+esc(scene.imageAlt)+'" loading="eager" decoding="async" fetchpriority="high"><div class="cinema-vignette"></div>'+
+          '<div class="cinema-scene-label">● <span id="cinemaScenePlace">'+esc(scene.place)+'</span></div>'+
           '<div class="cinema-subtitle-card">'+
-            '<div class="cinema-speaker">'+esc(scene.speaker)+'</div>'+
-            '<p class="cinema-english" dir="ltr">'+esc(scene.en)+'</p>'+
-            (cinemaArabicVisible?'<div class="cinema-arabic" dir="rtl">'+esc(scene.ar)+'</div>':'')+
+            '<div class="cinema-speaker" id="cinemaSpeaker">'+esc(scene.speaker)+'</div>'+
+            '<p class="cinema-english" id="cinemaEnglishSubtitle" dir="ltr">'+esc(scene.en)+'</p>'+
+            '<div class="cinema-arabic" id="cinemaArabicSubtitle" dir="rtl" '+(cinemaArabicVisible?'':'hidden')+'>'+esc(scene.ar)+'</div>'+
           '</div>'+
         '</div>'+
         '<div class="cinema-player-controls"><div class="cinema-progress"><div class="cinema-progress-fill" style="width:'+((cinemaSceneIndex+1)/chapterOneScenes.length*100)+'%"></div></div>'+
-        '<div class="cinema-control-row"><button class="cinema-control secondary" type="button" data-action="cinema-prev" '+(cinemaSceneIndex===0?'disabled':'')+'>⏮ السابق</button><div class="cinema-dots">'+dots+'</div><button class="cinema-control primary" type="button" data-action="cinema-next">'+(cinemaSceneIndex===chapterOneScenes.length-1?'إعادة المشاهدة ↻':'التالي ⏭')+'</button></div>'+
-        '<div class="cinema-utility-row"><button class="cinema-utility" type="button" data-action="cinema-speak">🔊 تشغيل الإنجليزي</button><button class="cinema-utility" type="button" data-action="cinema-toggle-ar">'+(cinemaArabicVisible?'إخفاء الترجمة العربية':'إظهار الترجمة العربية')+'</button><button class="cinema-utility" type="button" data-action="cinema-fullscreen">⛶ ملء الشاشة</button></div></div>'+
+        '<div class="cinema-control-row"><div class="cinema-dots">'+dots+'</div><button class="cinema-utility" type="button" data-action="cinema-prev" title="المشهد السابق">⏮ السابق</button><button class="cinema-utility" type="button" data-action="cinema-next" title="المشهد التالي">التالي ⏭</button></div>'+
+        '<div class="cinema-utility-row"><button class="cinema-utility" type="button" data-action="cinema-speak">🔊 تشغيل الإنجليزي</button><button class="cinema-utility" id="cinemaToggleArabic" type="button" data-action="cinema-toggle-ar">'+(cinemaArabicVisible?'إخفاء الترجمة العربية':'إظهار الترجمة العربية')+'</button><button class="cinema-utility" id="cinemaFullscreenButton" type="button" data-action="cinema-fullscreen">⛶ ملء الشاشة</button></div><div class="cinema-wheel-hint">حرّك عجلة الماوس داخل الفيلم للتنقل بين المشاهد · أو استخدم ↑ و ↓</div></div>'+
       '</div>'+
       '<details class="cinema-extra"><summary>تفاصيل المشهد والشخصيات</summary><div class="cinema-extra-body"><h3>'+esc(scene.title)+'</h3><p>'+esc(scene.ar)+'</p><p>الشخصيات الظاهرة في أحداث الفصل:</p><div class="cinema-people">'+peopleHtml+'</div><p>المشهد '+(cinemaSceneIndex+1)+' من 4. النص الإنجليزي هنا سرد تعليمي مبسّط للأحداث، وليس اقتباسًا حرفيًا من الرواية.</p></div></details>'+
       '<div class="cinema-endline"><span>END OF CHAPTER 01</span><b>من عودة السفينة إلى اعتقال إدموند</b><p>استخدم التالي والسابق لمتابعة اللقطات بالترتيب.</p></div>'+
@@ -2587,17 +2632,23 @@
     if(action==='speak-word'){speakWord(b.dataset.word);return}
     if(action==='toggle-ui-sound'){uiSoundEnabled=!uiSoundEnabled;safeSetJSON(UI_SOUND_KEY,uiSoundEnabled);updateSoundButton();if(uiSoundEnabled)playUiSound();return}
     playUiSound();
-    if(action==='cinema-next'){cinemaSceneIndex=cinemaSceneIndex===chapterOneScenes.length-1?0:cinemaSceneIndex+1;if(window.speechSynthesis)window.speechSynthesis.cancel();render();return;}
-    if(action==='cinema-prev'){cinemaSceneIndex=Math.max(0,cinemaSceneIndex-1);if(window.speechSynthesis)window.speechSynthesis.cancel();render();return;}
-    if(action==='cinema-go'){cinemaSceneIndex=Math.max(0,Math.min(chapterOneScenes.length-1,Number(b.dataset.scene)||0));if(window.speechSynthesis)window.speechSynthesis.cancel();render();return;}
-    if(action==='cinema-toggle-ar'){cinemaArabicVisible=!cinemaArabicVisible;render();return;}
+    if(action==='cinema-next'){updateCinemaScene(cinemaSceneIndex===chapterOneScenes.length-1?0:cinemaSceneIndex+1);return;}
+    if(action==='cinema-prev'){updateCinemaScene(Math.max(0,cinemaSceneIndex-1));return;}
+    if(action==='cinema-go'){updateCinemaScene(Number(b.dataset.scene)||0);return;}
+    if(action==='cinema-toggle-ar'){cinemaArabicVisible=!cinemaArabicVisible;const subtitle=document.getElementById('cinemaArabicSubtitle');if(subtitle)subtitle.hidden=!cinemaArabicVisible;const toggle=document.getElementById('cinemaToggleArabic');if(toggle)toggle.textContent=cinemaArabicVisible?'إخفاء الترجمة العربية':'إظهار الترجمة العربية';return;}
     if(action==='cinema-speak'){speakWord(chapterOneScenes[cinemaSceneIndex].en);return;}
     if(action==='cinema-fullscreen'){
       const movie=document.getElementById('cinemaMovie');
       if(!movie)return;
-      if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>toast('تعذر الخروج من ملء الشاشة.'));}
-      else if(movie.requestFullscreen){movie.requestFullscreen().catch(()=>toast('المتصفح لم يسمح بملء الشاشة.'));}
-      else toast('ملء الشاشة غير مدعوم في هذا المتصفح.');
+      if(document.fullscreenElement){
+        if(document.exitFullscreen)document.exitFullscreen().catch(()=>toast('تعذر الخروج من ملء الشاشة.'));
+      }else{
+        const request=movie.requestFullscreen||movie.webkitRequestFullscreen;
+        if(request){
+          try{const result=request.call(movie,{navigationUI:'hide'});if(result&&typeof result.catch==='function')result.catch(()=>toast('المتصفح لم يسمح بملء الشاشة.'));}
+          catch(err){toast('تعذر تشغيل ملء الشاشة في هذا المتصفح.');}
+        }else toast('ملء الشاشة غير مدعوم في هذا المتصفح.');
+      }
       return;
     }
     if(action==='cinema-character'){const name=b.dataset.name;const notes={'Edmond Dantès':'البطل: بحّار شاب أمين وماهر، يعود إلى مارسيليا ويحلم بمستقبل سعيد.','Mercédès':'خطيبة إدموند، وتنتظر الزواج منه.','Monsieur Morrel':'صاحب السفينة Pharaon، ويقدّر كفاءة إدموند ويعده بالترقية.','Danglars':'محاسب السفينة، وتدفعه الغيرة إلى التآمر على إدموند.','Fernand':'يحب مرسيدس ويغار من إدموند، فيشارك في المؤامرة.'};toast(notes[name]||name);return;}
@@ -2620,6 +2671,17 @@
     if(action==='start-errors'){startChallenge('errors','all',true);return}
     if(action==='play-again'){view=challenge.type==='grammar'?'setup-grammar':challenge.type==='errors'?'mistakes':'setup-vocab';setupType=challenge.type==='grammar'?'grammar':'vocab';selectedFilter='all';challenge=null;render();return}
   });
+  let cinemaWheelBusy=false;
+  document.addEventListener('wheel',e=>{
+    if(view!=='story'||!e.target.closest('#cinemaMovie'))return;
+    if(Math.abs(e.deltaY)<24)return;
+    e.preventDefault();
+    if(cinemaWheelBusy)return;
+    cinemaWheelBusy=true;
+    updateCinemaScene(cinemaSceneIndex+(e.deltaY>0?1:-1));
+    window.setTimeout(()=>{cinemaWheelBusy=false;},550);
+  },{passive:false});
+
   document.addEventListener('toggle',e=>{
     if(e.target.matches?.('.unit-details')){
       const id=Number(e.target.dataset.unitId);
@@ -2639,6 +2701,13 @@
   },true);
   document.addEventListener('input',e=>{if(e.target.id==='wordSearch'){searchTerm=e.target.value;const y=window.scrollY;disconnectWordCardsObserver();const html=renderWords();appContent.innerHTML=html;hydrateOpenWordUnits();const input=$('#wordSearch');input?.focus();input?.setSelectionRange(searchTerm.length,searchTerm.length);window.scrollTo(0,y)}});
   document.addEventListener('keydown',e=>{
+    if(view==='story'){
+      const tag=document.activeElement?.tagName?.toLowerCase();
+      if(tag!=='input'&&tag!=='textarea'&&tag!=='select'){
+        if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();updateCinemaScene(cinemaSceneIndex+1);return;}
+        if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();updateCinemaScene(cinemaSceneIndex-1);return;}
+      }
+    }
     if(view!=='challenge'||!challenge)return;const tag=document.activeElement?.tagName?.toLowerCase();if(tag==='input'||tag==='textarea')return;
     if(challenge.phase==='question'&&['1','2','3','4'].includes(e.key)){e.preventDefault();chooseAnswer(Number(e.key)-1)}
     if(e.key==='Enter'){e.preventDefault();if(challenge.phase==='correct')nextAfterCorrect();else if(challenge.phase==='wrong')restartChallenge()}
@@ -2648,6 +2717,12 @@
   if(!safeSetJSON(STORAGE_KEY,progress)){toast('التخزين المحلي مش متاح؛ التقدم الحالي ممكن مايتحفظش بعد قفل الصفحة.')}
   render();
   updateSoundButton();
+  document.addEventListener('fullscreenchange',()=>{
+    const button=document.getElementById('cinemaFullscreenButton');
+    const movie=document.getElementById('cinemaMovie');
+    if(button)button.textContent=(document.fullscreenElement===movie)?'⛶ خروج من ملء الشاشة':'⛶ ملء الشاشة';
+  });
+
   
   // Quiet Arena Ghost: it stays still and speaks only when clicked.
   (() => {
