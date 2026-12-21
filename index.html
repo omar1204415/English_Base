@@ -1806,69 +1806,70 @@
 
 
     
-    /* ===== Cinematic Story Player ===== */
-    .cinema-page{max-width:980px;margin:0 auto}
-    .cinema-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:4px 0 20px}
+    /* ===== Immersive Cinematic Story Player ===== */
+    .cinema-page{max-width:1240px;margin:0 auto}
+    .cinema-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:4px 0 16px}
     .cinema-heading h2{font-size:clamp(23px,3vw,34px);font-weight:900;margin:0;line-height:1.25}
     .cinema-heading p{color:var(--muted);font-size:13px;margin:8px 0 0;line-height:1.7}
     .cinema-count{display:flex;align-items:baseline;gap:6px;color:var(--gold);border-right:1px solid var(--line);padding-right:18px;flex:0 0 auto}
     .cinema-count b{font:700 38px Georgia,serif}.cinema-count span{font-size:10px;font-weight:900;letter-spacing:1px}
-    .cinema-shell{overflow:hidden;border:1px solid rgba(181,139,78,.42);border-radius:22px;background:#17130f;box-shadow:0 22px 55px rgba(0,0,0,.28)}
-    .cinema-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 17px;background:linear-gradient(90deg,#241b13,#322316,#241b13);color:#d8bc89;font-size:9px;font-weight:900;letter-spacing:1.5px}
-    .cinema-screen{position:relative;isolation:isolate;aspect-ratio:16/9;min-height:0;max-height:560px;overflow:hidden;background:#20180f}
-    .cinema-frame-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#17130f;image-rendering:auto}
-    /* Each scene is its own original 16:9 image. Keep the complete frame visible: no crop and no stretch. */
-    .cinema-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,12,.22),transparent 25%,transparent 44%,rgba(8,7,6,.82)),linear-gradient(90deg,rgba(8,7,6,.08),transparent 28%,transparent 72%,rgba(8,7,6,.12));pointer-events:none}
-    .cinema-scene-label{position:absolute;top:17px;left:18px;padding:8px 12px;border:1px solid rgba(224,187,124,.52);border-radius:999px;background:rgba(17,15,14,.58);backdrop-filter:blur(9px);color:#f5e5c8;font-size:9px;font-weight:900;letter-spacing:1px;direction:ltr}
+    .cinema-shell{overflow:hidden;border:1px solid rgba(181,139,78,.34);border-radius:16px;background:#090807;box-shadow:0 24px 70px rgba(0,0,0,.38)}
+    .cinema-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;background:linear-gradient(90deg,#100e0c,#21180f,#100e0c);color:#d8bc89;font-size:10px;font-weight:900;letter-spacing:1.4px}
+    .cinema-screen{position:relative;isolation:isolate;aspect-ratio:16/9;min-height:0;max-height:760px;overflow:hidden;background:#080706}
+    .cinema-frame-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#080706;image-rendering:auto;animation:cinemaSceneFade .8s ease both}
+    @keyframes cinemaSceneFade{from{opacity:.35;filter:brightness(.72)}to{opacity:1;filter:brightness(1)}}
+    .cinema-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.16),transparent 18%,transparent 48%,rgba(5,5,7,.08) 62%,rgba(5,5,7,.82) 100%);pointer-events:none}
+    .cinema-scene-label{position:absolute;top:16px;left:17px;padding:6px 10px;border:1px solid rgba(224,187,124,.35);border-radius:999px;background:rgba(8,8,9,.32);backdrop-filter:blur(8px);color:#f5e5c8;font-size:9px;font-weight:900;letter-spacing:1.2px;direction:ltr}
     .cinema-scene-label span{color:#e6b85f;margin-right:5px}
-    .cinema-scene-focus{position:absolute;right:18px;top:17px;padding:8px 12px;max-width:45%;border:1px solid rgba(224,187,124,.32);border-radius:999px;background:rgba(17,15,14,.5);backdrop-filter:blur(8px);color:#fff3df;font-size:11px;font-weight:800}
-    .cinema-subtitle-card{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:min(790px,calc(100% - 36px));padding:15px 19px 12px;border:1px solid rgba(218,177,108,.75);border-radius:17px;background:linear-gradient(110deg,rgba(20,18,18,.90),rgba(32,25,19,.88));box-shadow:0 14px 35px rgba(0,0,0,.3);text-align:center;color:#fff4e2}
-    .cinema-speaker{display:inline-block;margin:0 auto 8px;padding:5px 12px;border:1px solid rgba(218,177,108,.45);border-radius:999px;background:linear-gradient(130deg,#79502a,#a56d32);color:#fff1d8;font-size:10px;font-weight:900;letter-spacing:1px}
-    .cinema-english{font-family:Georgia,'Times New Roman',serif;font-size:clamp(14px,1.65vw,19px);line-height:1.5;margin:0;color:#fff7ea}
-    .cinema-arabic{margin-top:7px;padding-top:7px;border-top:1px solid rgba(218,177,108,.32);font-size:clamp(12px,1.3vw,15px);line-height:1.7;color:#f4d7a5}
-    .cinema-subtitle-tools{display:flex;justify-content:center;gap:8px;margin-top:10px}
-    .cinema-subtitle-tools button{border:1px solid rgba(226,190,135,.44);border-radius:9px;padding:6px 10px;background:rgba(255,255,255,.08);color:#f5e9d7;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
-    .cinema-subtitle-tools button:hover{background:rgba(255,255,255,.16)}
-    .cinema-player-controls{padding:12px 17px 16px;background:#19140f;color:#f5e9d7}
-    .cinema-progress{height:4px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:13px}
+    .cinema-scene-focus{display:none}
+    .cinema-subtitle-card{position:absolute;left:0;bottom:0;transform:none;width:100%;padding:30px clamp(18px,5vw,64px) 18px;border:0;border-radius:0;background:linear-gradient(180deg,rgba(7,7,8,0),rgba(7,7,8,.68) 28%,rgba(7,7,8,.91));box-shadow:none;text-align:center;color:#fff4e2}
+    .cinema-speaker{display:block;width:max-content;margin:0 auto 5px;padding:0;border:0;background:none;color:#e8c78e;font-size:9px;font-weight:900;letter-spacing:1.8px}
+    .cinema-english{font-family:Georgia,'Times New Roman',serif;font-size:clamp(15px,1.8vw,22px);font-weight:600;line-height:1.4;margin:0 auto;color:#fffaf2;max-width:1000px;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+    .cinema-arabic{margin:5px auto 0;padding:0;border:0;font-size:clamp(12px,1.35vw,16px);line-height:1.5;color:#f4d7a5;max-width:1000px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+    .cinema-subtitle-tools{display:none}
+    .cinema-player-controls{padding:11px 16px 13px;background:#100d0a;color:#f5e9d7}
+    .cinema-progress{height:3px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:11px}
     .cinema-progress-fill{height:100%;background:linear-gradient(90deg,#aa7940,#f3d18f);border-radius:99px;transition:width .25s}
     .cinema-control-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .cinema-control{min-height:38px;padding:8px 14px;border-radius:11px;font:inherit;font-size:12px;font-weight:900;cursor:pointer;transition:filter .2s,transform .2s}
+    .cinema-control{min-height:34px;padding:7px 12px;border-radius:9px;font:inherit;font-size:11px;font-weight:900;cursor:pointer;transition:filter .2s,transform .2s}
     .cinema-control:disabled{opacity:.35;cursor:not-allowed}
     .cinema-control:not(:disabled):hover{filter:brightness(1.13);transform:translateY(-1px)}
-    .cinema-control.secondary{border:1px solid rgba(218,177,108,.36);background:rgba(255,255,255,.06);color:#f3e6d3}
-    .cinema-control.primary{border:1px solid #e4b967;background:linear-gradient(135deg,#d7a04b,#a96b2e);color:#25180e;box-shadow:0 5px 16px rgba(181,123,52,.18)}
+    .cinema-control.secondary{border:1px solid rgba(218,177,108,.27);background:rgba(255,255,255,.045);color:#f3e6d3}
+    .cinema-control.primary{border:1px solid #b98b49;background:linear-gradient(135deg,#c49349,#865321);color:#fff8eb;box-shadow:none}
     .cinema-dots{display:flex;gap:8px;align-items:center}
-    .cinema-dot{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.32);cursor:pointer;transition:width .2s,background .2s}
-    .cinema-dot.active{width:25px;background:#e7bd78}
-    .cinema-below{display:grid;grid-template-columns:1.1fr .9fr;gap:13px;margin-top:16px}
-    .cinema-side-card{padding:17px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
-    .cinema-side-kicker{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:1.4px}
-    .cinema-side-card h3{margin:6px 0 8px;font-size:17px;font-weight:900}
-    .cinema-side-card>p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
-    .cinema-side-note{display:block;margin-top:10px;color:var(--muted);font-size:10px;line-height:1.7}
-    .cinema-people{display:flex;gap:7px;flex-wrap:wrap}
+    .cinema-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.3);cursor:pointer;transition:width .2s,background .2s}
+    .cinema-dot.active{width:22px;background:#e7bd78}
+    .cinema-utility-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+    .cinema-utility{border:1px solid rgba(218,177,108,.2);border-radius:8px;padding:6px 10px;background:rgba(255,255,255,.035);color:#d8c9ad;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+    .cinema-utility:hover{background:rgba(255,255,255,.09);color:#fff}
+    .cinema-extra{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+    .cinema-extra summary{padding:12px 15px;cursor:pointer;list-style:none;font-weight:800;color:var(--text);display:flex;justify-content:space-between;gap:10px}
+    .cinema-extra summary::-webkit-details-marker{display:none}
+    .cinema-extra summary:after{content:"＋";color:var(--gold)}
+    .cinema-extra[open] summary:after{content:"−"}
+    .cinema-extra-body{padding:0 15px 15px;color:var(--muted);font-size:12px;line-height:1.8}
+    .cinema-extra-body h3{color:var(--text);font-size:15px;margin:2px 0 6px}
+    .cinema-people{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
     .cinema-person{border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:var(--surface2);color:var(--text);font:inherit;font-size:10px;font-weight:800;cursor:pointer}
     .cinema-person:hover{border-color:var(--gold);color:var(--gold)}
-    .cinema-endline{text-align:center;margin:17px 0 12px;padding:20px 14px;border:1px solid var(--line);border-radius:17px;background:var(--surface)}
+    .cinema-endline{text-align:center;margin:12px 0 8px;padding:13px 14px;color:var(--muted);font-size:11px;line-height:1.7}
     .cinema-endline span{display:block;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:1.6px}
-    .cinema-endline b{display:block;margin:6px 0;font-size:17px}
-    .cinema-endline p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
+    .cinema-endline b{display:block;margin:4px 0;color:var(--text);font-size:14px}
+    .cinema-endline p{margin:0}
     @media(max-width:760px){
       .cinema-heading{align-items:flex-start}.cinema-count{padding-right:10px}.cinema-count b{font-size:30px}
       .cinema-screen{aspect-ratio:16/9;min-height:0}
-      .cinema-topline{font-size:8px;padding:10px 12px}
-      .cinema-scene-label{top:10px;left:10px;font-size:8px;padding:6px 9px}
-      .cinema-scene-focus{top:10px;right:10px;font-size:9px;padding:6px 9px;max-width:52%}
-      .cinema-subtitle-card{bottom:10px;width:calc(100% - 20px);padding:10px 11px 9px}
-      .cinema-speaker{font-size:9px;margin-bottom:5px}.cinema-english{font-size:13px;line-height:1.38}.cinema-arabic{font-size:11px;line-height:1.5;margin-top:5px;padding-top:5px}
-      .cinema-subtitle-tools{margin-top:7px}.cinema-subtitle-tools button{font-size:9px;padding:5px 8px}
-      .cinema-player-controls{padding:10px}.cinema-control-row{gap:6px}.cinema-control{font-size:10px;padding:7px 9px;min-height:34px}.cinema-dots{gap:5px}
-      .cinema-below{grid-template-columns:1fr}.cinema-side-card{padding:14px}
+      .cinema-topline{font-size:8px;padding:8px 10px}
+      .cinema-scene-label{top:8px;left:8px;font-size:7px;padding:5px 7px}
+      .cinema-subtitle-card{padding:19px 11px 10px}
+      .cinema-speaker{font-size:8px;margin-bottom:3px}
+      .cinema-english{font-size:clamp(12px,3.3vw,16px);line-height:1.3}
+      .cinema-arabic{font-size:clamp(10px,2.8vw,13px);line-height:1.35;margin-top:3px}
+      .cinema-player-controls{padding:9px}.cinema-control-row{gap:5px}.cinema-control{font-size:9px;padding:6px 8px;min-height:31px}.cinema-dots{gap:5px}
+      .cinema-utility-row{margin-top:7px}.cinema-utility{font-size:9px;padding:5px 8px}
     }
-    @media(prefers-reduced-motion:reduce){.cinema-frame-image,.cinema-dot,.cinema-progress-fill,.cinema-control{transition:none}}
-
-  </style>
+    @media(prefers-reduced-motion:reduce){.cinema-frame-image,.cinema-dot,.cinema-progress-fill,.cinema-control{transition:none;animation:none}}
+</style>
 </head>
 <body>
   <div class="ambient"><div class="blob one"></div><div class="blob two"></div><div class="blob three"></div></div>
@@ -2555,27 +2556,28 @@
     const people = ['Edmond Dantès','Mercédès','Monsieur Morrel','Danglars','Fernand'];
     const peopleHtml=people.map(name=>'<button type="button" class="cinema-person" data-action="cinema-character" data-name="'+esc(name)+'">'+esc(name)+'</button>').join('');
     return '<section class="page cinema-page">'+
-      '<div class="cinema-heading"><div><div class="eyebrow">THE COUNT OF MONTE CRISTO · INTERACTIVE MOVIE</div><h2>Chapter 1 — The Arrival at Marseilles</h2><p>شاهد أحداث الفصل الأول كمشاهد سينمائية متتابعة. أنت المتحكم في الانتقال بين اللقطات.</p></div><div class="cinema-count"><b>01</b><span>OF 06</span></div></div>'+
-      '<div class="cinema-shell">'+
-        '<div class="cinema-topline"><span>CHAPTER 01</span><span>SCENE '+String(cinemaSceneIndex+1).padStart(2,'0')+' / 04</span><span>1815 · FRANCE</span></div>'+
+      '<div class="cinema-heading"><div><div class="eyebrow">THE COUNT OF MONTE CRISTO · CINEMATIC STORY</div><h2>Chapter 1 — The Arrival at Marseilles</h2><p>مشاهد القصة بترتيبها — شغّل الصوت أو أخفِ الترجمة واستمتع بالمشهد.</p></div><div class="cinema-count"><b>01</b><span>OF 06</span></div></div>'+
+      '<div class="cinema-shell" id="cinemaMovie">'+
+        '<div class="cinema-topline"><span>THE COUNT OF MONTE CRISTO</span><span>SCENE '+String(cinemaSceneIndex+1).padStart(2,'0')+' / 04</span><span>1815 · MARSEILLE</span></div>'+
         '<div class="cinema-screen">'+
           '<img class="cinema-frame-image" src="'+esc(scene.image)+'" alt="'+esc(scene.imageAlt)+'" loading="eager" decoding="async" fetchpriority="high"><div class="cinema-vignette"></div>'+
-          '<div class="cinema-scene-label"><span>●</span> '+esc(scene.place)+'</div>'+
-          '<div class="cinema-scene-focus">'+esc(scene.focus)+'</div>'+
-          '<div class="cinema-subtitle-card"><div class="cinema-speaker">'+esc(scene.speaker)+'</div><p class="cinema-english" dir="ltr">'+esc(scene.en)+'</p>'+
-          (cinemaArabicVisible?'<div class="cinema-arabic" dir="rtl">'+esc(scene.ar)+'</div>':'')+
-          '<div class="cinema-subtitle-tools"><button type="button" data-action="cinema-speak">🔊 اسمع الإنجليزي</button><button type="button" data-action="cinema-toggle-ar">'+(cinemaArabicVisible?'إخفاء الترجمة':'إظهار الترجمة')+'</button></div></div>'+
+          '<div class="cinema-scene-label">● '+esc(scene.place)+'</div>'+
+          '<div class="cinema-subtitle-card">'+
+            '<div class="cinema-speaker">'+esc(scene.speaker)+'</div>'+
+            '<p class="cinema-english" dir="ltr">'+esc(scene.en)+'</p>'+
+            (cinemaArabicVisible?'<div class="cinema-arabic" dir="rtl">'+esc(scene.ar)+'</div>':'')+
+          '</div>'+
         '</div>'+
         '<div class="cinema-player-controls"><div class="cinema-progress"><div class="cinema-progress-fill" style="width:'+((cinemaSceneIndex+1)/chapterOneScenes.length*100)+'%"></div></div>'+
-        '<div class="cinema-control-row"><button class="cinema-control secondary" type="button" data-action="cinema-prev" '+(cinemaSceneIndex===0?'disabled':'')+'>→ السابق</button><div class="cinema-dots">'+dots+'</div><button class="cinema-control primary" type="button" data-action="cinema-next">'+(cinemaSceneIndex===chapterOneScenes.length-1?'إعادة المشاهدة ↻':'المشهد التالي ←')+'</button></div></div>'+
+        '<div class="cinema-control-row"><button class="cinema-control secondary" type="button" data-action="cinema-prev" '+(cinemaSceneIndex===0?'disabled':'')+'>⏮ السابق</button><div class="cinema-dots">'+dots+'</div><button class="cinema-control primary" type="button" data-action="cinema-next">'+(cinemaSceneIndex===chapterOneScenes.length-1?'إعادة المشاهدة ↻':'التالي ⏭')+'</button></div>'+
+        '<div class="cinema-utility-row"><button class="cinema-utility" type="button" data-action="cinema-speak">🔊 تشغيل الإنجليزي</button><button class="cinema-utility" type="button" data-action="cinema-toggle-ar">'+(cinemaArabicVisible?'إخفاء الترجمة العربية':'إظهار الترجمة العربية')+'</button><button class="cinema-utility" type="button" data-action="cinema-fullscreen">⛶ ملء الشاشة</button></div></div>'+
       '</div>'+
-      '<div class="cinema-below"><section class="cinema-side-card"><span class="cinema-side-kicker">WHAT IS HAPPENING?</span><h3>'+esc(scene.title)+'</h3><p>'+esc(scene.ar)+'</p><div class="cinema-side-note">المشهد '+(cinemaSceneIndex+1)+' من 4 · ملخص تعليمي مبسّط، والحوار مكتوب للتوضيح وليس اقتباسًا حرفيًا.</div></section>'+
-      '<section class="cinema-side-card"><span class="cinema-side-kicker">CHARACTERS IN CHAPTER 1</span><h3>الشخصيات</h3><div class="cinema-people">'+peopleHtml+'</div><p class="cinema-side-note">اضغط على اسم أي شخصية للتعرّف على دورها في القصة.</p></section></div>'+
-      '<div class="cinema-endline"><span>END OF CHAPTER 01</span><b>من الأمل والترقية إلى بداية الخيانة</b><p>دي تجربة الفصل الأول باستخدام الصور الموجودة حاليًا. باقي الفصول هنضيفها بنفس نظام المشاهد بعد مراجعة شكل التجربة.</p></div>'+
+      '<details class="cinema-extra"><summary>تفاصيل المشهد والشخصيات</summary><div class="cinema-extra-body"><h3>'+esc(scene.title)+'</h3><p>'+esc(scene.ar)+'</p><p>الشخصيات الظاهرة في أحداث الفصل:</p><div class="cinema-people">'+peopleHtml+'</div><p>المشهد '+(cinemaSceneIndex+1)+' من 4. النص الإنجليزي هنا سرد تعليمي مبسّط للأحداث، وليس اقتباسًا حرفيًا من الرواية.</p></div></details>'+
+      '<div class="cinema-endline"><span>END OF CHAPTER 01</span><b>من عودة السفينة إلى اعتقال إدموند</b><p>استخدم التالي والسابق لمتابعة اللقطات بالترتيب.</p></div>'+
     '</section>';
   }
 
-  function renderSources(){const sources=[['فهرس كتاب English Secondary للصف الثالث الثانوي — سهل','عرض ترتيب وحدات الترم الأول والثاني والدروس والرواية.','https://sahl.io/eg/book/1430/ثالث-ثانوي/English'],['Unit 1 — Inside the World of Care','مفردات أولية وقاعدة Present Perfect ومصطلحات الطوارئ.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-1-inside-the-world-of-care/'],['Unit 2 — The Power of Machines','قاعدة Reported Speech وأمثلة مفردات من تدريبات الوحدة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-2-the-power-of-machines/'],['Unit 3 — Protect Nature, Protect Future','مفردات العدالة المناخية وقاعدة Modal Verbs.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-3-protect-nature-protect-future/'],['Unit 4 — Marine Life','مفردات الحياة البحرية والصفات المركبة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-4-marine-life/'],['Unit 5 — From Muscles to Mindset','مفردات مهارات المستقبل وقاعدة Causative Have/Get.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-5-from-muscles-to-mindset/'],['Unit 6 — Let’s Hang Out!','مفردات التواصل الاجتماعي وقاعدة Reported Questions.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-6-lets-hang-out/'],['كتاب الوزارة — رابط الترم الأول المذكور في المواصفات','الرابط الرسمي المُشار إليه لكتاب الطالب؛ لم تنجح أداة التصفح في فتحه أثناء إعداد النسخة.','https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf'],['كتاب الوزارة — English Secondary 3, Term 1 (2025/2026)','مرجع رسمي لترتيب الوحدات ومفردات الدروس المتاحة؛ أسماء الوحدات الست تطابق الوحدات المستخدمة هنا.','https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3.pdf'],['DooDoo — كلمات الوحدات الست','يعرض أعدادًا إجمالية كبيرة لكل وحدة، لكنه يتيح علنًا أول 20 كلمة فقط من كل قائمة؛ استخدمناه للتحقق من كلمات ظاهرة لا لادعاء اكتمالها.','https://learndoodoo.com/grades/secondary-3/'],['Darslab — خطة دروس English Secondary 3','مطابقة ترتيب الدروس وصفحات الوحدات ومفردات سياقية من دروس الترم الأول 2026/2027.','https://darslab.com/eg/en/eg12/english/'],['Englishway — Unit 1 vocabulary reference','مرجع إضافي لبعض مفردات وتعبيرات الوحدة الأولى وصيغ الكلمات.','https://cdn1.mrenglishawy.com/files/Unit-1-Englishawy.pdf'],['المعاصر 2027 — كراسة التسميع (مقتطفات منشورة)','المقال يعرض عينات من أسئلة وكلمات الكراسة، وليس قائمة المفردات الكاملة.','https://shbabbek.com/show/280118']];return `<section class="page">${shellHead('CONTENT REFERENCES','مصادر المحتوى 🔎','المراجع اللي اتبني عليها ترتيب الوحدات وقوائم الكلمات والقواعد.') }<div class="source-note">تنبيه للشفافية: فهرس الوحدات والقواعد تم التحقق منه عبر مصادر تعليمية تعرض طبعة 2026/2027. رابط PDF لكتاب الوزارة لم يكن قابلًا للفتح من أداة التصفح وقت إعداد الملف؛ لذلك لم أزعم استخراج كل مفردات الكتاب الرسمي. القائمة الحالية أولية وتحتاج مطابقة نهائية بالكتاب أو صور الصفحات.</div><div class="source-list">${sources.map(s=>`<a class="source-link" href="${esc(s[2])}" target="_blank" rel="noopener"><span><b>${esc(s[0])}</b><br><small>${esc(s[1])}</small></span><span>↗</span></a>`).join('')}</div></section>`}
+    function renderSources(){const sources=[['فهرس كتاب English Secondary للصف الثالث الثانوي — سهل','عرض ترتيب وحدات الترم الأول والثاني والدروس والرواية.','https://sahl.io/eg/book/1430/ثالث-ثانوي/English'],['Unit 1 — Inside the World of Care','مفردات أولية وقاعدة Present Perfect ومصطلحات الطوارئ.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-1-inside-the-world-of-care/'],['Unit 2 — The Power of Machines','قاعدة Reported Speech وأمثلة مفردات من تدريبات الوحدة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-2-the-power-of-machines/'],['Unit 3 — Protect Nature, Protect Future','مفردات العدالة المناخية وقاعدة Modal Verbs.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-3-protect-nature-protect-future/'],['Unit 4 — Marine Life','مفردات الحياة البحرية والصفات المركبة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-4-marine-life/'],['Unit 5 — From Muscles to Mindset','مفردات مهارات المستقبل وقاعدة Causative Have/Get.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-5-from-muscles-to-mindset/'],['Unit 6 — Let’s Hang Out!','مفردات التواصل الاجتماعي وقاعدة Reported Questions.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-6-lets-hang-out/'],['كتاب الوزارة — رابط الترم الأول المذكور في المواصفات','الرابط الرسمي المُشار إليه لكتاب الطالب؛ لم تنجح أداة التصفح في فتحه أثناء إعداد النسخة.','https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf'],['كتاب الوزارة — English Secondary 3, Term 1 (2025/2026)','مرجع رسمي لترتيب الوحدات ومفردات الدروس المتاحة؛ أسماء الوحدات الست تطابق الوحدات المستخدمة هنا.','https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3.pdf'],['DooDoo — كلمات الوحدات الست','يعرض أعدادًا إجمالية كبيرة لكل وحدة، لكنه يتيح علنًا أول 20 كلمة فقط من كل قائمة؛ استخدمناه للتحقق من كلمات ظاهرة لا لادعاء اكتمالها.','https://learndoodoo.com/grades/secondary-3/'],['Darslab — خطة دروس English Secondary 3','مطابقة ترتيب الدروس وصفحات الوحدات ومفردات سياقية من دروس الترم الأول 2026/2027.','https://darslab.com/eg/en/eg12/english/'],['Englishway — Unit 1 vocabulary reference','مرجع إضافي لبعض مفردات وتعبيرات الوحدة الأولى وصيغ الكلمات.','https://cdn1.mrenglishawy.com/files/Unit-1-Englishawy.pdf'],['المعاصر 2027 — كراسة التسميع (مقتطفات منشورة)','المقال يعرض عينات من أسئلة وكلمات الكراسة، وليس قائمة المفردات الكاملة.','https://shbabbek.com/show/280118']];return `<section class="page">${shellHead('CONTENT REFERENCES','مصادر المحتوى 🔎','المراجع اللي اتبني عليها ترتيب الوحدات وقوائم الكلمات والقواعد.') }<div class="source-note">تنبيه للشفافية: فهرس الوحدات والقواعد تم التحقق منه عبر مصادر تعليمية تعرض طبعة 2026/2027. رابط PDF لكتاب الوزارة لم يكن قابلًا للفتح من أداة التصفح وقت إعداد الملف؛ لذلك لم أزعم استخراج كل مفردات الكتاب الرسمي. القائمة الحالية أولية وتحتاج مطابقة نهائية بالكتاب أو صور الصفحات.</div><div class="source-list">${sources.map(s=>`<a class="source-link" href="${esc(s[2])}" target="_blank" rel="noopener"><span><b>${esc(s[0])}</b><br><small>${esc(s[1])}</small></span><span>↗</span></a>`).join('')}</div></section>`}
   function render(){updateHeader();applyTheme();document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view||((view==='setup'&&b.dataset.nav==='setup-'+setupType))));let html='';if(view==='home')html=renderHome();else if(view==='setup-vocab'||view==='setup-grammar'){setupType=view==='setup-vocab'?'vocab':'grammar';html=renderSetup()}else if(view==='challenge')html=renderChallenge();else if(view==='words')html=renderWords();else if(view==='grammar')html=renderGrammar();else if(view==='mistakes')html=renderMistakes();else if(view==='story')html=renderStory();else if(view==='sources')html=renderSources();disconnectWordCardsObserver();appContent.classList.remove('frame-refresh');appContent.innerHTML=html;void appContent.offsetWidth;appContent.classList.add('frame-refresh');if(view==='words')hydrateOpenWordUnits();updateHeader()}
 
   // ---------- أحداث الواجهة ----------
@@ -2590,6 +2592,14 @@
     if(action==='cinema-go'){cinemaSceneIndex=Math.max(0,Math.min(chapterOneScenes.length-1,Number(b.dataset.scene)||0));if(window.speechSynthesis)window.speechSynthesis.cancel();render();return;}
     if(action==='cinema-toggle-ar'){cinemaArabicVisible=!cinemaArabicVisible;render();return;}
     if(action==='cinema-speak'){speakWord(chapterOneScenes[cinemaSceneIndex].en);return;}
+    if(action==='cinema-fullscreen'){
+      const movie=document.getElementById('cinemaMovie');
+      if(!movie)return;
+      if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>toast('تعذر الخروج من ملء الشاشة.'));}
+      else if(movie.requestFullscreen){movie.requestFullscreen().catch(()=>toast('المتصفح لم يسمح بملء الشاشة.'));}
+      else toast('ملء الشاشة غير مدعوم في هذا المتصفح.');
+      return;
+    }
     if(action==='cinema-character'){const name=b.dataset.name;const notes={'Edmond Dantès':'البطل: بحّار شاب أمين وماهر، يعود إلى مارسيليا ويحلم بمستقبل سعيد.','Mercédès':'خطيبة إدموند، وتنتظر الزواج منه.','Monsieur Morrel':'صاحب السفينة Pharaon، ويقدّر كفاءة إدموند ويعده بالترقية.','Danglars':'محاسب السفينة، وتدفعه الغيرة إلى التآمر على إدموند.','Fernand':'يحب مرسيدس ويغار من إدموند، فيشارك في المؤامرة.'};toast(notes[name]||name);return;}
     if(action==='toggle-favorite'){toggleFavoriteWord(b.dataset.wordId);return}
     if(action==='load-word-batch'){const slot=b.closest('.unit-words-slot');if(slot)appendWordBatch(slot);return}
