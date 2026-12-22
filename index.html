@@ -1935,8 +1935,8 @@
     .ghost-room-overview-stat span,.ghost-room-overview-stat small{display:block;color:var(--muted);font-size:11px}.ghost-room-overview-stat small{font-size:9px;margin-top:6px}
     .ghost-room-stage{position:relative;isolation:isolate;overflow:hidden;min-height:390px;aspect-ratio:16/7.5;border-radius:22px;border:1px solid rgba(255,255,255,.13);box-shadow:0 22px 52px rgba(0,0,0,.22);background:radial-gradient(ellipse at 50% 24%,#40566b 0,#24364a 42%,#172336 100%);margin:0 0 17px}
     .ghost-room-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 35%,rgba(0,0,0,.18));z-index:-1}
-    .ghost-room-stage.room-moon{background:radial-gradient(ellipse at 50% 22%,#55517f 0,#292d50 46%,#151e36 100%)}
-    .ghost-room-stage.room-royal{background:radial-gradient(ellipse at 50% 18%,#756246 0,#41364a 43%,#1e2636 100%)}
+    .ghost-room-stage.moon-room{background:radial-gradient(ellipse at 50% 22%,#55517f 0,#292d50 46%,#151e36 100%)}
+    .ghost-room-stage.royal-room{background:radial-gradient(ellipse at 50% 18%,#756246 0,#41364a 43%,#1e2636 100%)}
     .ghost-room-window{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:28%;height:42%;border:8px solid rgba(221,202,170,.42);border-bottom-width:12px;border-radius:48% 48% 8px 8px;background:linear-gradient(180deg,#172a46,#455b75 62%,#cf9a6e);box-shadow:0 0 0 3px rgba(24,31,47,.25),0 0 40px rgba(134,172,211,.18);overflow:hidden}
     .ghost-room-window:before,.ghost-room-window:after{content:"";position:absolute;background:rgba(225,214,187,.48)}.ghost-room-window:before{width:5px;top:0;bottom:0;left:50%;transform:translateX(-50%)}.ghost-room-window:after{height:5px;left:0;right:0;top:55%}
     .ghost-room-moon{position:absolute;top:13%;right:18%;width:32px;height:32px;border-radius:50%;background:#f3dfad;box-shadow:0 0 28px rgba(243,223,173,.65)}
@@ -3177,6 +3177,10 @@
     const say=text=>{message.textContent=text;dynamic.innerHTML='';};
     const addActions=items=>{dynamic.innerHTML=items.map(item=>'<button type="button" data-ghost-action="'+item.action+'">'+item.label+'</button>').join('');};
     const welcome=()=>{
+      if(progress.ghostCheckin&&progress.ghostCheckin.day===localDay()){
+        const moods={focused:'كنت متحمس آخر مرة، نكمل بنفس الطاقة؟',bored:'آخر مرة قلت إنك زهقان؛ نغيّر طريقة المذاكرة النهارده؟',tired:'فاكر إنك قلت إن تركيزك قليل. نبدأ بحاجة خفيفة ومن غير استعجال؟',rest:'خدت راحتك؟ نرجع براحة وبخطوة صغيرة وقت ما تكون جاهز.'};
+        return (moods[progress.ghostCheckin.mood]||'نورت تاني!')+' 👻';
+      }
       if(progress.lastCompletedChallenge){
         const type=progress.lastCompletedChallenge.type==='grammar'?'القواعد':progress.lastCompletedChallenge.type==='errors'?'بنك الأخطاء':'الكلمات';
         return 'نورت تاني 👻 آخر مرة خلصت جولة '+type+'. تحب نكمل من هنا ولا نغيّر الجو؟';
