@@ -1852,6 +1852,8 @@
     .cinema-utility-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:9px}
     .cinema-utility{border:1px solid rgba(218,177,108,.2);border-radius:8px;padding:6px 10px;background:rgba(255,255,255,.035);color:#d8c9ad;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
     .cinema-utility:hover{background:rgba(255,255,255,.09);color:#fff}
+    .cinema-utility.narrator-button{border-color:rgba(224,187,124,.52);background:linear-gradient(135deg,rgba(166,119,57,.28),rgba(105,72,36,.2));color:#f5d9a7;padding:8px 14px}
+    .cinema-utility.narrator-button[aria-pressed="true"]{background:linear-gradient(135deg,#7d3f32,#572a25);border-color:#c77f69;color:#fff0e9}
     .cinema-extra{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
     .cinema-extra summary{padding:12px 15px;cursor:pointer;list-style:none;font-weight:800;color:var(--text);display:flex;justify-content:space-between;gap:10px}
     .cinema-extra summary::-webkit-details-marker{display:none}
@@ -2313,7 +2315,7 @@
   const grammarFilters=[
     {id:'all',label:'كل القواعد'},{id:'Present Perfect',label:'Present Perfect'},{id:'Reported Statements & Commands',label:'Reported Speech'},{id:'Modals of Deduction, Blame & Regret',label:'Modals'},{id:'Adjectives & Compound Adjectives',label:'Adjectives'},{id:'Causative: Have & Get',label:'Causative'},{id:'Reported Questions',label:'Reported Questions'},{id:'review1',label:'Review 1'},{id:'review2',label:'Review 2'}
   ];
-  function navigate(next){view=next;searchTerm='';if(next==='setup-vocab'){setupType='vocab';selectedFilter='all'}if(next==='setup-grammar'){setupType='grammar';selectedFilter='all'}render()}
+  function navigate(next){if(next!=='story'&&cinemaNarrationActive)stopCinemaNarrator();view=next;searchTerm='';if(next==='setup-vocab'){setupType='vocab';selectedFilter='all'}if(next==='setup-grammar'){setupType='grammar';selectedFilter='all'}render()}
   function updateHeader(){const level=currentLevel(),xp=xpInLevel();$('#levelNumber').textContent=level;$('#levelTop').textContent=level;$('#xpTop').textContent=xp;$('#streakTop').textContent=progress.streak;$('#levelRing').style.setProperty('--progress',`${xp*3.6}deg`);const xpBar=$('#xpTopBar');if(xpBar)xpBar.style.width=`${xp}%`;}
   function toast(message){let el=document.querySelector('.toast');if(el)el.remove();el=document.createElement('div');el.className='toast';el.textContent=message;document.body.appendChild(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),2600)}
   function confetti(amount=34){for(let i=0;i<amount;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=['#9b7bff','#50dec9','#ff76b7','#ffd27a','#65e7a4'][i%5];p.style.animationDelay=(Math.random()*.35)+'s';p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');p.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(p);setTimeout(()=>p.remove(),2300)}}
@@ -2553,18 +2555,99 @@
   function renderMistakes(){const list=progress.mistakes;if(!list.length)return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩','كل سؤال غلطت فيه بيتحفظ هنا، ولما تجاوبه صح بيتشال تلقائيًا.') }<div class="empty glass"><div class="empty-ico">🎉</div><h3>بنك الأخطاء فاضي!</h3><p>مفيش أسئلة محتاجة مراجعة دلوقتي. حافظ على مستواك!</p><button class="btn" data-nav="setup-vocab">ابدأ تحدي جديد</button></div></section>`;return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩',`عندك ${list.length} سؤال محتاج مراجعة. الإجابة الصحيحة عليه هتشيله من البنك.`)}<div class="filter-panel glass"><div class="filter-foot" style="border:0;padding:0;margin:0"><div><b>${list.length}</b> <span class="muted">سؤال محفوظ</span></div><button class="btn" data-action="start-errors">ابدأ تحدي الأخطاء 🎯</button></div></div>${list.map(q=>`<article class="mistake-card glass"><h4>${q.prompt}</h4><p>الإجابة الصحيحة: <b>${esc(q.correct)}</b></p><div class="mistake-meta"><span>${esc(unitById(q.unit)?.title||'سؤال محفوظ')} · ${esc(q.topic||'')}</span><span>${esc(q.type==='grammar'?'Grammar':'Vocabulary')}</span></div></article>`).join('')}</section>`}
   
   const chapterOneScenes = [
-    {title:"The Pharaon Returns to Marseille",place:"MARSEILLE HARBOUR · 1815",speaker:"NARRATOR",en:"In 1815, the Pharaon reaches the port of Marseille. Edmond Dantès, only nineteen, has brought the ship home safely after the captain died during the voyage.",ar:"في عام 1815، تصل سفينة فرعون إلى ميناء مارسيليا. إدموند دانتيس، الذي لم يتجاوز التاسعة عشرة، أعاد السفينة بسلام بعد وفاة القبطان أثناء الرحلة.",image:"Ch1.png",imageAlt:"Edmond Dantès aboard the Pharaon as it arrives at Marseille harbour",focus:"عودة إدموند إلى الميناء"},
-    {title:"A Promising Future",place:"THE HARBOUR · 1815",speaker:"MONSIEUR MORREL",en:"You have done an excellent job, Edmond. I intend to make you the new captain.",ar:"لقد أديت عملًا رائعًا يا إدموند. أنوي تعيينك القبطان الجديد.",image:"ch1_morrel_promise_v2_1797894986677.jpg",imageAlt:"Morrel congratulates Edmond as Mercédès and Edmond's father celebrate beside them at the harbour",focus:"وعد موريل لإدموند بالترقية"},
-    {title:"The Secret Letter",place:"A TAVERN · MARSEILLE",speaker:"NARRATOR",en:"Danglars is jealous of Edmond's success, while Fernand envies his relationship with Mercédès. They secretly prepare a letter falsely accusing Edmond.",ar:"يشعر دانجلار بالغيرة من نجاح إدموند، بينما يحقد فرناند على علاقته بمرسيدس. يتعاون الاثنان سرًا لإعداد خطاب يتهم إدموند زورًا.",image:"ch1_secret_letter_1797895137008.jpg",imageAlt:"Danglars writes a secret letter while Fernand watches in a candlelit tavern",focus:"كتابة الخطاب السري"},
-    {title:"The Engagement Interrupted",place:"THE ENGAGEMENT CELEBRATION · MARSEILLE",speaker:"NARRATOR",en:"During Edmond and Mercédès' engagement celebration, officers arrive and arrest Edmond on suspicion of treason.",ar:"أثناء حفل خطوبة إدموند ومرسيدس، يصل الضباط ويلقون القبض على إدموند للاشتباه في الخيانة.",image:"ch1_engagement_arrest_v2_1797895470795.jpg",imageAlt:"Edmond is arrested during his engagement celebration as Mercédès looks on in shock",focus:"اعتقال إدموند أثناء الاحتفال"}
+    {title:"The Pharaon Returns to Marseille",place:"MARSEILLE HARBOUR · 1815",speaker:"NARRATOR",en:"In 1815, the merchant ship Pharaon finally returns to the port of Marseille. Its captain has died during the voyage, so the young sailor Edmond Dantès has taken command and brought the ship safely home.",ar:"في عام 1815، تعود سفينة فرعون التجارية أخيرًا إلى ميناء مارسيليا. كان قبطانها قد توفي أثناء الرحلة، لذلك تولّى البحّار الشاب إدموند دانتيس قيادتها وأعادها إلى الميناء بسلام.",image:"Ch1.png",imageAlt:"Edmond Dantès aboard the Pharaon as it arrives at Marseille harbour",focus:"عودة إدموند إلى الميناء"},
+    {title:"A Promising Future",place:"THE HARBOUR · 1815",speaker:"NARRATOR",en:"On the quay, Edmond is welcomed by his father and Mercédès. The shipowner, Monsieur Morrel, is pleased with Edmond's work and promises to appoint him as the new captain of the Pharaon.",ar:"على رصيف الميناء، يلتقي إدموند بوالده ومرسيدس. ويُعجب موريل، صاحب السفينة، بعمل إدموند ويعده بتعيينه القبطان الجديد لسفينة فرعون.",image:"ch1_morrel_promise_v2_1797894986677.jpg",imageAlt:"Morrel congratulates Edmond as Mercédès and Edmond's father celebrate beside them at the harbour",focus:"وعد موريل لإدموند بالترقية"},
+    {title:"The Secret Letter",place:"A TAVERN · MARSEILLE",speaker:"NARRATOR",en:"Elsewhere, Danglars grows jealous of Edmond's success, while Fernand envies his love for Mercédès. The two men meet in a tavern, where Danglars writes a secret letter falsely accusing Edmond of treason.",ar:"في مكان آخر، يشعر دانجلار بالغيرة من نجاح إدموند، بينما يحقد فرناند على حب إدموند لمرسيدس. يلتقي الرجلان في حانة، ويكتب دانجلار خطابًا سريًا يتهم إدموند زورًا بالخيانة.",image:"ch1_secret_letter_1797895137008.jpg",imageAlt:"Danglars writes a secret letter while Fernand watches in a candlelit tavern",focus:"كتابة الخطاب السري"},
+    {title:"The Engagement Interrupted",place:"THE ENGAGEMENT CELEBRATION · MARSEILLE",speaker:"NARRATOR",en:"During Edmond and Mercédès' engagement celebration, officers suddenly arrive with an order to arrest him. Edmond's happy evening turns upside down as he is taken away on suspicion of treason.",ar:"أثناء حفل خطوبة إدموند ومرسيدس، يصل الضباط فجأة ومعهم أمر بالقبض عليه. تنقلب ليلته السعيدة رأسًا على عقب عندما يصطحبونه للاشتباه في الخيانة.",image:"ch1_engagement_arrest_v2_1797895470795.jpg",imageAlt:"Edmond is arrested during his engagement celebration as Mercédès looks on in shock",focus:"اعتقال إدموند أثناء الاحتفال"}
   ];
   let cinemaSceneIndex = 0;
   let cinemaArabicVisible = true;
-  function updateCinemaScene(nextIndex){
+  let cinemaNarrationActive = false;
+  let cinemaNarrationToken = 0;
+
+  function updateNarratorButton(){
+    const button=document.getElementById('cinemaNarratorButton');
+    if(button){
+      button.textContent=cinemaNarrationActive?'■ إيقاف الراوي':'▶ ابدأ الفيلم بصوت الراوي';
+      button.setAttribute('aria-pressed',String(cinemaNarrationActive));
+    }
+  }
+
+  function stopCinemaNarrator(showMessage=false){
+    cinemaNarrationActive=false;
+    cinemaNarrationToken++;
+    if(window.speechSynthesis)window.speechSynthesis.cancel();
+    updateNarratorButton();
+    if(showMessage)toast('تم إيقاف الراوي.');
+  }
+
+  function chooseNarratorVoice(){
+    const voices=window.speechSynthesis?.getVoices?.()||[];
+    const english=voices.filter(v=>/^en(-|_)/i.test(v.lang||''));
+    return english.find(v=>/en-GB/i.test(v.lang||'')&&/natural|google uk english female|uk english/i.test(v.name||''))||
+      english.find(v=>/en-GB/i.test(v.lang||''))||
+      english.find(v=>/en-US/i.test(v.lang||''))||
+      english[0]||null;
+  }
+
+  function speakCinemaScene(index,token){
+    const speech=window.speechSynthesis;
+    if(!cinemaNarrationActive||token!==cinemaNarrationToken||!speech||typeof SpeechSynthesisUtterance==='undefined')return;
+    const scene=chapterOneScenes[index];
+    const utterance=new SpeechSynthesisUtterance(scene.en);
+    const voice=chooseNarratorVoice();
+    utterance.lang=voice?.lang||'en-GB';
+    if(voice)utterance.voice=voice;
+    utterance.rate=.86;
+    utterance.pitch=.94;
+    utterance.volume=.82;
+    utterance.onend=()=>{
+      if(!cinemaNarrationActive||token!==cinemaNarrationToken)return;
+      if(cinemaSceneIndex>=chapterOneScenes.length-1){
+        cinemaNarrationActive=false;
+        cinemaNarrationToken++;
+        updateNarratorButton();
+        toast('انتهى الشابتر الأول 🎬');
+        return;
+      }
+      updateCinemaScene(cinemaSceneIndex+1,{fromNarrator:true});
+      speakCinemaScene(cinemaSceneIndex,token);
+    };
+    utterance.onerror=(event)=>{
+      if(token!==cinemaNarrationToken||event.error==='canceled'||event.error==='interrupted')return;
+      stopCinemaNarrator();
+      toast('تعذر تشغيل صوت الراوي. جرّب صوتًا إنجليزيًا آخر من إعدادات المتصفح.');
+    };
+    speech.speak(utterance);
+  }
+
+  function toggleCinemaNarrator(){
+    const speech=window.speechSynthesis;
+    if(!speech||typeof SpeechSynthesisUtterance==='undefined'){
+      toast('صوت الراوي غير مدعوم في هذا المتصفح. جرّب Chrome أو Edge.');
+      return;
+    }
+    if(cinemaNarrationActive){stopCinemaNarrator(true);return;}
+    speech.cancel();
+    cinemaNarrationActive=true;
+    cinemaNarrationToken++;
+    updateNarratorButton();
+    speakCinemaScene(cinemaSceneIndex,cinemaNarrationToken);
+  }
+
+  function updateCinemaScene(nextIndex,options={}){
     const next=Math.max(0,Math.min(chapterOneScenes.length-1,nextIndex));
     if(next===cinemaSceneIndex)return;
+    const continueNarration=cinemaNarrationActive&&!options.fromNarrator;
+    let nextToken=cinemaNarrationToken;
+    if(continueNarration){
+      cinemaNarrationToken++;
+      nextToken=cinemaNarrationToken;
+      if(window.speechSynthesis)window.speechSynthesis.cancel();
+    }else if(!options.fromNarrator&&window.speechSynthesis){
+      window.speechSynthesis.cancel();
+    }
     cinemaSceneIndex=next;
-    if(window.speechSynthesis)window.speechSynthesis.cancel();
     const scene=chapterOneScenes[cinemaSceneIndex];
     const img=document.getElementById('cinemaFrameImage');
     const place=document.getElementById('cinemaScenePlace');
@@ -2573,7 +2656,10 @@
     const arabic=document.getElementById('cinemaArabicSubtitle');
     const number=document.getElementById('cinemaSceneNumber');
     const progressFill=document.getElementById('cinemaProgressFill');
-    if(!img||!place||!speaker||!english||!arabic||!number||!progressFill){render();return;}
+    if(!img||!place||!speaker||!english||!arabic||!number||!progressFill){
+      if(continueNarration)stopCinemaNarrator();
+      render();return;
+    }
     img.src=scene.image;
     img.alt=scene.imageAlt;
     img.style.animation='none';
@@ -2596,6 +2682,7 @@
       if(paras[0])paras[0].textContent=scene.ar;
       if(paras.length>2)paras[2].textContent='المشهد '+(cinemaSceneIndex+1)+' من 4. النص الإنجليزي هنا سرد تعليمي مبسّط للأحداث، وليس اقتباسًا حرفيًا من الرواية.';
     }
+    if(continueNarration)speakCinemaScene(cinemaSceneIndex,nextToken);
   }
 
   function renderStory(){
@@ -2618,7 +2705,7 @@
         '</div>'+
         '<div class="cinema-player-controls"><div class="cinema-progress"><div class="cinema-progress-fill" id="cinemaProgressFill" style="width:'+((cinemaSceneIndex+1)/chapterOneScenes.length*100)+'%"></div></div>'+
         '<div class="cinema-control-row cinema-wheel-navigation"><div class="cinema-dots">'+dots+'</div><span>عجلة الماوس للتنقل بين الأحداث</span></div>'+
-        '<div class="cinema-utility-row"><button class="cinema-utility" type="button" data-action="cinema-speak">🔊 تشغيل الإنجليزي</button><button class="cinema-utility" id="cinemaToggleArabic" type="button" data-action="cinema-toggle-ar">'+(cinemaArabicVisible?'إخفاء الترجمة العربية':'إظهار الترجمة العربية')+'</button><button class="cinema-utility" id="cinemaFullscreenButton" type="button" data-action="cinema-fullscreen">⛶ ملء الشاشة</button></div><div class="cinema-wheel-hint">حرّك عجلة الماوس داخل الفيلم للتنقل بين المشاهد · أو استخدم ↑ و ↓</div></div>'+
+        '<div class="cinema-utility-row"><button class="cinema-utility narrator-button" type="button" id="cinemaNarratorButton" data-action="cinema-narrator-toggle" aria-pressed="false">▶ ابدأ الفيلم بصوت الراوي</button><button class="cinema-utility" id="cinemaToggleArabic" type="button" data-action="cinema-toggle-ar">'+(cinemaArabicVisible?'إخفاء الترجمة العربية':'إظهار الترجمة العربية')+'</button><button class="cinema-utility" id="cinemaFullscreenButton" type="button" data-action="cinema-fullscreen">⛶ ملء الشاشة</button></div><div class="cinema-wheel-hint">حرّك عجلة الماوس داخل الفيلم للتنقل بين المشاهد · أو استخدم ↑ و ↓</div></div>'+
       '</div>'+
       '<details class="cinema-extra"><summary>تفاصيل المشهد والشخصيات</summary><div class="cinema-extra-body"><h3>'+esc(scene.title)+'</h3><p>'+esc(scene.ar)+'</p><p>الشخصيات الظاهرة في أحداث الفصل:</p><div class="cinema-people">'+peopleHtml+'</div><p>المشهد '+(cinemaSceneIndex+1)+' من 4. النص الإنجليزي هنا سرد تعليمي مبسّط للأحداث، وليس اقتباسًا حرفيًا من الرواية.</p></div></details>'+
       '<div class="cinema-endline"><span>END OF CHAPTER 01</span><b>من عودة السفينة إلى اعتقال إدموند</b><p>استخدم التالي والسابق لمتابعة اللقطات بالترتيب.</p></div>'+
@@ -2639,7 +2726,7 @@
     if(action==='cinema-prev'){updateCinemaScene(Math.max(0,cinemaSceneIndex-1));return;}
     if(action==='cinema-go'){updateCinemaScene(Number(b.dataset.scene)||0);return;}
     if(action==='cinema-toggle-ar'){cinemaArabicVisible=!cinemaArabicVisible;const subtitle=document.getElementById('cinemaArabicSubtitle');if(subtitle)subtitle.hidden=!cinemaArabicVisible;const toggle=document.getElementById('cinemaToggleArabic');if(toggle)toggle.textContent=cinemaArabicVisible?'إخفاء الترجمة العربية':'إظهار الترجمة العربية';return;}
-    if(action==='cinema-speak'){speakWord(chapterOneScenes[cinemaSceneIndex].en);return;}
+    if(action==='cinema-narrator-toggle'){toggleCinemaNarrator();return;}
     if(action==='cinema-fullscreen'){
       const movie=document.getElementById('cinemaMovie');
       if(!movie)return;
