@@ -1790,19 +1790,28 @@
     @media(max-width:760px){.word-load-sentinel{margin:4px 11px 11px}}
 
   
-    /* Arena Ghost: a quiet, stationary study companion */
+    /* Arena Ghost: interactive study companion */
     .arena-ghost-widget{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;flex-direction:column;align-items:flex-start;gap:8px;direction:rtl}
-    .arena-ghost-toggle{width:66px;height:72px;padding:4px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 5px 9px rgba(65,45,30,.16))}
+    .arena-ghost-toggle{width:66px;height:72px;padding:4px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 5px 9px rgba(65,45,30,.16));transition:transform .2s}
+    .arena-ghost-toggle:hover{transform:translateY(-4px) rotate(-4deg)}
     .arena-ghost-toggle svg{display:block;width:100%;height:100%;overflow:visible}
     .arena-ghost-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:18px}
-    .arena-ghost-bubble{display:none;position:relative;max-width:min(245px,calc(100vw - 38px));padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 8px 24px rgba(45,32,22,.13);font-size:13px;font-weight:700;line-height:1.7}
-    .arena-ghost-bubble.is-open{display:block}
-    .arena-ghost-bubble p{margin:0 0 8px}
-    .arena-ghost-actions{display:flex;align-items:center;gap:7px}
-    .arena-ghost-actions button{border:1px solid var(--line);border-radius:9px;padding:5px 9px;background:var(--surface2);color:var(--text);font:inherit;font-size:11px;font-weight:800;cursor:pointer}
-    .arena-ghost-actions button:hover{border-color:var(--gold)}
-    .arena-ghost-caption{font-size:10px;color:var(--muted,#88796b);font-weight:600}
-    @media(max-width:760px){.arena-ghost-widget{left:10px;bottom:12px;gap:5px}.arena-ghost-toggle{width:56px;height:62px}.arena-ghost-bubble{font-size:12px}}
+    .arena-ghost-bubble{display:none;position:relative;width:min(310px,calc(100vw - 28px));padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--surface);color:var(--text);box-shadow:0 12px 32px rgba(45,32,22,.18);font-size:13px;font-weight:700;line-height:1.7;backdrop-filter:blur(16px)}
+    .arena-ghost-bubble.is-open{display:block;animation:rise .18s ease both}
+    .arena-ghost-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+    .arena-ghost-title{font-size:13px;font-weight:900;color:var(--text)}
+    .arena-ghost-close{width:25px;height:25px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--muted);font:inherit;cursor:pointer}
+    .arena-ghost-bubble p{margin:0 0 10px}
+    .arena-ghost-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:10px}
+    .arena-ghost-quick button,.arena-ghost-dynamic button{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:var(--surface2);color:var(--text);font:inherit;font-size:11px;font-weight:800;cursor:pointer;transition:.18s}
+    .arena-ghost-quick button:hover,.arena-ghost-dynamic button:hover{border-color:var(--gold);transform:translateY(-1px)}
+    .arena-ghost-quick button.primary{background:rgba(184,155,120,.16);border-color:rgba(184,155,120,.42)}
+    .arena-ghost-dynamic{margin-top:9px}
+    .arena-ghost-word{display:block;font-size:19px;direction:ltr;text-align:left;color:var(--gold);font-weight:900;line-height:1.3}
+    .arena-ghost-meaning{display:block;margin-top:3px;color:var(--text);font-size:13px}
+    .arena-ghost-meta{display:block;margin-top:7px;color:var(--muted);font-size:10px;font-weight:700}
+    .arena-ghost-caption{display:block;margin-top:9px;font-size:10px;color:var(--muted,#88796b);font-weight:600}
+    @media(max-width:760px){.arena-ghost-widget{left:10px;bottom:12px;gap:5px}.arena-ghost-toggle{width:56px;height:62px}.arena-ghost-bubble{font-size:12px;width:min(300px,calc(100vw - 24px))}.arena-ghost-quick button{padding:8px 6px}}
 
 
     
@@ -3006,44 +3015,158 @@
   });
 
   
-  // Quiet Arena Ghost: it stays still and speaks only when clicked.
-  (() => {
+  // Arena Ghost: initialize after its markup is parsed, then provide real study actions.
+  document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.getElementById('arenaGhostToggle');
     const bubble = document.getElementById('arenaGhostBubble');
     const message = document.getElementById('arenaGhostMessage');
     const next = document.getElementById('arenaGhostNext');
-    if (!toggle || !bubble || !message || !next) return;
-    const lines = [
-      'خد وقتك في المذاكرة، خطوة صغيرة كل يوم بتفرق. 🌟',
-      'لو محتار تبدأ منين، جرّب تراجع الكلمات الأول.',
-      'الغلط مش مشكلة؛ المهم تفهم الإجابة وتتعلم منها.',
-      'افتكر تاخد راحة بسيطة بين جلسات المذاكرة. ☕',
-      'جاهز لتحدي صغير؟ اختبر نفسك في كام سؤال!'
-    ];
-    let lineIndex = -1;
+    const dynamic = document.getElementById('arenaGhostDynamic');
+    if (!toggle || !bubble || !message || !next || !dynamic) return;
+
+    const tips = {
+      home: [
+        'اختار حاجة واحدة تذاكرها دلوقتي بدل ما تشتت نفسك بين الأقسام.',
+        'جولة قصيرة كل يوم أحسن من تجميع المذاكرة لآخر الأسبوع.',
+        'ابدأ بالكلمات اللي بتتلخبط فيها، وبعدها جرّب اختبار شامل.'
+      ],
+      words: [
+        'جرّب تخفي المعنى وتحاول تفتكره قبل ما تكشفه.',
+        'اسمع نطق الكلمة وكررها بصوتك، وبعدها حطها في جملة.',
+        'ضيف الكلمات الصعبة للمفضلة عشان ترجع لها بسرعة.'
+      ],
+      grammar: [
+        'اقرأ المثال الأول، وحدد علامة القاعدة في الجملة قبل ما تحفظها.',
+        'قارن بين مثالين مختلفين؛ ده بيساعدك تلاحظ الفرق بين القواعد.',
+        'بعد المراجعة افتح اختبار القواعد عشان تتأكد إنك فهمت.'
+      ],
+      challenge: [
+        'اقرأ الجملة كاملة قبل ما تختار؛ أحيانًا كلمة واحدة بتغيّر المعنى.',
+        'لو غلطت، اقرأ التفسير وحاول تعرف ليه الاختيارات التانية مش مناسبة.',
+        'خد بالك من الكلمات اللي بتحدد الزمن أو تركيب الجملة.'
+      ],
+      mistakes: [
+        'راجع سبب الغلطة، مش الإجابة الصحيحة بس.',
+        'لما تجاوب السؤال المحفوظ صح، بيتشال تلقائيًا من بنك الأخطاء.',
+        'ابدأ بأقدم نقطة لسه بتتكرر معاك.'
+      ],
+      story: [
+        'تقدر تتنقل بين مشاهد القصة من الأسهم أو بالسحب على الشاشة.',
+        'شغّل الراوي واسمع المشهد مع متابعة الترجمة العربية.',
+        'خد بالك من أسماء الشخصيات والأحداث؛ هتساعدك تفهم تسلسل القصة.'
+      ],
+      default: [
+        'أنا أقدر أساعدك تراجع كلمة أو تبدأ اختبار من هنا.',
+        'اختار مهمة صغيرة، وأنا هفتحها لك مباشرة.',
+        'لو عندك أسئلة غلطت فيها، افتح بنك الأخطاء وراجعها.'
+      ]
+    };
+
+    let tipIndex = 0;
     const setOpen = (open) => {
       bubble.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
     };
+    const say = (text) => {
+      message.textContent = text;
+      dynamic.innerHTML = '';
+    };
+    const currentTips = () => tips[view] || tips.default;
+    const showTip = () => {
+      const list = currentTips();
+      message.textContent = list[tipIndex % list.length];
+      tipIndex++;
+      dynamic.innerHTML = '';
+    };
+    const showRandomWord = () => {
+      if (!Array.isArray(allVocab) || !allVocab.length) {
+        say('قائمة الكلمات مش متاحة دلوقتي. افتح قسم الكلمات وجرب تاني.');
+        return;
+      }
+      const word = allVocab[Math.floor(Math.random() * allVocab.length)];
+      message.innerHTML = '<span class="arena-ghost-word">' + esc(word.en) + '</span><span class="arena-ghost-meaning">' + esc(word.ar) + '</span><span class="arena-ghost-meta">مراجعة سريعة · Unit ' + esc(word.unit) + '</span>';
+      dynamic.innerHTML = '<button type="button" data-ghost-action="pronounce" data-word="' + esc(word.en) + '">🔊 اسمع النطق</button>';
+    };
+    const showProgress = () => {
+      const remain = xpInLevel() === 0 ? 100 : 100 - xpInLevel();
+      message.textContent = 'مستواك الحالي ' + currentLevel() + ' · عندك ' + progress.xp + ' XP · سلسلة المذاكرة ' + progress.streak + ' يوم · بنك الأخطاء فيه ' + progress.mistakes.length + ' سؤال. باقي ' + remain + ' XP للمستوى التالي.';
+      dynamic.innerHTML = '';
+    };
+
     toggle.addEventListener('click', () => {
       const open = toggle.getAttribute('aria-expanded') !== 'true';
-      if (open && lineIndex === -1) message.textContent = 'أهلًا! أنا شبح أرينا 👻 موجود لو احتجت مساعدة.';
+      if (open) {
+        tipIndex = 0;
+        say('أهلًا! أنا شبح أرينا 👻 اختار حاجة أساعدك بيها: نراجع كلمة، نبدأ اختبار، أو نشوف تقدمك.');
+      }
       setOpen(open);
     });
-    next.addEventListener('click', () => {
-      lineIndex = (lineIndex + 1) % lines.length;
-      message.textContent = lines[lineIndex];
+
+    next.addEventListener('click', showTip);
+
+    bubble.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-ghost-action]');
+      if (!button) return;
+      const action = button.dataset.ghostAction;
+      if (action === 'close') { setOpen(false); return; }
+      if (action === 'word') { showRandomWord(); return; }
+      if (action === 'pronounce') { speakWord(button.dataset.word || ''); return; }
+      if (action === 'progress') { showProgress(); return; }
+      if (action === 'vocab-quiz') {
+        setOpen(false);
+        startChallenge('vocab', 'all', false);
+        return;
+      }
+      if (action === 'grammar-quiz') {
+        setOpen(false);
+        startChallenge('grammar', 'all', false);
+        return;
+      }
+      if (action === 'mistakes') {
+        if (!progress.mistakes.length) {
+          say('بنك الأخطاء فاضي حاليًا 🎉 جرّب اختبار كلمات أو قواعد عشان تتدرب.');
+          return;
+        }
+        setOpen(false);
+        navigate('mistakes');
+        return;
+      }
+      if (action === 'review-errors') {
+        if (!progress.mistakes.length) {
+          say('مفيش أسئلة محفوظة للمراجعة دلوقتي. خلينا نبدأ اختبار جديد.');
+          return;
+        }
+        setOpen(false);
+        startChallenge('errors', 'all', true);
+      }
     });
-  })();
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && bubble.classList.contains('is-open')) setOpen(false);
+    });
+  });
 
   </script>
 
   <div class="arena-ghost-widget" id="arenaGhostWidget">
     <div class="arena-ghost-bubble" id="arenaGhostBubble" role="status" aria-live="polite">
-      <p id="arenaGhostMessage">أهلًا! أنا شبح أرينا 👻 موجود لو احتجت مساعدة.</p>
-      <div class="arena-ghost-actions">
-        <button type="button" id="arenaGhostNext">قولّي حاجة تانية</button>
-        <span class="arena-ghost-caption">من غير حركة أو إزعاج</span>
+      <div class="arena-ghost-top">
+        <span class="arena-ghost-title">مساعد أرينا 👻</span>
+        <button type="button" class="arena-ghost-close" data-ghost-action="close" aria-label="إغلاق">×</button>
+      </div>
+      <p id="arenaGhostMessage">أهلًا! اختار حاجة أساعدك بيها.</p>
+      <div class="arena-ghost-dynamic" id="arenaGhostDynamic"></div>
+      <div class="arena-ghost-quick">
+        <button type="button" data-ghost-action="word">📖 راجع كلمة</button>
+        <button type="button" data-ghost-action="vocab-quiz" class="primary">🎯 اختبار كلمات</button>
+        <button type="button" data-ghost-action="grammar-quiz">🧠 اختبار قواعد</button>
+        <button type="button" data-ghost-action="mistakes">🧩 بنك الأخطاء</button>
+        <button type="button" data-ghost-action="review-errors">🔁 اختبرني في أخطائي</button>
+        <button type="button" data-ghost-action="progress">⭐ تقدمي</button>
+      </div>
+      <div class="arena-ghost-actions" style="margin-top:9px">
+        <button type="button" id="arenaGhostNext">نصيحة تانية</button>
+        <span class="arena-ghost-caption">مساعد المذاكرة السريع</span>
       </div>
     </div>
     <button class="arena-ghost-toggle" id="arenaGhostToggle" type="button" aria-label="افتح مساعد أرينا الشبح" aria-expanded="false" aria-controls="arenaGhostBubble" title="مساعد أرينا">
