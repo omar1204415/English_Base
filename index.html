@@ -2568,7 +2568,6 @@
   let cinemaNarrationToken = 0;
   let cinemaNarrationTimer = null;
   let cinemaNarratorAudio = null;
-  let cinemaNarratorVoice = null;
 
   function updateNarratorButton(){
     const button=document.getElementById('cinemaNarratorButton');
@@ -2596,37 +2595,6 @@
     }
     updateNarratorButton();
     if(showMessage)toast('تم إيقاف الراوي.');
-  }
-
-  function chooseNarratorVoice(){
-    const voices=window.speechSynthesis?.getVoices?.()||[];
-    const maleName=/\b(andrew|brian|christopher|eric|guy|ryan|davis|tony|william|roger|steffan|thomas|arthur|daniel|oliver|george|david|mark|james|alex|liam|noah|matthew|fred|jorge|lee|rishi|alfie|aaron|owen|samuel|benjamin|michael|peter|paul|henry|jack|leo|male)\b/i;
-    const english=voices.filter(v=>/^en(-|_)/i.test(v.lang||'')&&!/google/i.test(v.name||'')&&maleName.test(v.name||''));
-    if(!english.length)return null;
-    const score=v=>{
-      const name=v.name||'';
-      return (/microsoft/i.test(name)?40:0)+(/online/i.test(name)?25:0)+(/natural|neural/i.test(name)?35:0)+(/en-GB/i.test(v.lang||'')?12:0)+(/en-US/i.test(v.lang||'')?8:0);
-    };
-    return english.sort((a,b)=>score(b)-score(a))[0]||null;
-  }
-
-  function waitForNarratorVoice(){
-    const speech=window.speechSynthesis;
-    const current=chooseNarratorVoice();
-    if(current)return Promise.resolve(current);
-    return new Promise(resolve=>{
-      let settled=false;
-      const finish=()=>{
-        if(settled)return;
-        settled=true;
-        speech.removeEventListener?.('voiceschanged',onChanged);
-        resolve(chooseNarratorVoice());
-      };
-      const onChanged=()=>finish();
-      speech.addEventListener?.('voiceschanged',onChanged);
-      speech.getVoices();
-      window.setTimeout(finish,1400);
-    });
   }
 
   function finishCinemaAudioScene(index,token){
