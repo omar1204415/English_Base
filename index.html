@@ -1823,8 +1823,16 @@
     .cinema-shell:fullscreen .cinema-wheel-hint{color:#e5d8c2}
     .cinema-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;background:linear-gradient(90deg,#100e0c,#21180f,#100e0c);color:#d8bc89;font-size:10px;font-weight:900;letter-spacing:1.4px}
     .cinema-screen{position:relative;isolation:isolate;aspect-ratio:16/9;min-height:0;max-height:760px;overflow:hidden;background:#080706}
-    .cinema-frame-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent;image-rendering:auto;animation:cinemaSceneFade .45s ease both}
+    .cinema-frame-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent;image-rendering:auto;transform-origin:center center;will-change:transform;animation:cinemaSceneFade .45s ease both,cinemaCameraSlow 28s ease-in-out infinite alternate}
     @keyframes cinemaSceneFade{from{opacity:.75}to{opacity:1}}
+    /* Slow, scene-specific camera moves: deliberately subtle so the full artwork stays readable. */
+    @keyframes cinemaCameraSlow{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.032) translate3d(-.28%,-.16%,0)}}
+    @keyframes cinemaCameraRight{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.026) translate3d(.32%,.1%,0)}}
+    @keyframes cinemaCameraLetter{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.03) translate3d(-.18%,-.22%,0)}}
+    @keyframes cinemaCameraLift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.028) translate3d(.1%,-.3%,0)}}
+    .cinema-frame-image.cinema-camera-2{animation:cinemaSceneFade .45s ease both,cinemaCameraRight 30s ease-in-out infinite alternate}
+    .cinema-frame-image.cinema-camera-3{transform-origin:64% 58%;animation:cinemaSceneFade .45s ease both,cinemaCameraLetter 29s ease-in-out infinite alternate}
+    .cinema-frame-image.cinema-camera-4{animation:cinemaSceneFade .45s ease both,cinemaCameraLift 30s ease-in-out infinite alternate}
     .cinema-vignette{display:none!important}
     .cinema-speaker,.cinema-english{display:none!important}
     @keyframes cinemaCaptionReveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
@@ -2828,6 +2836,7 @@
       if(continueNarration)stopCinemaNarrator();
       render();return;
     }
+    img.className='cinema-frame-image cinema-camera-'+(cinemaSceneIndex+1);
     img.src=scene.image;
     img.alt=scene.imageAlt;
     img.style.animation='none';
@@ -2863,7 +2872,7 @@
       '<div class="cinema-shell" id="cinemaMovie">'+
         '<div class="cinema-topline"><span>THE COUNT OF MONTE CRISTO</span><span id="cinemaSceneNumber">SCENE '+String(cinemaSceneIndex+1).padStart(2,'0')+' / 04</span><span>1815 · MARSEILLE</span></div>'+
         '<div class="cinema-screen">'+
-          '<img id="cinemaFrameImage" class="cinema-frame-image" src="'+esc(scene.image)+'" alt="'+esc(scene.imageAlt)+'" loading="eager" decoding="async" fetchpriority="high">'+
+          '<img id="cinemaFrameImage" class="cinema-frame-image cinema-camera-'+(cinemaSceneIndex+1)+'" src="'+esc(scene.image)+'" alt="'+esc(scene.imageAlt)+'" loading="eager" decoding="async" fetchpriority="high">'+
           '<div class="cinema-scene-label">● <span id="cinemaScenePlace">'+esc(scene.place)+'</span></div>'+
           '<div class="cinema-subtitle-card">'+
             '<div class="cinema-speaker" id="cinemaSpeaker">'+esc(scene.speaker)+'</div>'+
