@@ -1823,9 +1823,13 @@
     .cinema-shell:fullscreen .cinema-wheel-hint{color:#e5d8c2}
     .cinema-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;background:linear-gradient(90deg,#100e0c,#21180f,#100e0c);color:#d8bc89;font-size:10px;font-weight:900;letter-spacing:1.4px}
     .cinema-screen{position:relative;isolation:isolate;aspect-ratio:16/9;min-height:0;max-height:760px;overflow:hidden;background:#080706}
-    .cinema-frame-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#080706;image-rendering:auto;animation:cinemaSceneFade .8s ease both}
-    @keyframes cinemaSceneFade{from{opacity:.35;filter:brightness(.72)}to{opacity:1;filter:brightness(1)}}
-    .cinema-vignette{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,7,.16),transparent 18%,transparent 48%,rgba(5,5,7,.08) 62%,rgba(5,5,7,.82) 100%);pointer-events:none}
+    .cinema-frame-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent;image-rendering:auto;animation:cinemaSceneFade .45s ease both}
+    @keyframes cinemaSceneFade{from{opacity:.75}to{opacity:1}}
+    .cinema-vignette{display:none!important}
+    .cinema-speaker,.cinema-english{display:none!important}
+    .cinema-subtitle-card{position:absolute;left:0;bottom:10px;transform:none;width:100%;box-sizing:border-box;padding:12px clamp(14px,4vw,48px);border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;color:#fff4e2;pointer-events:none}
+    .cinema-arabic{display:block;margin:0 auto;padding:0;border:0;font-size:clamp(15px,1.8vw,23px);font-weight:800;line-height:1.55;color:#fff;text-shadow:0 2px 3px #000,0 0 7px #000,0 0 14px rgba(0,0,0,.95);max-width:1100px;transition:opacity .16s ease}
+    .cinema-arabic.is-changing{opacity:.2}
     .cinema-scene-label{position:absolute;top:16px;left:17px;padding:6px 10px;border:1px solid rgba(224,187,124,.35);border-radius:999px;background:rgba(8,8,9,.32);backdrop-filter:blur(8px);color:#f5e5c8;font-size:9px;font-weight:900;letter-spacing:1.2px;direction:ltr}
     .cinema-scene-label span{color:#e6b85f;margin-right:5px}
     .cinema-scene-focus{display:none}
@@ -1873,10 +1877,8 @@
       .cinema-screen{aspect-ratio:16/9;min-height:0}
       .cinema-topline{font-size:8px;padding:8px 10px}
       .cinema-scene-label{top:8px;left:8px;font-size:7px;padding:5px 7px}
-      .cinema-subtitle-card{padding:19px 11px 10px}
-      .cinema-speaker{font-size:8px;margin-bottom:3px}
-      .cinema-english{font-size:clamp(12px,3.3vw,16px);line-height:1.3}
-      .cinema-arabic{font-size:clamp(10px,2.8vw,13px);line-height:1.35;margin-top:3px}
+      .cinema-subtitle-card{padding:9px 10px 8px;bottom:5px}
+      .cinema-arabic{font-size:clamp(13px,3.8vw,18px);line-height:1.4}
       .cinema-player-controls{padding:9px}.cinema-control-row{gap:5px}.cinema-control{font-size:9px;padding:6px 8px;min-height:31px}.cinema-dots{gap:5px}
       .cinema-utility-row{margin-top:7px}.cinema-utility{font-size:9px;padding:5px 8px}
     }
@@ -2555,10 +2557,14 @@
   function renderMistakes(){const list=progress.mistakes;if(!list.length)return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩','كل سؤال غلطت فيه بيتحفظ هنا، ولما تجاوبه صح بيتشال تلقائيًا.') }<div class="empty glass"><div class="empty-ico">🎉</div><h3>بنك الأخطاء فاضي!</h3><p>مفيش أسئلة محتاجة مراجعة دلوقتي. حافظ على مستواك!</p><button class="btn" data-nav="setup-vocab">ابدأ تحدي جديد</button></div></section>`;return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩',`عندك ${list.length} سؤال محتاج مراجعة. الإجابة الصحيحة عليه هتشيله من البنك.`)}<div class="filter-panel glass"><div class="filter-foot" style="border:0;padding:0;margin:0"><div><b>${list.length}</b> <span class="muted">سؤال محفوظ</span></div><button class="btn" data-action="start-errors">ابدأ تحدي الأخطاء 🎯</button></div></div>${list.map(q=>`<article class="mistake-card glass"><h4>${q.prompt}</h4><p>الإجابة الصحيحة: <b>${esc(q.correct)}</b></p><div class="mistake-meta"><span>${esc(unitById(q.unit)?.title||'سؤال محفوظ')} · ${esc(q.topic||'')}</span><span>${esc(q.type==='grammar'?'Grammar':'Vocabulary')}</span></div></article>`).join('')}</section>`}
   
   const chapterOneScenes = [
-    {title:"The Pharaon Returns to Marseille",place:"MARSEILLE HARBOUR · 1815",speaker:"NARRATOR",en:"In 1815, the merchant ship Pharaon finally returns to the port of Marseille. Its captain has died during the voyage, so the young sailor Edmond Dantès has taken command and brought the ship safely home.",ar:"في عام 1815، تعود سفينة فرعون التجارية أخيرًا إلى ميناء مارسيليا. كان قبطانها قد توفي أثناء الرحلة، لذلك تولّى البحّار الشاب إدموند دانتيس قيادتها وأعادها إلى الميناء بسلام.",image:"Ch1.png",imageAlt:"Edmond Dantès aboard the Pharaon as it arrives at Marseille harbour",focus:"عودة إدموند إلى الميناء",audio:encodeURI("Generated Audio December 22, 2026 - 3_09AM.wav")},
-    {title:"A Promising Future",place:"THE HARBOUR · 1815",speaker:"NARRATOR",en:"On the quay, Edmond is welcomed by his father and Mercédès. The shipowner, Monsieur Morrel, is pleased with Edmond's work and promises to appoint him as the new captain of the Pharaon.",ar:"على رصيف الميناء، يلتقي إدموند بوالده ومرسيدس. ويُعجب موريل، صاحب السفينة، بعمل إدموند ويعده بتعيينه القبطان الجديد لسفينة فرعون.",image:"ch1_morrel_promise_v2_1797894986677.jpg",imageAlt:"Morrel congratulates Edmond as Mercédès and Edmond's father celebrate beside them at the harbour",focus:"وعد موريل لإدموند بالترقية",audio:encodeURI("الفقرة 2 شابتر 1.wav")},
-    {title:"The Secret Letter",place:"A TAVERN · MARSEILLE",speaker:"NARRATOR",en:"Elsewhere, Danglars grows jealous of Edmond's success, while Fernand envies his love for Mercédès. The two men meet in a tavern, where Danglars writes a secret letter falsely accusing Edmond of treason.",ar:"في مكان آخر، يشعر دانجلار بالغيرة من نجاح إدموند، بينما يحقد فرناند على حب إدموند لمرسيدس. يلتقي الرجلان في حانة، ويكتب دانجلار خطابًا سريًا يتهم إدموند زورًا بالخيانة.",image:"ch1_secret_letter_1797895137008.jpg",imageAlt:"Danglars writes a secret letter while Fernand watches in a candlelit tavern",focus:"كتابة الخطاب السري",audio:encodeURI("الفقرة 3 شابتر 1.wav")},
-    {title:"The Engagement Interrupted",place:"THE ENGAGEMENT CELEBRATION · MARSEILLE",speaker:"NARRATOR",en:"During Edmond and Mercédès' engagement celebration, officers suddenly arrive with an order to arrest him. Edmond's happy evening turns upside down as he is taken away on suspicion of treason.",ar:"أثناء حفل خطوبة إدموند ومرسيدس، يصل الضباط فجأة ومعهم أمر بالقبض عليه. تنقلب ليلته السعيدة رأسًا على عقب عندما يصطحبونه للاشتباه في الخيانة.",image:"ch1_engagement_arrest_v2_1797895470795.jpg",imageAlt:"Edmond is arrested during his engagement celebration as Mercédès looks on in shock",focus:"اعتقال إدموند أثناء الاحتفال",audio:encodeURI("الفقرة 4 شابتر 1.wav")}
+    {title:"The Pharaon Returns to Marseille",place:"MARSEILLE HARBOUR · 1815",speaker:"NARRATOR",en:"In 1815, the merchant ship Pharaon finally returns to the port of Marseille. Its captain has died during the voyage, so the young sailor Edmond Dantès has taken command and brought the ship safely home.",ar:"في عام 1815، تعود سفينة فرعون التجارية أخيرًا إلى ميناء مارسيليا. كان قبطانها قد توفي أثناء الرحلة، لذلك تولّى البحّار الشاب إدموند دانتيس قيادتها وأعادها إلى الميناء بسلام.",image:"Ch1.png",imageAlt:"Edmond Dantès aboard the Pharaon as it arrives at Marseille harbour",ar:"في عام ألف وثمانمائة وخمسة عشر، وبعد رحلة بحرية طويلة، ظهرت السفينة التجارية «فرعون» أخيرًا وهي تقترب من ميناء مارسيليا. لكن هذه الرحلة لم تكن عادية؛ فقد توفي قبطان السفينة أثناء الإبحار، واضطر البحّار الشاب إدموند دانتيس إلى تولّي القيادة. وبفضل شجاعته ومهارته، استطاع إدموند إعادة السفينة إلى الميناء بسلام، ليبدأ فصلًا جديدًا من حياته.",
+      arLines:["في عام ألف وثمانمائة وخمسة عشر، وبعد رحلة بحرية طويلة، ظهرت السفينة التجارية «فرعون» أخيرًا وهي تقترب من ميناء مارسيليا.","لكن هذه الرحلة لم تكن عادية؛ فقد توفي قبطان السفينة أثناء الإبحار، واضطر البحّار الشاب إدموند دانتيس إلى تولّي القيادة.","وبفضل شجاعته ومهارته، استطاع إدموند إعادة السفينة إلى الميناء بسلام، ليبدأ فصلًا جديدًا من حياته."],},
+    {title:"A Promising Future",place:"THE HARBOUR · 1815",speaker:"NARRATOR",en:"On the quay, Edmond is welcomed by his father and Mercédès. The shipowner, Monsieur Morrel, is pleased with Edmond's work and promises to appoint him as the new captain of the Pharaon.",ar:"على رصيف الميناء، يلتقي إدموند بوالده ومرسيدس. ويُعجب موريل، صاحب السفينة، بعمل إدموند ويعده بتعيينه القبطان الجديد لسفينة فرعون.",image:"ch1_morrel_promise_v2_1797894986677.jpg",imageAlt:"Morrel congratulates Edmond as Mercédès and Edmond's father celebrate beside them at the harbour",ar:"على رصيف الميناء، كان في انتظار إدموند والده الحبيب، ومرسيدس، الفتاة التي أحبها. استُقبل إدموند بفرحة كبيرة، لكن المفاجأة السعيدة لم تنتهِ عند هذا الحد. فالسيد موريل، مالك السفينة، كان راضيًا تمامًا عن أداء إدموند، وأخبره بأنه ينوي تعيينه قبطانًا جديدًا للسفينة «فرعون». للمرة الأولى، بدا أن أحلام إدموند أصبحت على وشك أن تتحقق؛ وظيفة مرموقة، وفتاة يحبها، وعائلة تنتظر عودته. لكن ليس كل من حوله كان يتمنى له هذه السعادة.",
+      arLines:["على رصيف الميناء، كان في انتظار إدموند والده الحبيب، ومرسيدس، الفتاة التي أحبها.","استُقبل إدموند بفرحة كبيرة، لكن المفاجأة السعيدة لم تنتهِ عند هذا الحد.","فالسيد موريل، مالك السفينة، كان راضيًا تمامًا عن أداء إدموند، وأخبره بأنه ينوي تعيينه قبطانًا جديدًا للسفينة «فرعون».","للمرة الأولى، بدا أن أحلام إدموند أصبحت على وشك أن تتحقق؛ وظيفة مرموقة، وفتاة يحبها، وعائلة تنتظر عودته.","لكن ليس كل من حوله كان يتمنى له هذه السعادة."],},
+    {title:"The Secret Letter",place:"A TAVERN · MARSEILLE",speaker:"NARRATOR",en:"Elsewhere, Danglars grows jealous of Edmond's success, while Fernand envies his love for Mercédès. The two men meet in a tavern, where Danglars writes a secret letter falsely accusing Edmond of treason.",ar:"في مكان آخر، يشعر دانجلار بالغيرة من نجاح إدموند، بينما يحقد فرناند على حب إدموند لمرسيدس. يلتقي الرجلان في حانة، ويكتب دانجلار خطابًا سريًا يتهم إدموند زورًا بالخيانة.",image:"ch1_secret_letter_1797895137008.jpg",imageAlt:"Danglars writes a secret letter while Fernand watches in a candlelit tavern",ar:"في مكان آخر من مارسيليا، كان هناك من ينظر إلى نجاح إدموند بحقد وغيرة. دانجلار، الذي لم يحتمل رؤية إدموند يقترب من منصب القبطان، وفرناند، الذي اشتعلت الغيرة في قلبه بسبب حب إدموند لمرسيدس. اجتمع الرجلان داخل إحدى الحانات، وبدأت بينهما مؤامرة خطيرة. أمسك دانجلار بالقلم، وكتب رسالة سرية تتهم إدموند زورًا بالخيانة. رسالة واحدة... كانت كفيلة بأن تحوّل حياة شاب بريء إلى مأساة.",
+      arLines:["في مكان آخر من مارسيليا، كان هناك من ينظر إلى نجاح إدموند بحقد وغيرة.","دانجلار، الذي لم يحتمل رؤية إدموند يقترب من منصب القبطان، وفرناند، الذي اشتعلت الغيرة في قلبه بسبب حب إدموند لمرسيدس.","اجتمع الرجلان داخل إحدى الحانات، وبدأت بينهما مؤامرة خطيرة.","أمسك دانجلار بالقلم، وكتب رسالة سرية تتهم إدموند زورًا بالخيانة.","رسالة واحدة... كانت كفيلة بأن تحوّل حياة شاب بريء إلى مأساة."],},
+    {title:"The Engagement Interrupted",place:"THE ENGAGEMENT CELEBRATION · MARSEILLE",speaker:"NARRATOR",en:"During Edmond and Mercédès' engagement celebration, officers suddenly arrive with an order to arrest him. Edmond's happy evening turns upside down as he is taken away on suspicion of treason.",ar:"أثناء حفل خطوبة إدموند ومرسيدس، يصل الضباط فجأة ومعهم أمر بالقبض عليه. تنقلب ليلته السعيدة رأسًا على عقب عندما يصطحبونه للاشتباه في الخيانة.",image:"ch1_engagement_arrest_v2_1797895470795.jpg",imageAlt:"Edmond is arrested during his engagement celebration as Mercédès looks on in shock",ar:"حلّ المساء، واجتمع الأهل والأصدقاء للاحتفال بخطوبة إدموند ومرسيدس. كانت الموسيقى والفرحة تملآن المكان، وكان إدموند يعتقد أن أجمل أيام حياته قد بدأت للتو. لكن فجأة، تغيّر كل شيء. دخل عدد من الضباط إلى مكان الاحتفال، وبحوزتهم أمر بالقبض على إدموند. توقف الاحتفال، وساد الذهول وجوه الحاضرين. لم يفهم إدموند ما يحدث، ولماذا يُعامل كمجرم، بينما لم يكن يعلم أنه أصبح ضحية مؤامرة دُبّرت في الخفاء. وفي لحظات، اختفت أحلامه أمام عينيه، وتحوّلت أسعد ليلة في حياته إلى بداية محنة لم يكن يتخيلها أبدًا. وهكذا بدأت حكاية إدموند دانتيس... حكاية ستثبت أن القدر قد يغيّر حياة إنسان في لحظة واحدة.",
+      arLines:["حلّ المساء، واجتمع الأهل والأصدقاء للاحتفال بخطوبة إدموند ومرسيدس.","كانت الموسيقى والفرحة تملآن المكان، وكان إدموند يعتقد أن أجمل أيام حياته قد بدأت للتو.","لكن فجأة، تغيّر كل شيء.","دخل عدد من الضباط إلى مكان الاحتفال، وبحوزتهم أمر بالقبض على إدموند.","توقف الاحتفال، وساد الذهول وجوه الحاضرين.","لم يفهم إدموند ما يحدث، ولماذا يُعامل كمجرم، بينما لم يكن يعلم أنه أصبح ضحية مؤامرة دُبّرت في الخفاء.","وفي لحظات، اختفت أحلامه أمام عينيه، وتحوّلت أسعد ليلة في حياته إلى بداية محنة لم يكن يتخيلها أبدًا.","وهكذا بدأت حكاية إدموند دانتيس... حكاية ستثبت أن القدر قد يغيّر حياة إنسان في لحظة واحدة."],}
   ];
   let cinemaSceneIndex = 0;
   let cinemaArabicVisible = true;
@@ -2633,6 +2639,37 @@
     const audio=new Audio(scene.audio);
     audio.preload='auto';
     cinemaNarratorAudio=audio;
+    let activeCaptionIndex=-1;
+    const captionLines=scene.arLines&&scene.arLines.length?scene.arLines:[scene.ar];
+    const syncArabicCaption=()=>{
+      if(!cinemaNarrationActive||token!==cinemaNarrationToken||cinemaNarratorAudio!==audio)return;
+      const subtitle=document.getElementById('cinemaArabicSubtitle');
+      if(!subtitle)return;
+      let lineIndex=0;
+      const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:0;
+      if(duration>0&&captionLines.length>1){
+        const wordWeights=captionLines.map(line=>Math.max(1,String(line).trim().split(/\\s+/).length));
+        const totalWords=wordWeights.reduce((sum,value)=>sum+value,0);
+        const pause=Math.min(.48,duration*.025);
+        const speechDuration=Math.max(.1,duration-pause*(captionLines.length-1));
+        let boundary=0;
+        for(let i=0;i<captionLines.length;i++){
+          boundary+=speechDuration*(wordWeights[i]/totalWords)+(i<captionLines.length-1?pause:0);
+          if(audio.currentTime<boundary){lineIndex=i;break;}
+          lineIndex=i;
+        }
+      }
+      if(lineIndex!==activeCaptionIndex){
+        activeCaptionIndex=lineIndex;
+        subtitle.classList.add('is-changing');
+        subtitle.textContent=captionLines[lineIndex]||'';
+        subtitle.hidden=!cinemaArabicVisible;
+        requestAnimationFrame(()=>subtitle.classList.remove('is-changing'));
+      }
+    };
+    audio.addEventListener('loadedmetadata',syncArabicCaption);
+    audio.addEventListener('timeupdate',syncArabicCaption);
+    syncArabicCaption();
     audio.onended=()=>{
       if(!cinemaNarrationActive||token!==cinemaNarrationToken)return;
       cinemaNarratorAudio=null;
@@ -2712,7 +2749,7 @@
     place.textContent=scene.place;
     speaker.textContent=scene.speaker;
     english.textContent=scene.en;
-    arabic.textContent=scene.ar;
+    arabic.textContent=(scene.arLines&&scene.arLines[0])||scene.ar;
     arabic.hidden=!cinemaArabicVisible;
     number.textContent='SCENE '+String(cinemaSceneIndex+1).padStart(2,'0')+' / 04';
     progressFill.style.width=((cinemaSceneIndex+1)/chapterOneScenes.length*100)+'%';
@@ -2739,12 +2776,12 @@
       '<div class="cinema-shell" id="cinemaMovie">'+
         '<div class="cinema-topline"><span>THE COUNT OF MONTE CRISTO</span><span id="cinemaSceneNumber">SCENE '+String(cinemaSceneIndex+1).padStart(2,'0')+' / 04</span><span>1815 · MARSEILLE</span></div>'+
         '<div class="cinema-screen">'+
-          '<img id="cinemaFrameImage" class="cinema-frame-image" src="'+esc(scene.image)+'" alt="'+esc(scene.imageAlt)+'" loading="eager" decoding="async" fetchpriority="high"><div class="cinema-vignette"></div>'+
+          '<img id="cinemaFrameImage" class="cinema-frame-image" src="'+esc(scene.image)+'" alt="'+esc(scene.imageAlt)+'" loading="eager" decoding="async" fetchpriority="high">'+
           '<div class="cinema-scene-label">● <span id="cinemaScenePlace">'+esc(scene.place)+'</span></div>'+
           '<div class="cinema-subtitle-card">'+
             '<div class="cinema-speaker" id="cinemaSpeaker">'+esc(scene.speaker)+'</div>'+
             '<p class="cinema-english" id="cinemaEnglishSubtitle" dir="ltr">'+esc(scene.en)+'</p>'+
-            '<div class="cinema-arabic" id="cinemaArabicSubtitle" dir="rtl" '+(cinemaArabicVisible?'':'hidden')+'>'+esc(scene.ar)+'</div>'+
+            '<div class="cinema-arabic" id="cinemaArabicSubtitle" dir="rtl" '+(cinemaArabicVisible?'':'hidden')+'>'+esc((scene.arLines&&scene.arLines[0])||scene.ar)+'</div>'+
           '</div>'+
         '</div>'+
         '<div class="cinema-player-controls"><div class="cinema-progress"><div class="cinema-progress-fill" id="cinemaProgressFill" style="width:'+((cinemaSceneIndex+1)/chapterOneScenes.length*100)+'%"></div></div>'+
