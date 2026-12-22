@@ -2315,7 +2315,7 @@
   const grammarFilters=[
     {id:'all',label:'كل القواعد'},{id:'Present Perfect',label:'Present Perfect'},{id:'Reported Statements & Commands',label:'Reported Speech'},{id:'Modals of Deduction, Blame & Regret',label:'Modals'},{id:'Adjectives & Compound Adjectives',label:'Adjectives'},{id:'Causative: Have & Get',label:'Causative'},{id:'Reported Questions',label:'Reported Questions'},{id:'review1',label:'Review 1'},{id:'review2',label:'Review 2'}
   ];
-  function navigate(next){if(next!=='story'&&cinemaNarrationActive)stopCinemaNarrator();view=next;searchTerm='';if(next==='setup-vocab'){setupType='vocab';selectedFilter='all'}if(next==='setup-grammar'){setupType='grammar';selectedFilter='all'}render()}
+  function navigate(next){if(next!=='story'&&(cinemaNarrationActive||cinemaNarrationLoading))stopCinemaNarrator();view=next;searchTerm='';if(next==='setup-vocab'){setupType='vocab';selectedFilter='all'}if(next==='setup-grammar'){setupType='grammar';selectedFilter='all'}render()}
   function updateHeader(){const level=currentLevel(),xp=xpInLevel();$('#levelNumber').textContent=level;$('#levelTop').textContent=level;$('#xpTop').textContent=xp;$('#streakTop').textContent=progress.streak;$('#levelRing').style.setProperty('--progress',`${xp*3.6}deg`);const xpBar=$('#xpTopBar');if(xpBar)xpBar.style.width=`${xp}%`;}
   function toast(message){let el=document.querySelector('.toast');if(el)el.remove();el=document.createElement('div');el.className='toast';el.textContent=message;document.body.appendChild(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),2600)}
   function confetti(amount=34){for(let i=0;i<amount;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=['#9b7bff','#50dec9','#ff76b7','#ffd27a','#65e7a4'][i%5];p.style.animationDelay=(Math.random()*.35)+'s';p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');p.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(p);setTimeout(()=>p.remove(),2300)}}
@@ -2564,6 +2564,7 @@
   let cinemaArabicVisible = true;
   let cinemaNarrationActive = false;
   let cinemaNarrationLoading = false;
+  let cinemaNarrationLoadToken = 0;
   let cinemaNarrationToken = 0;
   let cinemaNarrationTimer = null;
   let cinemaNarratorVoice = null;
@@ -2580,6 +2581,7 @@
   function stopCinemaNarrator(showMessage=false){
     cinemaNarrationActive=false;
     cinemaNarrationLoading=false;
+    cinemaNarrationLoadToken++;
     cinemaNarrationToken++;
     if(cinemaNarrationTimer!==null){clearTimeout(cinemaNarrationTimer);cinemaNarrationTimer=null;}
     if(window.speechSynthesis)window.speechSynthesis.cancel();
@@ -2666,23 +2668,25 @@
       toast('صوت الراوي غير مدعوم في هذا المتصفح. جرّب Microsoft Edge.');
       return;
     }
-    if(cinemaNarrationActive){stopCinemaNarrator(true);return;}
-    if(cinemaNarrationLoading)return;
+    if(cinemaNarrationActive||cinemaNarrationLoading){stopCinemaNarrator(true);return;}
     cinemaNarrationLoading=true;
+    const loadToken=++cinemaNarrationLoadToken;
     updateNarratorButton();
     speech.cancel();
     const voice=await waitForNarratorVoice();
+    if(loadToken!==cinemaNarrationLoadToken||view!=='story')return;
     cinemaNarrationLoading=false;
     if(!voice){
       cinemaNarratorVoice=null;
       updateNarratorButton();
-      toast('لم أجد صوتًا رجاليًا إنجليزيًا مناسبًا على جهازك. افتح الموقع في Microsoft Edge وثبّت صوت English (United Kingdom) طبيعيًا.');
+      toast('لم أجد صوتًا رجاليًا إنجليزيًا مناسبًا على جهازك. افتح الموقع في Microsoft Edge وثبّت صوتًا إنجليزيًا رجاليًا طبيعيًا.');
       return;
     }
     cinemaNarratorVoice=voice;
     cinemaNarrationActive=true;
     cinemaNarrationToken++;
     updateNarratorButton();
+    toast('صوت الراوي: '+voice.name);
     speakCinemaScene(cinemaSceneIndex,cinemaNarrationToken,0);
   }
 
