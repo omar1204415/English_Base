@@ -2563,19 +2563,25 @@
   let cinemaSceneIndex = 0;
   let cinemaArabicVisible = true;
   let cinemaNarrationActive = false;
+  let cinemaNarrationLoading = false;
   let cinemaNarrationToken = 0;
+  let cinemaNarrationTimer = null;
+  let cinemaNarratorVoice = null;
 
   function updateNarratorButton(){
     const button=document.getElementById('cinemaNarratorButton');
     if(button){
-      button.textContent=cinemaNarrationActive?'■ إيقاف الراوي':'▶ ابدأ الفيلم بصوت الراوي';
+      button.textContent=cinemaNarrationLoading?'… جاري تجهيز صوت الراوي':cinemaNarrationActive?'■ إيقاف الراوي':'▶ ابدأ الفيلم بصوت الراوي';
       button.setAttribute('aria-pressed',String(cinemaNarrationActive));
+      button.title=cinemaNarratorVoice?('صوت الراوي: '+cinemaNarratorVoice.name):'اختر صوتًا رجاليًا إنجليزيًا طبيعيًا من الأصوات المتاحة على جهازك';
     }
   }
 
   function stopCinemaNarrator(showMessage=false){
     cinemaNarrationActive=false;
+    cinemaNarrationLoading=false;
     cinemaNarrationToken++;
+    if(cinemaNarrationTimer!==null){clearTimeout(cinemaNarrationTimer);cinemaNarrationTimer=null;}
     if(window.speechSynthesis)window.speechSynthesis.cancel();
     updateNarratorButton();
     if(showMessage)toast('تم إيقاف الراوي.');
@@ -2583,56 +2589,101 @@
 
   function chooseNarratorVoice(){
     const voices=window.speechSynthesis?.getVoices?.()||[];
-    const english=voices.filter(v=>/^en(-|_)/i.test(v.lang||''));
-    return english.find(v=>/en-GB/i.test(v.lang||'')&&/natural|google uk english female|uk english/i.test(v.name||''))||
-      english.find(v=>/en-GB/i.test(v.lang||''))||
-      english.find(v=>/en-US/i.test(v.lang||''))||
-      english[0]||null;
+    const maleName=/\b(andrew|brian|christopher|eric|guy|ryan|davis|tony|william|roger|steffan|thomas|arthur|daniel|oliver|george|david|mark|james|alex|liam|noah|matthew|fred|jorge|lee|rishi|alfie|aaron|owen|samuel|benjamin|michael|peter|paul|henry|jack|leo|male)\b/i;
+    const english=voices.filter(v=>/^en(-|_)/i.test(v.lang||'')&&!/google/i.test(v.name||'')&&maleName.test(v.name||''));
+    if(!english.length)return null;
+    const score=v=>{
+      const name=v.name||'';
+      return (/microsoft/i.test(name)?40:0)+(/online/i.test(name)?25:0)+(/natural|neural/i.test(name)?35:0)+(/en-GB/i.test(v.lang||'')?12:0)+(/en-US/i.test(v.lang||'')?8:0);
+    };
+    return english.sort((a,b)=>score(b)-score(a))[0]||null;
   }
 
-  function speakCinemaScene(index,token){
+  function waitForNarratorVoice(){
+    const speech=window.speechSynthesis;
+    const current=chooseNarratorVoice();
+    if(current)return Promise.resolve(current);
+    return new Promise(resolve=>{
+      let settled=false;
+      const finish=()=>{
+        if(settled)return;
+        settled=true;
+        speech.removeEventListener?.('voiceschanged',onChanged);
+        resolve(chooseNarratorVoice());
+      };
+      const onChanged=()=>finish();
+      speech.addEventListener?.('voiceschanged',onChanged);
+      speech.getVoices();
+      window.setTimeout(finish,1400);
+    });
+  }
+
+  function speakCinemaScene(index,token,partIndex=0){
     const speech=window.speechSynthesis;
     if(!cinemaNarrationActive||token!==cinemaNarrationToken||!speech||typeof SpeechSynthesisUtterance==='undefined')return;
     const scene=chapterOneScenes[index];
-    const utterance=new SpeechSynthesisUtterance(scene.en);
-    const voice=chooseNarratorVoice();
-    utterance.lang=voice?.lang||'en-GB';
-    if(voice)utterance.voice=voice;
-    utterance.rate=.86;
-    utterance.pitch=.94;
-    utterance.volume=.82;
-    utterance.onend=()=>{
-      if(!cinemaNarrationActive||token!==cinemaNarrationToken)return;
-      if(cinemaSceneIndex>=chapterOneScenes.length-1){
+    const sentences=(scene.en.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[scene.en]).map(t=>t.trim()).filter(Boolean);
+    if(partIndex>=sentences.length){
+      if(index>=chapterOneScenes.length-1){
         cinemaNarrationActive=false;
         cinemaNarrationToken++;
         updateNarratorButton();
         toast('انتهى الشابتر الأول 🎬');
         return;
       }
-      updateCinemaScene(cinemaSceneIndex+1,{fromNarrator:true});
-      speakCinemaScene(cinemaSceneIndex,token);
+      updateCinemaScene(index+1,{fromNarrator:true});
+      cinemaNarrationTimer=window.setTimeout(()=>{
+        cinemaNarrationTimer=null;
+        speakCinemaScene(cinemaSceneIndex,token,0);
+      },520);
+      return;
+    }
+    const utterance=new SpeechSynthesisUtterance(sentences[partIndex]);
+    utterance.voice=cinemaNarratorVoice;
+    utterance.lang=cinemaNarratorVoice.lang||'en-GB';
+    utterance.rate=.88;
+    utterance.pitch=.84;
+    utterance.volume=.96;
+    utterance.onend=()=>{
+      if(!cinemaNarrationActive||token!==cinemaNarrationToken)return;
+      const pause=/[,;:]$/.test(sentences[partIndex])?220:480;
+      cinemaNarrationTimer=window.setTimeout(()=>{
+        cinemaNarrationTimer=null;
+        speakCinemaScene(index,token,partIndex+1);
+      },pause);
     };
     utterance.onerror=(event)=>{
       if(token!==cinemaNarrationToken||event.error==='canceled'||event.error==='interrupted')return;
       stopCinemaNarrator();
-      toast('تعذر تشغيل صوت الراوي. جرّب صوتًا إنجليزيًا آخر من إعدادات المتصفح.');
+      toast('تعذر تشغيل صوت الراوي. جرّب Microsoft Edge مع تثبيت صوت إنجليزي رجالي طبيعي.');
     };
     speech.speak(utterance);
   }
 
-  function toggleCinemaNarrator(){
+  async function toggleCinemaNarrator(){
     const speech=window.speechSynthesis;
     if(!speech||typeof SpeechSynthesisUtterance==='undefined'){
-      toast('صوت الراوي غير مدعوم في هذا المتصفح. جرّب Chrome أو Edge.');
+      toast('صوت الراوي غير مدعوم في هذا المتصفح. جرّب Microsoft Edge.');
       return;
     }
     if(cinemaNarrationActive){stopCinemaNarrator(true);return;}
+    if(cinemaNarrationLoading)return;
+    cinemaNarrationLoading=true;
+    updateNarratorButton();
     speech.cancel();
+    const voice=await waitForNarratorVoice();
+    cinemaNarrationLoading=false;
+    if(!voice){
+      cinemaNarratorVoice=null;
+      updateNarratorButton();
+      toast('لم أجد صوتًا رجاليًا إنجليزيًا مناسبًا على جهازك. افتح الموقع في Microsoft Edge وثبّت صوت English (United Kingdom) طبيعيًا.');
+      return;
+    }
+    cinemaNarratorVoice=voice;
     cinemaNarrationActive=true;
     cinemaNarrationToken++;
     updateNarratorButton();
-    speakCinemaScene(cinemaSceneIndex,cinemaNarrationToken);
+    speakCinemaScene(cinemaSceneIndex,cinemaNarrationToken,0);
   }
 
   function updateCinemaScene(nextIndex,options={}){
@@ -2643,8 +2694,10 @@
     if(continueNarration){
       cinemaNarrationToken++;
       nextToken=cinemaNarrationToken;
+      if(cinemaNarrationTimer!==null){clearTimeout(cinemaNarrationTimer);cinemaNarrationTimer=null;}
       if(window.speechSynthesis)window.speechSynthesis.cancel();
     }else if(!options.fromNarrator&&window.speechSynthesis){
+      if(cinemaNarrationTimer!==null){clearTimeout(cinemaNarrationTimer);cinemaNarrationTimer=null;}
       window.speechSynthesis.cancel();
     }
     cinemaSceneIndex=next;
