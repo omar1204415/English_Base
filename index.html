@@ -2555,14 +2555,63 @@
   function renderMistakes(){const list=progress.mistakes;if(!list.length)return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩','كل سؤال غلطت فيه بيتحفظ هنا، ولما تجاوبه صح بيتشال تلقائيًا.') }<div class="empty glass"><div class="empty-ico">🎉</div><h3>بنك الأخطاء فاضي!</h3><p>مفيش أسئلة محتاجة مراجعة دلوقتي. حافظ على مستواك!</p><button class="btn" data-nav="setup-vocab">ابدأ تحدي جديد</button></div></section>`;return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩',`عندك ${list.length} سؤال محتاج مراجعة. الإجابة الصحيحة عليه هتشيله من البنك.`)}<div class="filter-panel glass"><div class="filter-foot" style="border:0;padding:0;margin:0"><div><b>${list.length}</b> <span class="muted">سؤال محفوظ</span></div><button class="btn" data-action="start-errors">ابدأ تحدي الأخطاء 🎯</button></div></div>${list.map(q=>`<article class="mistake-card glass"><h4>${q.prompt}</h4><p>الإجابة الصحيحة: <b>${esc(q.correct)}</b></p><div class="mistake-meta"><span>${esc(unitById(q.unit)?.title||'سؤال محفوظ')} · ${esc(q.topic||'')}</span><span>${esc(q.type==='grammar'?'Grammar':'Vocabulary')}</span></div></article>`).join('')}</section>`}
   
   const chapterOneScenes = [
-    {title:"The Pharaon Returns to Marseille",place:"MARSEILLE HARBOUR · 1815",speaker:"NARRATOR",en:"In 1815, the merchant ship Pharaon finally returns to the port of Marseille. Its captain has died during the voyage, so the young sailor Edmond Dantès has taken command and brought the ship safely home.",ar:"في عام 1815، تعود سفينة فرعون التجارية أخيرًا إلى ميناء مارسيليا. كان قبطانها قد توفي أثناء الرحلة، لذلك تولّى البحّار الشاب إدموند دانتيس قيادتها وأعادها إلى الميناء بسلام.",image:"Ch1.png",imageAlt:"Edmond Dantès aboard the Pharaon as it arrives at Marseille harbour",ar:"في عام ألف وثمانمائة وخمسة عشر، وبعد رحلة بحرية طويلة، ظهرت السفينة التجارية «فرعون» أخيرًا وهي تقترب من ميناء مارسيليا. لكن هذه الرحلة لم تكن عادية؛ فقد توفي قبطان السفينة أثناء الإبحار، واضطر البحّار الشاب إدموند دانتيس إلى تولّي القيادة. وبفضل شجاعته ومهارته، استطاع إدموند إعادة السفينة إلى الميناء بسلام، ليبدأ فصلًا جديدًا من حياته.",
-      arLines:["في عام ألف وثمانمائة وخمسة عشر، وبعد رحلة بحرية طويلة، ظهرت السفينة التجارية «فرعون» أخيرًا وهي تقترب من ميناء مارسيليا.","لكن هذه الرحلة لم تكن عادية؛ فقد توفي قبطان السفينة أثناء الإبحار، واضطر البحّار الشاب إدموند دانتيس إلى تولّي القيادة.","وبفضل شجاعته ومهارته، استطاع إدموند إعادة السفينة إلى الميناء بسلام، ليبدأ فصلًا جديدًا من حياته."],},
-    {title:"A Promising Future",place:"THE HARBOUR · 1815",speaker:"NARRATOR",en:"On the quay, Edmond is welcomed by his father and Mercédès. The shipowner, Monsieur Morrel, is pleased with Edmond's work and promises to appoint him as the new captain of the Pharaon.",ar:"على رصيف الميناء، يلتقي إدموند بوالده ومرسيدس. ويُعجب موريل، صاحب السفينة، بعمل إدموند ويعده بتعيينه القبطان الجديد لسفينة فرعون.",image:"ch1_morrel_promise_v2_1797894986677.jpg",imageAlt:"Morrel congratulates Edmond as Mercédès and Edmond's father celebrate beside them at the harbour",ar:"على رصيف الميناء، كان في انتظار إدموند والده الحبيب، ومرسيدس، الفتاة التي أحبها. استُقبل إدموند بفرحة كبيرة، لكن المفاجأة السعيدة لم تنتهِ عند هذا الحد. فالسيد موريل، مالك السفينة، كان راضيًا تمامًا عن أداء إدموند، وأخبره بأنه ينوي تعيينه قبطانًا جديدًا للسفينة «فرعون». للمرة الأولى، بدا أن أحلام إدموند أصبحت على وشك أن تتحقق؛ وظيفة مرموقة، وفتاة يحبها، وعائلة تنتظر عودته. لكن ليس كل من حوله كان يتمنى له هذه السعادة.",
-      arLines:["على رصيف الميناء، كان في انتظار إدموند والده الحبيب، ومرسيدس، الفتاة التي أحبها.","استُقبل إدموند بفرحة كبيرة، لكن المفاجأة السعيدة لم تنتهِ عند هذا الحد.","فالسيد موريل، مالك السفينة، كان راضيًا تمامًا عن أداء إدموند، وأخبره بأنه ينوي تعيينه قبطانًا جديدًا للسفينة «فرعون».","للمرة الأولى، بدا أن أحلام إدموند أصبحت على وشك أن تتحقق؛ وظيفة مرموقة، وفتاة يحبها، وعائلة تنتظر عودته.","لكن ليس كل من حوله كان يتمنى له هذه السعادة."],},
-    {title:"The Secret Letter",place:"A TAVERN · MARSEILLE",speaker:"NARRATOR",en:"Elsewhere, Danglars grows jealous of Edmond's success, while Fernand envies his love for Mercédès. The two men meet in a tavern, where Danglars writes a secret letter falsely accusing Edmond of treason.",ar:"في مكان آخر، يشعر دانجلار بالغيرة من نجاح إدموند، بينما يحقد فرناند على حب إدموند لمرسيدس. يلتقي الرجلان في حانة، ويكتب دانجلار خطابًا سريًا يتهم إدموند زورًا بالخيانة.",image:"ch1_secret_letter_1797895137008.jpg",imageAlt:"Danglars writes a secret letter while Fernand watches in a candlelit tavern",ar:"في مكان آخر من مارسيليا، كان هناك من ينظر إلى نجاح إدموند بحقد وغيرة. دانجلار، الذي لم يحتمل رؤية إدموند يقترب من منصب القبطان، وفرناند، الذي اشتعلت الغيرة في قلبه بسبب حب إدموند لمرسيدس. اجتمع الرجلان داخل إحدى الحانات، وبدأت بينهما مؤامرة خطيرة. أمسك دانجلار بالقلم، وكتب رسالة سرية تتهم إدموند زورًا بالخيانة. رسالة واحدة... كانت كفيلة بأن تحوّل حياة شاب بريء إلى مأساة.",
-      arLines:["في مكان آخر من مارسيليا، كان هناك من ينظر إلى نجاح إدموند بحقد وغيرة.","دانجلار، الذي لم يحتمل رؤية إدموند يقترب من منصب القبطان، وفرناند، الذي اشتعلت الغيرة في قلبه بسبب حب إدموند لمرسيدس.","اجتمع الرجلان داخل إحدى الحانات، وبدأت بينهما مؤامرة خطيرة.","أمسك دانجلار بالقلم، وكتب رسالة سرية تتهم إدموند زورًا بالخيانة.","رسالة واحدة... كانت كفيلة بأن تحوّل حياة شاب بريء إلى مأساة."],},
-    {title:"The Engagement Interrupted",place:"THE ENGAGEMENT CELEBRATION · MARSEILLE",speaker:"NARRATOR",en:"During Edmond and Mercédès' engagement celebration, officers suddenly arrive with an order to arrest him. Edmond's happy evening turns upside down as he is taken away on suspicion of treason.",ar:"أثناء حفل خطوبة إدموند ومرسيدس، يصل الضباط فجأة ومعهم أمر بالقبض عليه. تنقلب ليلته السعيدة رأسًا على عقب عندما يصطحبونه للاشتباه في الخيانة.",image:"ch1_engagement_arrest_v2_1797895470795.jpg",imageAlt:"Edmond is arrested during his engagement celebration as Mercédès looks on in shock",ar:"حلّ المساء، واجتمع الأهل والأصدقاء للاحتفال بخطوبة إدموند ومرسيدس. كانت الموسيقى والفرحة تملآن المكان، وكان إدموند يعتقد أن أجمل أيام حياته قد بدأت للتو. لكن فجأة، تغيّر كل شيء. دخل عدد من الضباط إلى مكان الاحتفال، وبحوزتهم أمر بالقبض على إدموند. توقف الاحتفال، وساد الذهول وجوه الحاضرين. لم يفهم إدموند ما يحدث، ولماذا يُعامل كمجرم، بينما لم يكن يعلم أنه أصبح ضحية مؤامرة دُبّرت في الخفاء. وفي لحظات، اختفت أحلامه أمام عينيه، وتحوّلت أسعد ليلة في حياته إلى بداية محنة لم يكن يتخيلها أبدًا. وهكذا بدأت حكاية إدموند دانتيس... حكاية ستثبت أن القدر قد يغيّر حياة إنسان في لحظة واحدة.",
-      arLines:["حلّ المساء، واجتمع الأهل والأصدقاء للاحتفال بخطوبة إدموند ومرسيدس.","كانت الموسيقى والفرحة تملآن المكان، وكان إدموند يعتقد أن أجمل أيام حياته قد بدأت للتو.","لكن فجأة، تغيّر كل شيء.","دخل عدد من الضباط إلى مكان الاحتفال، وبحوزتهم أمر بالقبض على إدموند.","توقف الاحتفال، وساد الذهول وجوه الحاضرين.","لم يفهم إدموند ما يحدث، ولماذا يُعامل كمجرم، بينما لم يكن يعلم أنه أصبح ضحية مؤامرة دُبّرت في الخفاء.","وفي لحظات، اختفت أحلامه أمام عينيه، وتحوّلت أسعد ليلة في حياته إلى بداية محنة لم يكن يتخيلها أبدًا.","وهكذا بدأت حكاية إدموند دانتيس... حكاية ستثبت أن القدر قد يغيّر حياة إنسان في لحظة واحدة."],}
+    {
+      title:"The Pharaon Returns to Marseille",place:"MARSEILLE HARBOUR · 1815",speaker:"NARRATOR",
+      en:"In 1815, the merchant ship Pharaon finally returns to the port of Marseille. Its captain has died during the voyage, so the young sailor Edmond Dantès has taken command and brought the ship safely home.",
+      ar:"في عام ألف وثمانمائة وخمسة عشر، وبعد رحلة بحرية طويلة، ظهرت السفينة التجارية «فرعون» أخيرًا وهي تقترب من ميناء مارسيليا. لكن هذه الرحلة لم تكن عادية؛ فقد توفي قبطان السفينة أثناء الإبحار، واضطر البحّار الشاب إدموند دانتيس إلى تولّي القيادة. وبفضل شجاعته ومهارته، استطاع إدموند إعادة السفينة إلى الميناء بسلام، ليبدأ فصلًا جديدًا من حياته.",
+      arLines:[
+        "في عام ألف وثمانمائة وخمسة عشر، وبعد رحلة بحرية طويلة، ظهرت السفينة التجارية «فرعون» أخيرًا وهي تقترب من ميناء مارسيليا.",
+        "لكن هذه الرحلة لم تكن عادية؛ فقد توفي قبطان السفينة أثناء الإبحار، واضطر البحّار الشاب إدموند دانتيس إلى تولّي القيادة.",
+        "وبفضل شجاعته ومهارته، استطاع إدموند إعادة السفينة إلى الميناء بسلام، ليبدأ فصلًا جديدًا من حياته."
+      ],
+      image:"Ch1.png",imageAlt:"Edmond Dantès aboard the Pharaon as it arrives at Marseille harbour",focus:"عودة إدموند إلى الميناء",
+      audio:encodeURI("Generated Audio December 22, 2026 - 3_09AM.wav")
+    },
+    {
+      title:"A Promising Future",place:"THE HARBOUR · 1815",speaker:"NARRATOR",
+      en:"On the quay, Edmond is welcomed by his father and Mercédès. The shipowner, Monsieur Morrel, is pleased with Edmond's work and promises to appoint him as the new captain of the Pharaon.",
+      ar:"على رصيف الميناء، كان في انتظار إدموند والده الحبيب، ومرسيدس، الفتاة التي أحبها. استُقبل إدموند بفرحة كبيرة، لكن المفاجأة السعيدة لم تنتهِ عند هذا الحد. فالسيد موريل، مالك السفينة، كان راضيًا تمامًا عن أداء إدموند، وأخبره بأنه ينوي تعيينه قبطانًا جديدًا للسفينة «فرعون». للمرة الأولى، بدا أن أحلام إدموند أصبحت على وشك أن تتحقق؛ وظيفة مرموقة، وفتاة يحبها، وعائلة تنتظر عودته. لكن ليس كل من حوله كان يتمنى له هذه السعادة.",
+      arLines:[
+        "على رصيف الميناء، كان في انتظار إدموند والده الحبيب، ومرسيدس، الفتاة التي أحبها.",
+        "استُقبل إدموند بفرحة كبيرة، لكن المفاجأة السعيدة لم تنتهِ عند هذا الحد.",
+        "فالسيد موريل، مالك السفينة، كان راضيًا تمامًا عن أداء إدموند، وأخبره بأنه ينوي تعيينه قبطانًا جديدًا للسفينة «فرعون».",
+        "للمرة الأولى، بدا أن أحلام إدموند أصبحت على وشك أن تتحقق؛ وظيفة مرموقة، وفتاة يحبها، وعائلة تنتظر عودته.",
+        "لكن ليس كل من حوله كان يتمنى له هذه السعادة."
+      ],
+      image:"ch1_morrel_promise_v2_1797894986677.jpg",imageAlt:"Morrel congratulates Edmond as Mercédès and Edmond's father celebrate beside them at the harbour",focus:"وعد موريل لإدموند بالترقية",
+      audio:encodeURI("الفقرة 2 شابتر 1.wav")
+    },
+    {
+      title:"The Secret Letter",place:"A TAVERN · MARSEILLE",speaker:"NARRATOR",
+      en:"Elsewhere, Danglars grows jealous of Edmond's success, while Fernand envies his love for Mercédès. The two men meet in a tavern, where Danglars writes a secret letter falsely accusing Edmond of treason.",
+      ar:"في مكان آخر من مارسيليا، كان هناك من ينظر إلى نجاح إدموند بحقد وغيرة. دانجلار، الذي لم يحتمل رؤية إدموند يقترب من منصب القبطان، وفرناند، الذي اشتعلت الغيرة في قلبه بسبب حب إدموند لمرسيدس. اجتمع الرجلان داخل إحدى الحانات، وبدأت بينهما مؤامرة خطيرة. أمسك دانجلار بالقلم، وكتب رسالة سرية تتهم إدموند زورًا بالخيانة. رسالة واحدة... كانت كفيلة بأن تحوّل حياة شاب بريء إلى مأساة.",
+      arLines:[
+        "في مكان آخر من مارسيليا، كان هناك من ينظر إلى نجاح إدموند بحقد وغيرة.",
+        "دانجلار، الذي لم يحتمل رؤية إدموند يقترب من منصب القبطان، وفرناند، الذي اشتعلت الغيرة في قلبه بسبب حب إدموند لمرسيدس.",
+        "اجتمع الرجلان داخل إحدى الحانات، وبدأت بينهما مؤامرة خطيرة.",
+        "أمسك دانجلار بالقلم، وكتب رسالة سرية تتهم إدموند زورًا بالخيانة.",
+        "رسالة واحدة... كانت كفيلة بأن تحوّل حياة شاب بريء إلى مأساة."
+      ],
+      image:"ch1_secret_letter_1797895137008.jpg",imageAlt:"Danglars writes a secret letter while Fernand watches in a candlelit tavern",focus:"كتابة الخطاب السري",
+      audio:encodeURI("الفقرة 3 شابتر 1.wav")
+    },
+    {
+      title:"The Engagement Interrupted",place:"THE ENGAGEMENT CELEBRATION · MARSEILLE",speaker:"NARRATOR",
+      en:"During Edmond and Mercédès' engagement celebration, officers suddenly arrive with an order to arrest him. Edmond's happy evening turns upside down as he is taken away on suspicion of treason.",
+      ar:"حلّ المساء، واجتمع الأهل والأصدقاء للاحتفال بخطوبة إدموند ومرسيدس. كانت الموسيقى والفرحة تملآن المكان، وكان إدموند يعتقد أن أجمل أيام حياته قد بدأت للتو. لكن فجأة، تغيّر كل شيء. دخل عدد من الضباط إلى مكان الاحتفال، وبحوزتهم أمر بالقبض على إدموند. توقف الاحتفال، وساد الذهول وجوه الحاضرين. لم يفهم إدموند ما يحدث، ولماذا يُعامل كمجرم، بينما لم يكن يعلم أنه أصبح ضحية مؤامرة دُبّرت في الخفاء. وفي لحظات، اختفت أحلامه أمام عينيه، وتحوّلت أسعد ليلة في حياته إلى بداية محنة لم يكن يتخيلها أبدًا. وهكذا بدأت حكاية إدموند دانتيس... حكاية ستثبت أن القدر قد يغيّر حياة إنسان في لحظة واحدة.",
+      arLines:[
+        "حلّ المساء، واجتمع الأهل والأصدقاء للاحتفال بخطوبة إدموند ومرسيدس.",
+        "كانت الموسيقى والفرحة تملآن المكان، وكان إدموند يعتقد أن أجمل أيام حياته قد بدأت للتو.",
+        "لكن فجأة، تغيّر كل شيء.",
+        "دخل عدد من الضباط إلى مكان الاحتفال، وبحوزتهم أمر بالقبض على إدموند.",
+        "توقف الاحتفال، وساد الذهول وجوه الحاضرين.",
+        "لم يفهم إدموند ما يحدث، ولماذا يُعامل كمجرم، بينما لم يكن يعلم أنه أصبح ضحية مؤامرة دُبّرت في الخفاء.",
+        "وفي لحظات، اختفت أحلامه أمام عينيه، وتحوّلت أسعد ليلة في حياته إلى بداية محنة لم يكن يتخيلها أبدًا.",
+        "وهكذا بدأت حكاية إدموند دانتيس... حكاية ستثبت أن القدر قد يغيّر حياة إنسان في لحظة واحدة."
+      ],
+      image:"ch1_engagement_arrest_v2_1797895470795.jpg",imageAlt:"Edmond is arrested during his engagement celebration as Mercédès looks on in shock",focus:"اعتقال إدموند أثناء الاحتفال",
+      audio:encodeURI("الفقرة 4 شابتر 1.wav")
+    }
   ];
   let cinemaSceneIndex = 0;
   let cinemaArabicVisible = true;
