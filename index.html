@@ -1827,16 +1827,14 @@
     @keyframes cinemaSceneFade{from{opacity:.75}to{opacity:1}}
     .cinema-vignette{display:none!important}
     .cinema-speaker,.cinema-english{display:none!important}
-    .cinema-subtitle-card{position:absolute;left:0;bottom:10px;transform:none;width:100%;box-sizing:border-box;padding:12px clamp(14px,4vw,48px);border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;color:#fff4e2;pointer-events:none}
-    .cinema-arabic{display:block;margin:0 auto;padding:0;border:0;font-size:clamp(15px,1.8vw,23px);font-weight:800;line-height:1.55;color:#fff;text-shadow:0 2px 3px #000,0 0 7px #000,0 0 14px rgba(0,0,0,.95);max-width:1100px;transition:opacity .16s ease}
     .cinema-arabic.is-changing{opacity:.2}
     .cinema-scene-label{position:absolute;top:16px;left:17px;padding:6px 10px;border:1px solid rgba(224,187,124,.35);border-radius:999px;background:rgba(8,8,9,.32);backdrop-filter:blur(8px);color:#f5e5c8;font-size:9px;font-weight:900;letter-spacing:1.2px;direction:ltr}
     .cinema-scene-label span{color:#e6b85f;margin-right:5px}
     .cinema-scene-focus{display:none}
-    .cinema-subtitle-card{position:absolute;left:0;bottom:0;transform:none;width:100%;padding:30px clamp(18px,5vw,64px) 18px;border:0;border-radius:0;background:linear-gradient(180deg,rgba(7,7,8,0),rgba(7,7,8,.68) 28%,rgba(7,7,8,.91));box-shadow:none;text-align:center;color:#fff4e2}
+    .cinema-subtitle-card{position:absolute;left:0;bottom:10px;transform:none;width:100%;box-sizing:border-box;padding:12px clamp(14px,4vw,48px);border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;color:#fff4e2;pointer-events:none}
     .cinema-speaker{display:block;width:max-content;margin:0 auto 5px;padding:0;border:0;background:none;color:#e8c78e;font-size:9px;font-weight:900;letter-spacing:1.8px}
     .cinema-english{font-family:Georgia,'Times New Roman',serif;font-size:clamp(15px,1.8vw,22px);font-weight:600;line-height:1.4;margin:0 auto;color:#fffaf2;max-width:1000px;text-shadow:0 2px 8px rgba(0,0,0,.65)}
-    .cinema-arabic{margin:5px auto 0;padding:0;border:0;font-size:clamp(12px,1.35vw,16px);line-height:1.5;color:#f4d7a5;max-width:1000px;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+    .cinema-arabic{display:block;margin:0 auto;padding:0;border:0;font-size:clamp(15px,1.8vw,23px);font-weight:800;line-height:1.55;color:#fff;text-shadow:0 2px 3px #000,0 0 7px #000,0 0 14px rgba(0,0,0,.95);max-width:1100px;transition:opacity .16s ease}
     .cinema-subtitle-tools{display:none}
     .cinema-player-controls{padding:11px 16px 13px;background:#100d0a;color:#f5e9d7}
     .cinema-progress{height:3px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:11px}
@@ -2648,7 +2646,7 @@
       let lineIndex=0;
       const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:0;
       if(duration>0&&captionLines.length>1){
-        const wordWeights=captionLines.map(line=>Math.max(1,String(line).trim().split(/\\s+/).length));
+        const wordWeights=captionLines.map(line=>Math.max(1,String(line).trim().split(/\s+/).length));
         const totalWords=wordWeights.reduce((sum,value)=>sum+value,0);
         const pause=Math.min(.48,duration*.025);
         const speechDuration=Math.max(.1,duration-pause*(captionLines.length-1));
