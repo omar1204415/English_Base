@@ -1823,16 +1823,16 @@
     .cinema-shell:fullscreen .cinema-wheel-hint{color:#e5d8c2}
     .cinema-topline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 16px;background:linear-gradient(90deg,#100e0c,#21180f,#100e0c);color:#d8bc89;font-size:10px;font-weight:900;letter-spacing:1.4px}
     .cinema-screen{position:relative;isolation:isolate;aspect-ratio:16/9;min-height:0;max-height:760px;overflow:hidden;background:#080706}
-    .cinema-frame-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent;image-rendering:auto;transform-origin:center center;will-change:transform;animation:cinemaSceneFade .45s ease both,cinemaCameraSlow 28s ease-in-out infinite alternate}
+    .cinema-frame-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent;image-rendering:auto;transform-origin:center center;will-change:transform;animation:cinemaSceneFade .45s ease both,cinemaCameraSlow 17s ease-in-out infinite alternate!important}
     @keyframes cinemaSceneFade{from{opacity:.75}to{opacity:1}}
-    /* Slow, scene-specific camera moves: deliberately subtle so the full artwork stays readable. */
-    @keyframes cinemaCameraSlow{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.032) translate3d(-.28%,-.16%,0)}}
-    @keyframes cinemaCameraRight{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.026) translate3d(.32%,.1%,0)}}
-    @keyframes cinemaCameraLetter{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.03) translate3d(-.18%,-.22%,0)}}
-    @keyframes cinemaCameraLift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.028) translate3d(.1%,-.3%,0)}}
-    .cinema-frame-image.cinema-camera-2{animation:cinemaSceneFade .45s ease both,cinemaCameraRight 30s ease-in-out infinite alternate}
-    .cinema-frame-image.cinema-camera-3{transform-origin:64% 58%;animation:cinemaSceneFade .45s ease both,cinemaCameraLetter 29s ease-in-out infinite alternate}
-    .cinema-frame-image.cinema-camera-4{animation:cinemaSceneFade .45s ease both,cinemaCameraLift 30s ease-in-out infinite alternate}
+    /* Visible but gentle camera motion; keeps the original image proportions. */
+    @keyframes cinemaCameraSlow{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.065) translate3d(-.65%,-.4%,0)}}
+    @keyframes cinemaCameraRight{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(.7%,.15%,0)}}
+    @keyframes cinemaCameraLetter{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.065) translate3d(-.45%,-.55%,0)}}
+    @keyframes cinemaCameraLift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(.15%,-.65%,0)}}
+    .cinema-frame-image.cinema-camera-2{animation:cinemaSceneFade .45s ease both,cinemaCameraRight 18s ease-in-out infinite alternate!important}
+    .cinema-frame-image.cinema-camera-3{transform-origin:64% 58%;animation:cinemaSceneFade .45s ease both,cinemaCameraLetter 18s ease-in-out infinite alternate!important}
+    .cinema-frame-image.cinema-camera-4{animation:cinemaSceneFade .45s ease both,cinemaCameraLift 18s ease-in-out infinite alternate!important}
     .cinema-vignette{display:none!important}
     .cinema-speaker,.cinema-english{display:none!important}
     @keyframes cinemaCaptionReveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
@@ -1890,7 +1890,7 @@
       .cinema-player-controls{padding:9px}.cinema-control-row{gap:5px}.cinema-control{font-size:9px;padding:6px 8px;min-height:31px}.cinema-dots{gap:5px}
       .cinema-utility-row{margin-top:7px}.cinema-utility{font-size:9px;padding:5px 8px}
     }
-    @media(prefers-reduced-motion:reduce){.cinema-frame-image,.cinema-dot,.cinema-progress-fill,.cinema-control{transition:none;animation:none}}
+    @media(prefers-reduced-motion:reduce){.cinema-dot,.cinema-progress-fill,.cinema-control{transition:none;animation:none}}
 </style>
 </head>
 <body>
