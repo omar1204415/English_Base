@@ -1833,6 +1833,55 @@
     .cinema-frame-image.cinema-camera-2{animation:cinemaSceneFade .45s ease both,cinemaCameraRight 18s ease-in-out infinite alternate!important}
     .cinema-frame-image.cinema-camera-3{transform-origin:64% 58%;animation:cinemaSceneFade .45s ease both,cinemaCameraLetter 18s ease-in-out infinite alternate!important}
     .cinema-frame-image.cinema-camera-4{animation:cinemaSceneFade .45s ease both,cinemaCameraLift 18s ease-in-out infinite alternate!important}
+    /* Subtle scene atmosphere overlays; the source images and narrator audio stay untouched. */
+    .cinema-atmosphere{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.62}
+    .cinema-atmosphere:before,.cinema-atmosphere:after{content:"";position:absolute;inset:-12%;pointer-events:none}
+    .cinema-atmosphere.scene-atmo-1:before{
+      background:linear-gradient(108deg,transparent 10%,rgba(174,205,211,.025) 32%,rgba(220,232,232,.12) 49%,rgba(171,201,207,.035) 64%,transparent 82%);
+      filter:blur(24px);animation:harborMist 22s ease-in-out infinite alternate
+    }
+    .cinema-atmosphere.scene-atmo-1:after{
+      background:repeating-linear-gradient(174deg,transparent 0 34px,rgba(190,220,223,.045) 35px,transparent 38px 67px);
+      filter:blur(8px);opacity:.5;animation:waterGlint 13s ease-in-out infinite alternate
+    }
+    .cinema-atmosphere.scene-atmo-2:before{
+      background:radial-gradient(ellipse at 25% 32%,rgba(255,215,153,.12),transparent 42%),radial-gradient(ellipse at 72% 70%,rgba(255,194,115,.08),transparent 38%);
+      filter:blur(25px);animation:dustySunlight 18s ease-in-out infinite alternate
+    }
+    .cinema-atmosphere.scene-atmo-2:after{
+      inset:-4%;opacity:.18;
+      background-image:radial-gradient(circle,rgba(255,230,184,.8) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,216,160,.65) 0 .8px,transparent 1.6px),radial-gradient(circle,rgba(255,244,215,.55) 0 .7px,transparent 1.5px);
+      background-size:137px 121px,191px 177px,239px 203px;background-position:10px 15px,58px 71px,103px 29px;
+      animation:dustDrift 28s linear infinite
+    }
+    .cinema-atmosphere.scene-atmo-3:before{
+      inset:-8%;background:radial-gradient(ellipse at 78% 62%,rgba(255,155,65,.2),transparent 32%),radial-gradient(ellipse at 82% 62%,rgba(255,214,145,.1),transparent 18%);
+      filter:blur(20px);transform-origin:78% 62%;animation:candleGlow 4.8s ease-in-out infinite
+    }
+    .cinema-atmosphere.scene-atmo-3:after{
+      background:linear-gradient(108deg,transparent 42%,rgba(255,194,119,.045) 55%,transparent 68%);
+      filter:blur(18px);animation:candleAir 9s ease-in-out infinite alternate
+    }
+    .cinema-atmosphere.scene-atmo-4:before{
+      background:linear-gradient(112deg,transparent 12%,rgba(255,220,168,.09) 43%,rgba(255,242,217,.12) 50%,rgba(255,214,158,.055) 57%,transparent 82%);
+      filter:blur(28px);animation:engagementLight 15s ease-in-out infinite alternate
+    }
+    .cinema-atmosphere.scene-atmo-4:after{
+      background:radial-gradient(ellipse at 50% 8%,rgba(255,196,119,.12),transparent 58%);
+      filter:blur(30px);animation:warmRoomGlow 8s ease-in-out infinite alternate
+    }
+    @keyframes harborMist{from{transform:translate3d(-3%,1%,0);opacity:.55}to{transform:translate3d(3%,-1%,0);opacity:1}}
+    @keyframes waterGlint{from{background-position:0 0}to{background-position:0 36px}}
+    @keyframes dustySunlight{from{transform:translate3d(-1%,0,0);opacity:.65}to{transform:translate3d(2%,1%,0);opacity:1}}
+    @keyframes dustDrift{from{transform:translate3d(-1%,1%,0)}to{transform:translate3d(2%,-2%,0)}}
+    @keyframes candleGlow{0%,100%{opacity:.55;transform:scale(.98)}35%{opacity:.82;transform:scale(1.015)}68%{opacity:.66;transform:scale(.995)}}
+    @keyframes candleAir{from{transform:translateX(-1%);opacity:.45}to{transform:translateX(2%);opacity:.8}}
+    @keyframes engagementLight{from{transform:translateX(-4%);opacity:.45}to{transform:translateX(4%);opacity:.85}}
+    @keyframes warmRoomGlow{from{opacity:.4}to{opacity:.72}}
+    .cinema-scene-label{z-index:2}
+    .cinema-subtitle-card{z-index:3}
+    @media(prefers-reduced-motion:reduce){.cinema-atmosphere:before,.cinema-atmosphere:after{animation:none!important}}
+
     .cinema-vignette{display:none!important}
     .cinema-speaker,.cinema-english{display:none!important}
     @keyframes cinemaCaptionReveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
@@ -2837,6 +2886,8 @@
       render();return;
     }
     img.className='cinema-frame-image cinema-camera-'+(cinemaSceneIndex+1);
+    const atmosphere=document.getElementById('cinemaAtmosphere');
+    if(atmosphere)atmosphere.className='cinema-atmosphere scene-atmo-'+(cinemaSceneIndex+1);
     img.src=scene.image;
     img.alt=scene.imageAlt;
     img.style.animation='none';
@@ -2873,6 +2924,7 @@
         '<div class="cinema-topline"><span>THE COUNT OF MONTE CRISTO</span><span id="cinemaSceneNumber">SCENE '+String(cinemaSceneIndex+1).padStart(2,'0')+' / 04</span><span>1815 · MARSEILLE</span></div>'+
         '<div class="cinema-screen">'+
           '<img id="cinemaFrameImage" class="cinema-frame-image cinema-camera-'+(cinemaSceneIndex+1)+'" src="'+esc(scene.image)+'" alt="'+esc(scene.imageAlt)+'" loading="eager" decoding="async" fetchpriority="high">'+
+          '<div id="cinemaAtmosphere" class="cinema-atmosphere scene-atmo-'+(cinemaSceneIndex+1)+'" aria-hidden="true"></div>'+
           '<div class="cinema-scene-label">● <span id="cinemaScenePlace">'+esc(scene.place)+'</span></div>'+
           '<div class="cinema-subtitle-card">'+
             '<div class="cinema-speaker" id="cinemaSpeaker">'+esc(scene.speaker)+'</div>'+
