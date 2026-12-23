@@ -38,7 +38,7 @@
     .source-list{display:grid;gap:10px}.source-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--surface2);border-radius:14px;text-decoration:none}.source-link:hover{border-color:var(--purple)}.source-link small{color:var(--muted)}.confetti{position:fixed;top:-15px;width:9px;height:13px;z-index:100;pointer-events:none;animation:confetti-fall 1.7s linear forwards}@keyframes confetti-fall{to{transform:translate(var(--drift),110vh) rotate(720deg);opacity:0}}
     .toast{position:fixed;bottom:24px;left:24px;z-index:120;background:var(--surface2);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:14px;padding:12px 16px;animation:rise .25s;max-width:min(90vw,360px)}
     @media(max-width:1000px){:root{--sidebar:220px}.hero{grid-template-columns:1.25fr .7fr}.hero-emblem{width:108px;height:108px;font-size:53px}.hero-side{gap:12px}}
-    @media(max-width:760px){.sidebar{top:auto;right:0;left:0;bottom:0;width:100%;height:calc(76px + env(safe-area-inset-bottom));padding:7px 7px calc(7px + env(safe-area-inset-bottom));border-left:0;border-top:1px solid var(--line);background:rgba(18,15,35,.83);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}[data-theme="light"] .sidebar{background:rgba(249,247,255,.94)}.brand,.nav-title,.sidebar-bottom{display:none}.nav-list{height:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;align-items:center}.nav-btn{padding:7px 2px;min-width:0;flex-direction:column;justify-content:center;gap:2px;border-radius:12px;font-size:10px;white-space:nowrap}.nav-btn .nav-icon{font-size:18px;width:auto}.nav-btn.active{box-shadow:inset 0 2px var(--purple)}.main{width:100%;margin-right:0;padding-bottom:calc(82px + env(safe-area-inset-bottom))}.topbar{height:76px;padding:10px 16px}.top-welcome b{font-size:15px}.level-ring{width:49px;height:49px}.level-meta{min-width:72px}.level-meta b{font-size:12px}.level-meta small{font-size:10px}.streak-pill{padding:8px 9px;font-size:12px}.streak-pill span{font-size:15px}.content{padding:22px 15px 40px}.hero{padding:22px;grid-template-columns:1fr}.hero-side{justify-content:flex-start;position:absolute;left:20px;bottom:22px;opacity:.3}.hero-emblem{width:90px;height:90px;font-size:45px}.hero-score{display:none}.hero p{max-width:70%}.challenge-grid{gap:11px}.challenge-card{padding:17px;min-height:190px}.challenge-card h3{font-size:18px}.stats-grid{gap:9px}.stat-card{padding:13px;gap:8px;flex-direction:column;align-items:flex-start}.stat-card strong{font-size:21px}.stat-card span{font-size:11px}.best-grid{grid-template-columns:1fr 1fr}.options{grid-template-columns:1fr}.question-card{padding:20px}.option{min-height:56px}.page-head{align-items:flex-start;flex-direction:column}.page-head .search{width:100%}}
+    @media(max-width:760px){.sidebar{top:auto;right:0;left:0;bottom:0;width:100%;height:calc(76px + env(safe-area-inset-bottom));padding:7px 7px calc(7px + env(safe-area-inset-bottom));border-left:0;border-top:1px solid var(--line);background:rgba(18,15,35,.83);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}[data-theme="light"] .sidebar{background:rgba(249,247,255,.94)}.brand,.nav-title,.sidebar-bottom{display:none}.nav-list{height:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;align-items:center}.nav-btn{padding:7px 2px;min-width:0;flex-direction:column;justify-content:center;gap:2px;border-radius:12px;font-size:10px;white-space:nowrap}.nav-btn .nav-icon{font-size:18px;width:auto}.nav-btn.active{box-shadow:inset 0 2px var(--purple)}.main{width:100%;margin-right:0;padding-bottom:calc(82px + env(safe-area-inset-bottom))}.topbar{height:76px;padding:10px 16px}.top-welcome b{font-size:15px}.level-ring{width:49px;height:49px}.level-meta{min-width:72px}.level-meta b{font-size:12px}.level-meta small{font-size:10px}.streak-pill{padding:8px 9px;font-size:12px}.streak-pill span{font-size:15px}.content{padding:22px 15px 40px}.hero{padding:22px;grid-template-columns:1fr}.hero-side{justify-content:flex-start;position:absolute;left:20px;bottom:22px;opacity:.3}.hero-emblem{width:90px;height:90px;font-size:45px}.hero-score{display:none}.hero p{max-width:70%}.challenge-grid{gap:11px}.challenge-card{padding:17px;min-height:190px}.challenge-card h3{font-size:18px}.stats-grid{gap:9px}.stat-card{padding:13px;gap:8px;flex-direction:column;align-items:flex-start}.stat-card strong{font-size:21px}.stat-card span{font-size:11px}.best-grid{grid-template-columns:1fr 1fr}.options{grid-template-columns:1fr}.question-card{padding:20px}.option{min-height:56px}.page-head{align-items:flex-start;flex-direction:column}.page-head .search{width:100%}}
     @media(max-width:390px){.nav-btn{font-size:9px}.nav-btn .nav-icon{font-size:16px}.level-meta{display:none}.challenge-grid{grid-template-columns:1fr}.hero p{max-width:100%}.hero-side{display:none}.streak-pill{font-size:11px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
   
@@ -1904,82 +1904,7 @@
       .cinema-utility-row{margin-top:7px}.cinema-utility{font-size:9px;padding:5px 8px}
     }
     @media(prefers-reduced-motion:reduce){.cinema-dot,.cinema-progress-fill,.cinema-control{transition:none;animation:none}}
-
-    /* ===== Arena Ghost Companion + Collectible Room ===== */
-    .arena-ghost-toggle svg{animation:ghostBob 3.4s ease-in-out infinite}
-    @keyframes ghostBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-    .arena-ghost-mood-title{font-size:11px;font-weight:900;color:var(--muted);margin:9px 0 7px}
-    .arena-ghost-moods,.arena-ghost-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-    .arena-ghost-moods button,.arena-ghost-shortcuts button{border:1px solid var(--line);border-radius:11px;padding:8px 7px;background:var(--surface2);color:var(--text);font:inherit;font-size:11px;font-weight:800;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
-    .arena-ghost-moods button:hover,.arena-ghost-shortcuts button:hover{transform:translateY(-2px);border-color:var(--teal);background:rgba(102,185,173,.1)}
-    .arena-ghost-shortcuts{margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
-    .arena-ghost-shortcuts button{font-size:10px}
-    .arena-ghost-dynamic{display:flex;flex-wrap:wrap;gap:7px}
-    .arena-ghost-dynamic button{flex:1 1 auto;min-width:105px}
-    .ghost-room-teaser{position:relative;overflow:hidden;display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:22px;margin-top:23px;padding:21px 24px;background:linear-gradient(115deg,rgba(117,105,201,.16),rgba(102,185,173,.10),var(--surface))}
-    .ghost-room-teaser:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(217,185,119,.16);border-radius:50%;right:-60px;top:-150px;box-shadow:0 0 0 25px rgba(217,185,119,.035),0 0 0 55px rgba(217,185,119,.025);pointer-events:none}
-    .ghost-room-teaser-art{position:relative;height:96px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(145deg,rgba(142,131,223,.22),rgba(102,185,173,.15));border:1px solid rgba(142,131,223,.22)}
-    .ghost-room-teaser-art span{font-size:60px;filter:drop-shadow(0 9px 12px rgba(0,0,0,.18));animation:ghostBob 3s ease-in-out infinite}
-    .ghost-room-teaser-art i,.ghost-room-teaser-art b{position:absolute;color:var(--yellow);font-style:normal}.ghost-room-teaser-art i{top:15px;right:22px}.ghost-room-teaser-art b{bottom:14px;left:19px}
-    .ghost-room-teaser-copy h3{font-size:20px;margin:2px 0 5px}.ghost-room-teaser-copy p{font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 12px;max-width:570px}
-    .ghost-room-teaser-level{position:relative;z-index:1;text-align:center;border-right:1px solid var(--line);padding-right:20px;min-width:130px}.ghost-room-teaser-level b{display:block;color:var(--yellow);font:800 17px Georgia,serif}.ghost-room-teaser-level small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-    .ghost-room-page{max-width:1180px}.ghost-room-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:2px 0 19px}
-    .ghost-room-heading h2{font-size:clamp(25px,3vw,36px);font-weight:900;margin:0}.ghost-room-heading p{color:var(--muted);font-size:13px;margin:7px 0 0;line-height:1.7}
-    .ghost-room-level-pill{display:flex;align-items:center;gap:12px;padding:10px 15px;border:1px solid rgba(217,185,119,.28);border-radius:15px;background:linear-gradient(135deg,rgba(217,185,119,.13),rgba(142,131,223,.1))}
-    .ghost-room-level-pill span{font-size:9px;letter-spacing:1.2px;color:var(--muted);font-weight:900}.ghost-room-level-pill b{font:900 31px Georgia,serif;color:var(--yellow)}
-    .ghost-room-overview{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:20px 23px;margin-bottom:17px;background:linear-gradient(115deg,rgba(142,131,223,.13),rgba(102,185,173,.08),var(--surface))}
-    .ghost-room-kicker{font-size:9px;letter-spacing:1.4px;font-weight:900;color:var(--teal)}.ghost-room-overview h3{font-size:21px;margin:4px 0}.ghost-room-overview p{font-size:12px;color:var(--muted);margin:0 0 13px}
-    .ghost-room-progress-label{display:flex;justify-content:space-between;gap:12px;font-size:10px;color:var(--muted);margin-bottom:6px}.ghost-room-progress{height:8px;max-width:460px;background:var(--surface2);border-radius:99px;overflow:hidden}
-    .ghost-room-progress i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--purple),var(--teal),var(--yellow));box-shadow:0 0 14px rgba(102,185,173,.3)}
-    .ghost-room-overview-stat{min-width:135px;text-align:center;border-right:1px solid var(--line);padding-right:22px}.ghost-room-overview-stat b{display:block;font:900 30px Georgia,serif;color:var(--yellow)}
-    .ghost-room-overview-stat span,.ghost-room-overview-stat small{display:block;color:var(--muted);font-size:11px}.ghost-room-overview-stat small{font-size:9px;margin-top:6px}
-    .ghost-room-stage{position:relative;isolation:isolate;overflow:hidden;min-height:390px;aspect-ratio:16/7.5;border-radius:22px;border:1px solid rgba(255,255,255,.13);box-shadow:0 22px 52px rgba(0,0,0,.22);background:radial-gradient(ellipse at 50% 24%,#40566b 0,#24364a 42%,#172336 100%);margin:0 0 17px}
-    .ghost-room-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 35%,rgba(0,0,0,.18));z-index:-1}
-    .ghost-room-stage.moon-room{background:radial-gradient(ellipse at 50% 22%,#55517f 0,#292d50 46%,#151e36 100%)}
-    .ghost-room-stage.royal-room{background:radial-gradient(ellipse at 50% 18%,#756246 0,#41364a 43%,#1e2636 100%)}
-    .ghost-room-window{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:28%;height:42%;border:8px solid rgba(221,202,170,.42);border-bottom-width:12px;border-radius:48% 48% 8px 8px;background:linear-gradient(180deg,#172a46,#455b75 62%,#cf9a6e);box-shadow:0 0 0 3px rgba(24,31,47,.25),0 0 40px rgba(134,172,211,.18);overflow:hidden}
-    .ghost-room-window:before,.ghost-room-window:after{content:"";position:absolute;background:rgba(225,214,187,.48)}.ghost-room-window:before{width:5px;top:0;bottom:0;left:50%;transform:translateX(-50%)}.ghost-room-window:after{height:5px;left:0;right:0;top:55%}
-    .ghost-room-moon{position:absolute;top:13%;right:18%;width:32px;height:32px;border-radius:50%;background:#f3dfad;box-shadow:0 0 28px rgba(243,223,173,.65)}
-    .ghost-room-window-star{position:absolute;color:#f5dfad;font-size:13px}.ghost-room-window-star.star-a{top:16%;left:16%}.ghost-room-window-star.star-b{top:30%;right:13%}
-    .ghost-room-window-city{position:absolute;bottom:8%;left:0;right:0;text-align:center;font:700 8px Georgia,serif;letter-spacing:2px;color:rgba(255,255,255,.7)}
-    .ghost-room-wall-clock{position:absolute;top:23%;right:15%;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(238,217,177,.55);color:#f0dcb4;background:rgba(22,30,45,.28);font-size:22px}
-    .ghost-room-shelf{position:absolute;top:42%;left:9%;display:flex;align-items:end;gap:4px;padding:7px 11px 6px;border-bottom:8px solid #573f38;filter:drop-shadow(0 7px 5px rgba(0,0,0,.2));font-size:23px}
-    .ghost-room-shelf-empty{color:rgba(241,221,184,.6);font-size:18px}
-    .ghost-room-character-area{position:absolute;z-index:2;left:50%;bottom:15%;transform:translateX(-50%);width:190px;height:220px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column}
-    .ghost-room-character{position:relative;width:150px;filter:drop-shadow(0 18px 16px rgba(0,0,0,.24));animation:ghostRoomFloat 3.4s ease-in-out infinite}.ghost-room-character svg{display:block;width:100%;height:auto}
-    @keyframes ghostRoomFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
-    .ghost-room-hat{position:absolute;z-index:4;top:0;left:50%;transform:translate(-50%,-35%);font-size:47px;filter:drop-shadow(0 5px 4px rgba(0,0,0,.25))}
-    .ghost-room-nameplate{position:relative;z-index:3;margin-top:-8px;padding:4px 15px;border:1px solid rgba(239,216,170,.35);border-radius:99px;background:rgba(16,25,39,.7);color:#f3dfbb;font:800 9px Georgia,serif;letter-spacing:2px}
-    .ghost-room-aura{position:absolute;z-index:-1;inset:5px -28px 6px;border-radius:50%;background:radial-gradient(ellipse,rgba(246,214,143,.26),transparent 68%);color:#f6dfab;text-align:center;padding-top:9px;font-size:21px;letter-spacing:17px;animation:auraPulse 3s ease-in-out infinite}
-    .has-star-aura .ghost-room-aura{background:radial-gradient(ellipse,rgba(246,214,143,.34),transparent 68%)}
-    @keyframes auraPulse{0%,100%{opacity:.45;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)}}
-    .ghost-room-desk{position:absolute;z-index:3;bottom:7%;left:50%;transform:translateX(-50%);width:45%;height:22%;pointer-events:none}
-    .ghost-room-desk-top{position:absolute;top:36%;left:0;right:0;height:14px;border-radius:4px;background:linear-gradient(180deg,#a77b58,#674832);box-shadow:0 5px 9px rgba(0,0,0,.25)}
-    .ghost-room-desk-leg{position:absolute;top:49%;height:53%;width:10px;background:#563d32}.ghost-room-desk-leg.left{left:8%}.ghost-room-desk-leg.right{right:8%}
-    .ghost-room-desk-books{position:absolute;top:9%;left:18%;font-size:24px;transform:rotate(-4deg);color:#f7e4b5}.ghost-room-desk-books span{font-size:20px}
-    .ghost-room-lamp{position:absolute;z-index:4;bottom:29%;right:21%;font-size:42px;filter:drop-shadow(0 0 14px rgba(245,210,133,.3))}.ghost-room-lamp i{position:absolute;top:17px;left:8px;width:46px;height:75px;border-radius:50%;background:rgba(255,218,142,.22);filter:blur(16px);z-index:-1}
-    .ghost-room-rug{position:absolute;z-index:1;left:50%;bottom:5%;transform:translateX(-50%);width:51%;height:12%;border-radius:50%;background:rgba(174,142,107,.24);filter:blur(1px);border:1px solid rgba(230,199,152,.12)}
-    .ghost-room-floor{position:absolute;z-index:0;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(113,78,60,.26),rgba(73,48,43,.64));border-top:1px solid rgba(239,211,170,.15)}
-    .ghost-room-stage.room-royal .ghost-room-floor{background:linear-gradient(180deg,rgba(153,119,70,.32),rgba(88,57,48,.72))}
-    .ghost-room-companion{display:flex;align-items:center;gap:13px;padding:13px 16px;margin-bottom:21px;border-color:rgba(102,185,173,.28)}
-    .ghost-room-companion-avatar{width:44px;height:44px;flex:0 0 44px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(142,131,223,.22),rgba(102,185,173,.19));font-size:27px}
-    .ghost-room-companion b{font-size:12px}.ghost-room-companion p{font-size:12px;line-height:1.6;margin:3px 0;color:var(--text)}.ghost-room-companion small{font-size:10px;color:var(--muted)}
-    .ghost-room-rewards-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:9px 0 13px}
-    .ghost-room-rewards-head h3{font-size:22px;margin:0}.ghost-room-rewards-head p{font-size:12px;color:var(--muted);margin:4px 0 0}.ghost-room-rewards-head>span{font-size:11px;color:var(--teal);font-weight:900;white-space:nowrap}
-    .ghost-reward-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .ghost-reward-card{display:flex;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--surface);box-shadow:var(--shadow);transition:transform .18s,border-color .18s,opacity .18s}
-    .ghost-reward-card.is-open{background:linear-gradient(120deg,rgba(102,185,173,.07),var(--surface))}.ghost-reward-card.is-equipped{border-color:rgba(217,185,119,.55);box-shadow:0 0 0 1px rgba(217,185,119,.12),var(--shadow)}.ghost-reward-card.is-locked{opacity:.78}
-    .ghost-reward-icon{width:49px;height:49px;flex:0 0 49px;border-radius:14px;display:grid;place-items:center;background:var(--surface2);font-size:26px}
-    .ghost-reward-card.is-equipped .ghost-reward-icon{background:rgba(217,185,119,.16)}.ghost-reward-info{flex:1;min-width:0}
-    .ghost-reward-type{display:block;font-size:9px;letter-spacing:.5px;color:var(--teal);font-weight:900;margin-bottom:2px}.ghost-reward-info b{font-size:13px}.ghost-reward-info p{font-size:10px;line-height:1.5;color:var(--muted);margin:3px 0}.ghost-reward-info small{font-size:9px;color:var(--muted)}
-    .ghost-equip-btn{flex:0 0 auto;max-width:103px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface2);color:var(--text);font:inherit;font-size:10px;font-weight:900;cursor:pointer}
-    .ghost-equip-btn:disabled{opacity:.55;cursor:not-allowed}.ghost-reward-card.is-equipped .ghost-equip-btn{background:rgba(217,185,119,.16);border-color:rgba(217,185,119,.4)}
-    .ghost-room-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 3px;color:var(--muted);font-size:10px}
-    @media(max-width:900px){.ghost-room-teaser{grid-template-columns:86px minmax(0,1fr);gap:15px}.ghost-room-teaser-art{height:85px}.ghost-room-teaser-level{grid-column:2;text-align:right;border-right:0;padding-right:0}.ghost-room-stage{min-height:330px}.ghost-room-character-area{bottom:14%}}
-    @media(max-width:760px){.ghost-room-heading{align-items:flex-start}.ghost-room-overview{align-items:flex-start;padding:16px;gap:12px}.ghost-room-overview-stat{min-width:90px;padding-right:12px}.ghost-room-stage{min-height:270px;aspect-ratio:4/3}.ghost-room-window{width:40%;height:37%}.ghost-room-character-area{bottom:13%;transform:translateX(-50%) scale(.82);transform-origin:bottom center}.ghost-room-desk{width:63%;bottom:5%}.ghost-room-shelf{left:5%;font-size:17px}.ghost-room-lamp{right:7%;font-size:32px}.ghost-reward-grid{grid-template-columns:1fr}.ghost-reward-card{gap:9px;padding:11px}.ghost-room-teaser{grid-template-columns:68px minmax(0,1fr);gap:12px;padding:14px}.ghost-room-teaser-art{height:72px}.ghost-room-teaser-art span{font-size:43px}.ghost-room-teaser-copy h3{font-size:16px}.ghost-room-teaser-copy p{font-size:11px}.ghost-room-teaser-level{grid-column:1/-1;text-align:right;padding:8px 0 0;border-top:1px solid var(--line)}.ghost-room-rewards-head{align-items:flex-start;flex-direction:column}.ghost-room-footer{align-items:flex-start;flex-direction:column}.arena-ghost-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @media(max-width:430px){.ghost-room-overview{flex-direction:column}.ghost-room-overview-stat{border-right:0;border-top:1px solid var(--line);padding:10px 0 0;width:100%;text-align:right}.ghost-room-level-pill{padding:7px 10px}.ghost-room-level-pill b{font-size:25px}.ghost-room-stage{min-height:248px}.ghost-equip-btn{max-width:88px;padding:7px 8px}.ghost-reward-info p{display:none}.arena-ghost-moods button{font-size:10px}}
-
-  </style>
+</style>
 </head>
 <body>
   <div class="ambient"><div class="blob one"></div><div class="blob two"></div><div class="blob three"></div></div>
@@ -2006,7 +1931,6 @@
         <button class="nav-btn" data-nav="grammar"><span class="nav-icon">✍️</span><span>القواعد</span></button>
         <button class="nav-btn" data-nav="story"><span class="nav-icon">📜</span><span>رحلة القصة</span></button>
         <button class="nav-btn" data-nav="mistakes"><span class="nav-icon">🧩</span><span>بنك الأخطاء</span></button>
-        <button class="nav-btn" data-nav="ghost-room"><span class="nav-icon">👻</span><span>غرفة الشبح</span></button>
       </nav>
       <div class="sidebar-bottom"><div class="mini-note"><b>معلومة مهمة</b><br>دي نسخة أوفلاين. تقدمك بيتحفظ على نفس المتصفح والجهاز.</div></div>
     </aside>
@@ -2307,7 +2231,7 @@
 
   // ---------- التخزين الآمن ----------
   const STORAGE_KEY = 'englishArena.progress.v1';
-  const defaultProgress = () => ({xp:0,streak:0,lastDay:null,mistakes:[],bestAttempts:{vocab:null,grammar:null,errors:null},totalAttempts:0,completedChallenges:0,theme:null,ghostEquipped:{hat:null,effect:null,room:'room-classic',light:null,books:null},ghostCheckin:null,lastCompletedChallenge:null});
+  const defaultProgress = () => ({xp:0,streak:0,lastDay:null,mistakes:[],bestAttempts:{vocab:null,grammar:null,errors:null},totalAttempts:0,completedChallenges:0,theme:null});
   function safeGetJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch(_e){return fallback}}
   function safeSetJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(_e){return false}}
   function safeRemove(key){try{localStorage.removeItem(key);return true}catch(_e){return false}}
@@ -2352,38 +2276,9 @@
   let progress = {...defaultProgress(),...safeGetJSON(STORAGE_KEY,{})};
   if(!Array.isArray(progress.mistakes)) progress.mistakes=[];
   if(!progress.bestAttempts) progress.bestAttempts={vocab:null,grammar:null,errors:null};
-  if(!progress.ghostEquipped||typeof progress.ghostEquipped!=='object')progress.ghostEquipped={hat:null,effect:null,room:'room-classic',light:null,books:null};
-  ['hat','effect','room','light','books'].forEach(slot=>{if(!(slot in progress.ghostEquipped))progress.ghostEquipped[slot]=slot==='room'?'room-classic':null;});
-  if(!('ghostCheckin' in progress))progress.ghostCheckin=null;
-  if(!('lastCompletedChallenge' in progress))progress.lastCompletedChallenge=null;
   function saveProgress(){safeSetJSON(STORAGE_KEY,progress);updateHeader()}
   function currentLevel(){return Math.floor(progress.xp/100)+1}
   function xpInLevel(){return progress.xp%100}
-
-  const GHOST_REWARDS = [
-    {id:'scholar-cap',level:2,slot:'hat',icon:'🎓',name:'قبعة الباحث',type:'إكسسوار',description:'قبعة أكاديمية صغيرة تدي للشبح شكل طالب شاطر.'},
-    {id:'star-aura',level:3,slot:'effect',icon:'✨',name:'هالة النجوم',type:'مؤثر',description:'نجوم ذهبية هادية بتظهر حوالين الشبح.'},
-    {id:'reading-lamp',level:5,slot:'light',icon:'🪔',name:'مصباح القراءة',type:'ديكور',description:'مصباح دافئ ينور ركن المذاكرة في الغرفة.'},
-    {id:'moon-room',level:6,slot:'room',icon:'🌙',name:'غرفة ضوء القمر',type:'ثيم غرفة',description:'حوّل الغرفة إلى ركن ليلي هادئ بدرجات بنفسجية.'},
-    {id:'book-shelf',level:8,slot:'books',icon:'📚',name:'مكتبة صغيرة',type:'ديكور',description:'رف كتب جديد يظهر خلف مكتب الشبح.'},
-    {id:'gold-crown',level:10,slot:'hat',icon:'👑',name:'التاج الذهبي',type:'إكسسوار نادر',description:'تاج خاص يثبت إنك وصلت للمستوى العاشر.'},
-    {id:'royal-room',level:15,slot:'room',icon:'🏛️',name:'القاعة الملكية',type:'ثيم نادر',description:'غرفة ملكية بإضاءة ذهبية وتفاصيل فخمة.'}
-  ];
-  function ghostRewardUnlocked(item){return currentLevel()>=item.level}
-  function toggleGhostReward(itemId){
-    const item=GHOST_REWARDS.find(x=>x.id===itemId);if(!item)return;
-    if(!ghostRewardUnlocked(item)){toast('المكافأة دي بتتفتح عند Level '+item.level+'. كمل تقدمك!');return}
-    const fallback=item.slot==='room'?'room-classic':null;
-    progress.ghostEquipped[item.slot]=progress.ghostEquipped[item.slot]===item.id?fallback:item.id;
-    saveProgress();if(view==='ghost-room')render();
-    toast(progress.ghostEquipped[item.slot]===item.id?'اتجهزت '+item.name+' في غرفتك 👻':'رجّعنا الشكل الأساسي للخانة دي.');
-  }
-  function announceLevelUp(previousLevel){
-    const nextLevel=currentLevel();if(nextLevel<=previousLevel)return;
-    const reward=GHOST_REWARDS.find(item=>item.level===nextLevel);
-    toast(reward?'LEVEL UP! وصلت Level '+nextLevel+' وفتحت '+reward.name+'! 🎁 ادخل غرفة الشبح.':'LEVEL UP! وصلت Level '+nextLevel+'! مكافأتك الكبيرة قربت.');
-    confetti(reward?70:42);
-  }
   function localDay(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
   function dayNumber(s){if(!s)return null;const [y,m,d]=s.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/86400000)}
 
@@ -2461,13 +2356,13 @@
     view='challenge';render();
   }
   function chooseAnswer(index){if(!challenge||challenge.phase!=='question')return;const q=challenge.questions[challenge.index],choice=challenge.options[index];if(!choice)return;
-    if(choice.correct){challenge.phase='correct';challenge.combo=Math.min(challenge.combo+1,6);const already=challenge.earned.includes(q.id);let gained=0;if(!already){const previousLevel=currentLevel();const bonus=Math.min((challenge.combo-1)*2,10);gained=10+bonus;progress.xp+=gained;challenge.earned.push(q.id);challenge.lastEarned=gained;if(q.type==='vocab'||q.type==='vocab-context')removeMistake(q.id);else removeMistake(q.id);saveProgress();announceLevelUp(previousLevel)}else{challenge.lastEarned=0}render();confetti(18);return;
+    if(choice.correct){challenge.phase='correct';challenge.combo=Math.min(challenge.combo+1,6);const already=challenge.earned.includes(q.id);let gained=0;if(!already){const bonus=Math.min((challenge.combo-1)*2,10);gained=10+bonus;progress.xp+=gained;challenge.earned.push(q.id);challenge.lastEarned=gained;if(q.type==='vocab'||q.type==='vocab-context')removeMistake(q.id);else removeMistake(q.id);saveProgress()}else{challenge.lastEarned=0}render();confetti(18);if(progress.xp%100<gained&&gained>0){toast('LEVEL UP! 🔥 وصلت لمستوى جديد');confetti(50)}return;
     }
     q.selected=choice.text;challenge.phase='wrong';challenge.combo=0;progress.totalAttempts++;markMistake(q);saveProgress();render();
   }
   function nextAfterCorrect(){if(!challenge||challenge.phase!=='correct')return;if(challenge.index===challenge.questions.length-1){finishChallenge();return}challenge.index++;challenge.phase='question';challenge.options=shuffleOptions(challenge.questions[challenge.index]);challenge.lastEarned=0;render()}
   function restartChallenge(){if(!challenge)return;challenge.attempts++;challenge.index=0;challenge.combo=0;challenge.phase='question';challenge.options=shuffleOptions(challenge.questions[0]);challenge.lastEarned=0;render()}
-  function finishChallenge(){const key=challenge.type;const old=progress.bestAttempts[key];progress.bestAttempts[key]=old===null||old===undefined?challenge.attempts:Math.min(old,challenge.attempts);progress.completedChallenges++;progress.lastCompletedChallenge={type:key,day:localDay(),xp:progress.xp,attempts:challenge.attempts};const today=localDay();if(progress.lastDay!==today){const diff=progress.lastDay?dayNumber(today)-dayNumber(progress.lastDay):null;progress.streak=diff===1?progress.streak+1:1;progress.lastDay=today;}saveProgress();challenge.phase='complete';render();confetti(65)}
+  function finishChallenge(){const key=challenge.type;const old=progress.bestAttempts[key];progress.bestAttempts[key]=old===null||old===undefined?challenge.attempts:Math.min(old,challenge.attempts);progress.completedChallenges++;const today=localDay();if(progress.lastDay!==today){const diff=progress.lastDay?dayNumber(today)-dayNumber(progress.lastDay):null;progress.streak=diff===1?progress.streak+1:1;progress.lastDay=today;}saveProgress();challenge.phase='complete';render();confetti(65)}
 
   // ---------- رسم الصفحات ----------
   function shellHead(kicker,title,desc,extra=''){return `<div class="page-head"><div><div class="eyebrow">${kicker}</div><h2>${title}</h2><p>${desc}</p></div>${extra}</div>`}
@@ -2501,11 +2396,6 @@
     </div>
     <div class="section-title"><h3>اختار ساحتك 🎯</h3><small>كل جولة = 8 أسئلة</small></div>
     <div class="challenge-grid"><article class="challenge-card glass vocab"><div class="challenge-icon">📚</div><h3>Vocabulary Arena</h3><p>اختبر حفظك للكلمات والتعبيرات ومعانيها، واكتشفها في سياق الجملة.</p><button class="btn" data-nav="setup-vocab">ابدأ تحدي الكلمات <span>←</span></button></article><article class="challenge-card glass grammar"><div class="challenge-icon">🧠</div><h3>Grammar Arena</h3><p>طبّق قواعد الوحدات الست بأسئلة اختيار من متعدد وتفسير بعد الإجابة.</p><button class="btn teal" data-nav="setup-grammar">ابدأ تحدي القواعد <span>←</span></button></article></div>
-    <div class="ghost-room-teaser glass">
-      <div class="ghost-room-teaser-art"><span>👻</span><i>✦</i><b>✧</b></div>
-      <div class="ghost-room-teaser-copy"><span class="eyebrow">YOUR LITTLE WORLD</span><h3>غرفة الشبح مستنياك</h3><p>كل مستوى جديد يفتح إكسسوار أو ديكور. جهّز مكافآتك وشوف الشبح وهو بيتغير مع تقدمك.</p><button class="btn" data-nav="ghost-room">ادخل غرفته <span>←</span></button></div>
-      <div class="ghost-room-teaser-level"><b>LEVEL ${level}</b><small>${GHOST_REWARDS.filter(x=>currentLevel()>=x.level).length} / ${GHOST_REWARDS.length} مكافآت مفتوحة</small></div>
-    </div>
     <div class="section-title"><h3>إحصائياتك 📊</h3><small>تتحدث تلقائيًا مع تقدمك</small></div><div class="stats-grid"><div class="stat-card glass"><div class="stat-ico">⭐</div><div><strong>${progress.xp}</strong><span>إجمالي XP</span></div></div><div class="stat-card glass"><div class="stat-ico">🔥</div><div><strong>${progress.streak}</strong><span>أيام متتالية</span></div></div><div class="stat-card glass"><div class="stat-ico">🧩</div><div><strong>${err}</strong><span>سؤال في بنك الأخطاء</span></div></div></div>
     <div class="section-title"><h3>أفضل محاولاتك 🥇</h3><small>أقل عدد محاولات لإكمال جولة</small></div><div class="best-grid"><div class="best-card glass"><small>تحدي الكلمات</small><b>${progress.bestAttempts.vocab??'—'} ${progress.bestAttempts.vocab?'محاولة':''}</b></div><div class="best-card glass"><small>تحدي القواعد</small><b>${progress.bestAttempts.grammar??'—'} ${progress.bestAttempts.grammar?'محاولة':''}</b></div><div class="best-card glass"><small>بنك الأخطاء</small><b>${progress.bestAttempts.errors??'—'} ${progress.bestAttempts.errors?'محاولة':''}</b></div></div>
     <div class="source-note" style="margin-top:20px"><b>📌 عن المحتوى:</b> اللعبة مبنية على وحدات الترم الأول 2026/2027. بنك الكلمات اتوسّع من كتاب الطالب ومصادر تعليمية مفتوحة متوافقة مع الوحدات الست، لكنه لا يزال يحتاج مطابقة نهائية مع صفحات قوائم الكلمات الكاملة في كتب المراجعة. راجع قسم المصادر لمعرفة التفاصيل.</div>
@@ -2687,31 +2577,6 @@
     <div class="source-note" style="margin-top:18px">الترم الأول يتضمن أيضًا Start Smart وReview 1 وReview 2 ورواية <b>The Count of Monte Cristo</b> بحسب فهرس الكتاب. اللعبة هنا مركزة على مفردات وقواعد الوحدات الست، ولا تتضمن أسئلة الرواية حاليًا.</div></section>`}
   function renderMistakes(){const list=progress.mistakes;if(!list.length)return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩','كل سؤال غلطت فيه بيتحفظ هنا، ولما تجاوبه صح بيتشال تلقائيًا.') }<div class="empty glass"><div class="empty-ico">🎉</div><h3>بنك الأخطاء فاضي!</h3><p>مفيش أسئلة محتاجة مراجعة دلوقتي. حافظ على مستواك!</p><button class="btn" data-nav="setup-vocab">ابدأ تحدي جديد</button></div></section>`;return `<section class="page">${shellHead('ERROR BANK','بنك الأخطاء 🧩',`عندك ${list.length} سؤال محتاج مراجعة. الإجابة الصحيحة عليه هتشيله من البنك.`)}<div class="filter-panel glass"><div class="filter-foot" style="border:0;padding:0;margin:0"><div><b>${list.length}</b> <span class="muted">سؤال محفوظ</span></div><button class="btn" data-action="start-errors">ابدأ تحدي الأخطاء 🎯</button></div></div>${list.map(q=>`<article class="mistake-card glass"><h4>${q.prompt}</h4><p>الإجابة الصحيحة: <b>${esc(q.correct)}</b></p><div class="mistake-meta"><span>${esc(unitById(q.unit)?.title||'سؤال محفوظ')} · ${esc(q.topic||'')}</span><span>${esc(q.type==='grammar'?'Grammar':'Vocabulary')}</span></div></article>`).join('')}</section>`}
   
-
-  function renderGhostRoom(){
-    const level=currentLevel(),percent=xpInLevel(),equipped=progress.ghostEquipped||{};
-    const hat=GHOST_REWARDS.find(x=>x.id===equipped.hat),effect=GHOST_REWARDS.find(x=>x.id===equipped.effect);
-    const roomId=equipped.room||'room-classic',light=GHOST_REWARDS.find(x=>x.id===equipped.light),books=GHOST_REWARDS.find(x=>x.id===equipped.books);
-    const unlocked=GHOST_REWARDS.filter(x=>level>=x.level).length,nextReward=GHOST_REWARDS.find(x=>level<x.level);
-    const rewardCards=GHOST_REWARDS.map(item=>{
-      const open=level>=item.level,active=equipped[item.slot]===item.id;
-      return '<article class="ghost-reward-card '+(open?'is-open':'is-locked')+(active?' is-equipped':'')+'"><div class="ghost-reward-icon">'+item.icon+'</div><div class="ghost-reward-info"><span class="ghost-reward-type">'+esc(item.type)+'</span><b>'+esc(item.name)+'</b><p>'+esc(item.description)+'</p><small>'+(open?'مفتوحة · Level '+item.level:'تُفتح عند Level '+item.level)+'</small></div><button class="ghost-equip-btn" type="button" data-action="ghost-equip" data-item-id="'+item.id+'" '+(open?'':'disabled')+'>'+(active?'مفعّلة ✓':open?'جهّزها':'🔒 مقفولة')+'</button></article>';
-    }).join('');
-    const welcome=progress.lastCompletedChallenge?'آخر إنجاز ليك كان في '+(progress.lastCompletedChallenge.type==='grammar'?'اختبار القواعد':progress.lastCompletedChallenge.type==='errors'?'مراجعة الأخطاء':'اختبار الكلمات')+'. كل جولة بتقربنا من مكافأة جديدة.':'ابدأ رحلتك معايا. كل سؤال تجاوبه صح يقربك من فتح حاجة جديدة لغرفتي.';
-    return '<section class="page ghost-room-page">'+
-      '<div class="ghost-room-heading"><div><div class="eyebrow">ARENA COMPANION · PERSONAL SPACE</div><h2>غرفة الشبح 👻</h2><p>مكانك الصغير اللي بيتطور كل ما تتعلم. افتح المكافآت وجهّز شكل الشبح وغرفته.</p></div><div class="ghost-room-level-pill"><span>YOUR LEVEL</span><b>'+level+'</b></div></div>'+
-      '<div class="ghost-room-overview glass"><div class="ghost-room-overview-copy"><span class="ghost-room-kicker">NEXT UNLOCK</span><h3>'+(nextReward?esc(nextReward.name):'جمعت كل المكافآت!')+'</h3><p>'+(nextReward?'باقي '+(100-percent)+' XP للمستوى التالي. المكافأة تفتح عند Level '+nextReward.level+'.':'أنت فتحت كل مكافآت الغرفة الحالية. استمر في التعلم وحافظ على تقدمك.')+'</p><div class="ghost-room-progress-label"><span>LEVEL '+level+'</span><b>'+percent+' / 100 XP</b></div><div class="ghost-room-progress"><i style="width:'+percent+'%"></i></div></div><div class="ghost-room-overview-stat"><b>'+progress.xp+'</b><span>إجمالي XP</span><small>'+unlocked+' من '+GHOST_REWARDS.length+' مكافآت مفتوحة</small></div></div>'+
-      '<div class="ghost-room-stage '+esc(roomId)+'"><div class="ghost-room-window"><span class="ghost-room-moon"></span><span class="ghost-room-window-star star-a">✦</span><span class="ghost-room-window-star star-b">✧</span><span class="ghost-room-window-city">MARSEILLE · NIGHT</span></div><div class="ghost-room-wall-clock">◷</div>'+
-      (books?'<div class="ghost-room-shelf"><span>📚</span><span>📘</span><span>📙</span><span>📗</span></div>':'<div class="ghost-room-shelf ghost-room-shelf-empty"><span>✦</span><span>✧</span></div>')+
-      '<div class="ghost-room-character-area '+(effect?'has-'+effect.id:'')+'">'+(effect?'<div class="ghost-room-aura">✦　✧　✦</div>':'')+'<div class="ghost-room-hat">'+(hat?hat.icon:'')+'</div>'+
-      '<div class="ghost-room-character"><svg viewBox="0 0 120 136" role="img" aria-label="شبح أرينا الصغير"><path d="M18 117V58C18 25 35 8 60 8s42 17 42 50v59c0 8-7 11-13 6l-10-10-10 13c-4 5-9 5-13 0l-10-13-10 10c-6 5-13 2-13-6Z" fill="#fffaf0" stroke="#c9b79e" stroke-width="3" stroke-linejoin="round"/><path d="M35 53c0-20 11-34 26-39" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/><ellipse cx="46" cy="68" rx="4.5" ry="6" fill="#344052"/><ellipse cx="75" cy="68" rx="4.5" ry="6" fill="#344052"/><path d="M54 83q6 7 12 0" fill="none" stroke="#9d7867" stroke-width="2.7" stroke-linecap="round"/><ellipse cx="35" cy="82" rx="6" ry="3.8" fill="#e8a9a0" opacity=".65"/><ellipse cx="86" cy="82" rx="6" ry="3.8" fill="#e8a9a0" opacity=".65"/></svg></div><div class="ghost-room-nameplate">ARENA</div></div>'+
-      '<div class="ghost-room-desk"><div class="ghost-room-desk-top"></div><div class="ghost-room-desk-leg left"></div><div class="ghost-room-desk-leg right"></div><div class="ghost-room-desk-books">📖 <span>✎</span></div></div>'+
-      (light?'<div class="ghost-room-lamp"><span>💡</span><i></i></div>':'')+'<div class="ghost-room-rug"></div><div class="ghost-room-floor"></div></div>'+
-      '<div class="ghost-room-companion glass"><div class="ghost-room-companion-avatar">👻</div><div><b>الشبح بيقولك</b><p>'+esc(welcome)+'</p><small>المكافآت بتتفتح تلقائيًا مع وصولك للمستوى المطلوب.</small></div></div>'+
-      '<div class="ghost-room-rewards-head"><div><div class="eyebrow">LEVEL-UP COLLECTION</div><h3>مجموعة المكافآت</h3><p>اختار أي قطعة مفتوحة عشان تجهّزها. تقدر تبدّلها وقت ما تحب.</p></div><span>'+unlocked+' / '+GHOST_REWARDS.length+' مفتوحة</span></div><div class="ghost-reward-grid">'+rewardCards+'</div>'+
-      '<div class="ghost-room-footer"><span>تقدمك ومقتنياتك محفوظة على نفس المتصفح والجهاز.</span><button class="btn secondary" data-nav="home">العودة للرئيسية</button></div></section>';
-  }
-
   const chapterOneScenes = [
     {
       title:"The Pharaon Returns to Marseille",place:"MARSEILLE HARBOUR · 1815",speaker:"NARRATOR",
@@ -3038,13 +2903,12 @@
   }
 
     function renderSources(){const sources=[['فهرس كتاب English Secondary للصف الثالث الثانوي — سهل','عرض ترتيب وحدات الترم الأول والثاني والدروس والرواية.','https://sahl.io/eg/book/1430/ثالث-ثانوي/English'],['Unit 1 — Inside the World of Care','مفردات أولية وقاعدة Present Perfect ومصطلحات الطوارئ.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-1-inside-the-world-of-care/'],['Unit 2 — The Power of Machines','قاعدة Reported Speech وأمثلة مفردات من تدريبات الوحدة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-2-the-power-of-machines/'],['Unit 3 — Protect Nature, Protect Future','مفردات العدالة المناخية وقاعدة Modal Verbs.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-3-protect-nature-protect-future/'],['Unit 4 — Marine Life','مفردات الحياة البحرية والصفات المركبة.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-4-marine-life/'],['Unit 5 — From Muscles to Mindset','مفردات مهارات المستقبل وقاعدة Causative Have/Get.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-5-from-muscles-to-mindset/'],['Unit 6 — Let’s Hang Out!','مفردات التواصل الاجتماعي وقاعدة Reported Questions.','https://madrsah.com/stage-secondary/english-sec3-term-1/unit-6-lets-hang-out/'],['كتاب الوزارة — رابط الترم الأول المذكور في المواصفات','الرابط الرسمي المُشار إليه لكتاب الطالب؛ لم تنجح أداة التصفح في فتحه أثناء إعداد النسخة.','https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf'],['كتاب الوزارة — English Secondary 3, Term 1 (2025/2026)','مرجع رسمي لترتيب الوحدات ومفردات الدروس المتاحة؛ أسماء الوحدات الست تطابق الوحدات المستخدمة هنا.','https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3.pdf'],['DooDoo — كلمات الوحدات الست','يعرض أعدادًا إجمالية كبيرة لكل وحدة، لكنه يتيح علنًا أول 20 كلمة فقط من كل قائمة؛ استخدمناه للتحقق من كلمات ظاهرة لا لادعاء اكتمالها.','https://learndoodoo.com/grades/secondary-3/'],['Darslab — خطة دروس English Secondary 3','مطابقة ترتيب الدروس وصفحات الوحدات ومفردات سياقية من دروس الترم الأول 2026/2027.','https://darslab.com/eg/en/eg12/english/'],['Englishway — Unit 1 vocabulary reference','مرجع إضافي لبعض مفردات وتعبيرات الوحدة الأولى وصيغ الكلمات.','https://cdn1.mrenglishawy.com/files/Unit-1-Englishawy.pdf'],['المعاصر 2027 — كراسة التسميع (مقتطفات منشورة)','المقال يعرض عينات من أسئلة وكلمات الكراسة، وليس قائمة المفردات الكاملة.','https://shbabbek.com/show/280118']];return `<section class="page">${shellHead('CONTENT REFERENCES','مصادر المحتوى 🔎','المراجع اللي اتبني عليها ترتيب الوحدات وقوائم الكلمات والقواعد.') }<div class="source-note">تنبيه للشفافية: فهرس الوحدات والقواعد تم التحقق منه عبر مصادر تعليمية تعرض طبعة 2026/2027. رابط PDF لكتاب الوزارة لم يكن قابلًا للفتح من أداة التصفح وقت إعداد الملف؛ لذلك لم أزعم استخراج كل مفردات الكتاب الرسمي. القائمة الحالية أولية وتحتاج مطابقة نهائية بالكتاب أو صور الصفحات.</div><div class="source-list">${sources.map(s=>`<a class="source-link" href="${esc(s[2])}" target="_blank" rel="noopener"><span><b>${esc(s[0])}</b><br><small>${esc(s[1])}</small></span><span>↗</span></a>`).join('')}</div></section>`}
-  function render(){updateHeader();applyTheme();document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view||((view==='setup'&&b.dataset.nav==='setup-'+setupType))));let html='';if(view==='home')html=renderHome();else if(view==='setup-vocab'||view==='setup-grammar'){setupType=view==='setup-vocab'?'vocab':'grammar';html=renderSetup()}else if(view==='challenge')html=renderChallenge();else if(view==='words')html=renderWords();else if(view==='grammar')html=renderGrammar();else if(view==='mistakes')html=renderMistakes();else if(view==='ghost-room')html=renderGhostRoom();else if(view==='story')html=renderStory();else if(view==='sources')html=renderSources();disconnectWordCardsObserver();appContent.classList.remove('frame-refresh');appContent.innerHTML=html;void appContent.offsetWidth;appContent.classList.add('frame-refresh');if(view==='words')hydrateOpenWordUnits();updateHeader()}
+  function render(){updateHeader();applyTheme();document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===view||((view==='setup'&&b.dataset.nav==='setup-'+setupType))));let html='';if(view==='home')html=renderHome();else if(view==='setup-vocab'||view==='setup-grammar'){setupType=view==='setup-vocab'?'vocab':'grammar';html=renderSetup()}else if(view==='challenge')html=renderChallenge();else if(view==='words')html=renderWords();else if(view==='grammar')html=renderGrammar();else if(view==='mistakes')html=renderMistakes();else if(view==='story')html=renderStory();else if(view==='sources')html=renderSources();disconnectWordCardsObserver();appContent.classList.remove('frame-refresh');appContent.innerHTML=html;void appContent.offsetWidth;appContent.classList.add('frame-refresh');if(view==='words')hydrateOpenWordUnits();updateHeader()}
 
   // ---------- أحداث الواجهة ----------
   document.addEventListener('click',e=>{
     const nav=e.target.closest('[data-nav]');if(nav){playUiSound();navigate(nav.dataset.nav);return}
     const b=e.target.closest('[data-action]');if(!b)return;const action=b.dataset.action;
-    if(action==='ghost-equip'){toggleGhostReward(b.dataset.itemId);return;}
     if(action==='speak-word'){speakWord(b.dataset.word);return}
     if(action==='toggle-ui-sound'){uiSoundEnabled=!uiSoundEnabled;safeSetJSON(UI_SOUND_KEY,uiSoundEnabled);updateSoundButton();if(uiSoundEnabled)playUiSound();return}
     playUiSound();
@@ -3154,137 +3018,162 @@
   });
 
   
-  // Arena Ghost: a warm, context-aware study companion (local interactions only).
+  // Arena Ghost: initialize after its markup is parsed, then provide real study actions.
   document.addEventListener('DOMContentLoaded', () => {
-    const toggle=document.getElementById('arenaGhostToggle');
-    const bubble=document.getElementById('arenaGhostBubble');
-    const message=document.getElementById('arenaGhostMessage');
-    const next=document.getElementById('arenaGhostNext');
-    const dynamic=document.getElementById('arenaGhostDynamic');
-    if(!toggle||!bubble||!message||!next||!dynamic)return;
-    let tipIndex=0;
-    const tips={
-      home:['اختار حاجة واحدة بس نبدأ بيها. مش لازم تخلص كل حاجة مرة واحدة.','أنا شايف إن جولة صغيرة دلوقتي كفاية كبداية.','كل مرة بترجع فيها للمذاكرة بتبني عادة أقوى.'],
-      words:['جرّب تفتكر المعنى قبل ما تبص عليه.','اسمع نطق الكلمة وكررها، وبعدها حطها في جملة من عندك.','الكلمة اللي بتتلخبط فيها تستاهل ترجع لها بكرة.'],
-      grammar:['اقرأ المثال وحدد بنفسك إيه اللي خلّى القاعدة تنطبق.','متستعجلش في الجرامر؛ دور على الدليل في الجملة.','قارن المثالين وشوف الفرق قبل حفظ القاعدة.'],
-      challenge:['اقرأ الجملة كلها قبل الاختيار. كلمة واحدة ممكن تغيّر الإجابة.','الغلط هنا معلومة مفيدة: هو بيقولنا نراجع إيه.','خد وقتك. مش سباق.'],
-      mistakes:['راجع سبب الغلطة مش الإجابة بس.','كل سؤال بتصلحه بيقلل الحاجات اللي محتاج ترجع لها.','واحدة واحدة، بنك الأخطاء هيصغر.'],
-      story:['خد بالك من ترتيب الأحداث وأسماء الشخصيات.','تقدر تسمع الراوي وتتابع الترجمة مشهد بمشهد.','القصة وسيلة حلوة تتعلم منها كلمات في سياق.'],
-      'ghost-room':['كل قطعة في الغرفة فتحتها بالمذاكرة، اختار اللي يعجبك.','المستوى مش رقم وبس؛ هو سجل الحاجات اللي اتعلمتها.','باقي لك شوية XP على المكافأة الجاية.'],
-      default:['أنا موجود أساعدك تختار بداية مناسبة.','تحب نراجع كلمة ولا نبدأ اختبار؟','خلينا ننجز حاجة صغيرة ونحتفل بيها.']
+    const toggle = document.getElementById('arenaGhostToggle');
+    const bubble = document.getElementById('arenaGhostBubble');
+    const message = document.getElementById('arenaGhostMessage');
+    const next = document.getElementById('arenaGhostNext');
+    const dynamic = document.getElementById('arenaGhostDynamic');
+    if (!toggle || !bubble || !message || !next || !dynamic) return;
+
+    const tips = {
+      home: [
+        'اختار حاجة واحدة تذاكرها دلوقتي بدل ما تشتت نفسك بين الأقسام.',
+        'جولة قصيرة كل يوم أحسن من تجميع المذاكرة لآخر الأسبوع.',
+        'ابدأ بالكلمات اللي بتتلخبط فيها، وبعدها جرّب اختبار شامل.'
+      ],
+      words: [
+        'جرّب تخفي المعنى وتحاول تفتكره قبل ما تكشفه.',
+        'اسمع نطق الكلمة وكررها بصوتك، وبعدها حطها في جملة.',
+        'ضيف الكلمات الصعبة للمفضلة عشان ترجع لها بسرعة.'
+      ],
+      grammar: [
+        'اقرأ المثال الأول، وحدد علامة القاعدة في الجملة قبل ما تحفظها.',
+        'قارن بين مثالين مختلفين؛ ده بيساعدك تلاحظ الفرق بين القواعد.',
+        'بعد المراجعة افتح اختبار القواعد عشان تتأكد إنك فهمت.'
+      ],
+      challenge: [
+        'اقرأ الجملة كاملة قبل ما تختار؛ أحيانًا كلمة واحدة بتغيّر المعنى.',
+        'لو غلطت، اقرأ التفسير وحاول تعرف ليه الاختيارات التانية مش مناسبة.',
+        'خد بالك من الكلمات اللي بتحدد الزمن أو تركيب الجملة.'
+      ],
+      mistakes: [
+        'راجع سبب الغلطة، مش الإجابة الصحيحة بس.',
+        'لما تجاوب السؤال المحفوظ صح، بيتشال تلقائيًا من بنك الأخطاء.',
+        'ابدأ بأقدم نقطة لسه بتتكرر معاك.'
+      ],
+      story: [
+        'تقدر تتنقل بين مشاهد القصة من الأسهم أو بالسحب على الشاشة.',
+        'شغّل الراوي واسمع المشهد مع متابعة الترجمة العربية.',
+        'خد بالك من أسماء الشخصيات والأحداث؛ هتساعدك تفهم تسلسل القصة.'
+      ],
+      default: [
+        'أنا أقدر أساعدك تراجع كلمة أو تبدأ اختبار من هنا.',
+        'اختار مهمة صغيرة، وأنا هفتحها لك مباشرة.',
+        'لو عندك أسئلة غلطت فيها، افتح بنك الأخطاء وراجعها.'
+      ]
     };
-    const setOpen=open=>{bubble.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));};
-    const say=text=>{message.textContent=text;dynamic.innerHTML='';};
-    const addActions=items=>{dynamic.innerHTML=items.map(item=>'<button type="button" data-ghost-action="'+item.action+'">'+item.label+'</button>').join('');};
-    const welcome=()=>{
-      if(progress.ghostCheckin&&progress.ghostCheckin.day===localDay()){
-        const moods={focused:'كنت متحمس آخر مرة، نكمل بنفس الطاقة؟',bored:'آخر مرة قلت إنك زهقان؛ نغيّر طريقة المذاكرة النهارده؟',tired:'فاكر إنك قلت إن تركيزك قليل. نبدأ بحاجة خفيفة ومن غير استعجال؟',rest:'خدت راحتك؟ نرجع براحة وبخطوة صغيرة وقت ما تكون جاهز.'};
-        return (moods[progress.ghostCheckin.mood]||'نورت تاني!')+' 👻';
-      }
-      if(progress.lastCompletedChallenge){
-        const type=progress.lastCompletedChallenge.type==='grammar'?'القواعد':progress.lastCompletedChallenge.type==='errors'?'بنك الأخطاء':'الكلمات';
-        return 'نورت تاني 👻 آخر مرة خلصت جولة '+type+'. تحب نكمل من هنا ولا نغيّر الجو؟';
-      }
-      if(progress.streak>1)return 'رجعت تاني! دي بقت سلسلة '+progress.streak+' أيام. تحب نبدأ بحاجة خفيفة؟';
-      return 'أهلًا بيك في English Arena 👻 عامل إيه النهارده؟ اختار إحساسك وأنا أقترح عليك بداية مناسبة.';
+
+    let tipIndex = 0;
+    const setOpen = (open) => {
+      bubble.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
     };
-    const showWelcome=()=>{
-      message.textContent=welcome();
-      dynamic.innerHTML=
-        '<div class="arena-ghost-mood-title">إيه مود المذاكرة النهارده؟</div>'+
-        '<div class="arena-ghost-moods">'+
-          '<button type="button" data-ghost-action="mood-focused">⚡ متحمس</button>'+
-          '<button type="button" data-ghost-action="mood-bored">😶 زهقان</button>'+
-          '<button type="button" data-ghost-action="mood-tired">🌿 مش مركز</button>'+
-          '<button type="button" data-ghost-action="mood-rest">☕ محتاج راحة</button>'+
-        '</div>'+
-        '<div class="arena-ghost-shortcuts">'+
-          '<button type="button" data-ghost-action="word">📖 كلمة عشوائية</button>'+
-          '<button type="button" data-ghost-action="room">🏠 غرفتي</button>'+
-          '<button type="button" data-ghost-action="progress">⭐ تقدمي</button>'+
-        '</div>';
+    const say = (text) => {
+      message.textContent = text;
+      dynamic.innerHTML = '';
     };
-    const showTip=()=>{
-      const list=tips[view]||tips.default;
-      message.textContent=list[tipIndex%list.length];
+    const currentTips = () => tips[view] || tips.default;
+    const showTip = () => {
+      const list = currentTips();
+      message.textContent = list[tipIndex % list.length];
       tipIndex++;
-      dynamic.innerHTML='';
+      dynamic.innerHTML = '';
     };
-    const showRandomWord=()=>{
-      if(!Array.isArray(allVocab)||!allVocab.length){say('قائمة الكلمات مش متاحة دلوقتي. افتح قسم الكلمات وجرب تاني.');return;}
-      const word=allVocab[Math.floor(Math.random()*allVocab.length)];
-      message.innerHTML='<span class="arena-ghost-word">'+esc(word.en)+'</span><span class="arena-ghost-meaning">'+esc(word.ar)+'</span><span class="arena-ghost-meta">مراجعة سريعة · Unit '+esc(word.unit)+'</span>';
-      addActions([{action:'pronounce',label:'🔊 اسمع النطق'},{action:'another-word',label:'كلمة تانية'},{action:'vocab-quiz',label:'ابدأ اختبار كلمات'}]);
+    const showRandomWord = () => {
+      if (!Array.isArray(allVocab) || !allVocab.length) {
+        say('قائمة الكلمات مش متاحة دلوقتي. افتح قسم الكلمات وجرب تاني.');
+        return;
+      }
+      const word = allVocab[Math.floor(Math.random() * allVocab.length)];
+      message.innerHTML = '<span class="arena-ghost-word">' + esc(word.en) + '</span><span class="arena-ghost-meaning">' + esc(word.ar) + '</span><span class="arena-ghost-meta">مراجعة سريعة · Unit ' + esc(word.unit) + '</span>';
+      dynamic.innerHTML = '<button type="button" data-ghost-action="pronounce" data-word="' + esc(word.en) + '">🔊 اسمع النطق</button>';
     };
-    const showProgress=()=>{
-      const remain=100-xpInLevel();
-      const open=GHOST_REWARDS.filter(item=>currentLevel()>=item.level).length;
-      message.textContent='مستواك Level '+currentLevel()+' وعندك '+progress.xp+' XP. سلسلة المذاكرة '+progress.streak+' يوم، وبنك الأخطاء فيه '+progress.mistakes.length+' سؤال. فتحت '+open+' من '+GHOST_REWARDS.length+' مكافآت. باقي '+remain+' XP للمستوى التالي.';
-      addActions([{action:'room',label:'شوف مكافآتك في الغرفة'},{action:'vocab-quiz',label:'اختبار كلمات'},{action:'grammar-quiz',label:'اختبار قواعد'}]);
+    const showProgress = () => {
+      const remain = xpInLevel() === 0 ? 100 : 100 - xpInLevel();
+      message.textContent = 'مستواك الحالي ' + currentLevel() + ' · عندك ' + progress.xp + ' XP · سلسلة المذاكرة ' + progress.streak + ' يوم · بنك الأخطاء فيه ' + progress.mistakes.length + ' سؤال. باقي ' + remain + ' XP للمستوى التالي.';
+      dynamic.innerHTML = '';
     };
-    const moodReply=(mood)=>{
-      progress.ghostCheckin={mood,day:localDay()};
-      saveProgress();
-      const replies={
-        focused:['حلو! طالما عندك طاقة، نبدأ بجولة ونشوف الـCombo هيجيب كام.','vocab-quiz','🎯 ابدأ اختبار كلمات','grammar-quiz','🧠 ابدأ اختبار قواعد'],
-        bored:['نغيّر الروتين شوية؟ نخليها تحدي سريع ونشوف هتقدر تكسر رقمك؟','vocab-quiz','⚡ تحدي كلمات','word','📖 كلمة عشوائية'],
-        tired:['ولا يهمك. نقلل الحمل بدل ما نضغط على نفسنا. نراجع كلمة واحدة بس، ولو محتاج راحة خدها براحتك.','word','📖 راجع كلمة','close','هرجع بعدين'],
-        rest:['خد استراحة قصيرة من غير تأنيب ضمير. المذاكرة مش لازم تبقى ضغط طول الوقت. لما ترجع نختار خطوة صغيرة.','close','تمام، شكرًا']
-      };
-      const r=replies[mood]||replies.focused;
-      say(r[0]);
-      const items=[];
-      for(let i=1;i<r.length;i+=2)items.push({action:r[i],label:r[i+1]});
-      addActions(items);
-    };
-    toggle.addEventListener('click',()=>{
-      const open=toggle.getAttribute('aria-expanded')!=='true';
-      if(open){tipIndex=0;showWelcome();}
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      if (open) {
+        tipIndex = 0;
+        say('أهلًا! أنا شبح أرينا 👻 اختار حاجة أساعدك بيها: نراجع كلمة، نبدأ اختبار، أو نشوف تقدمك.');
+      }
       setOpen(open);
     });
-    next.addEventListener('click',showTip);
-    bubble.addEventListener('click',event=>{
-      const button=event.target.closest('[data-ghost-action]');
-      if(!button)return;
-      const action=button.dataset.ghostAction;
-      if(action==='close'){setOpen(false);return;}
-      if(action.startsWith('mood-')){moodReply(action.slice(5));return;}
-      if(action==='word'||action==='another-word'){showRandomWord();return;}
-      if(action==='pronounce'){speakWord(message.querySelector('.arena-ghost-word')?.textContent||'');return;}
-      if(action==='progress'){showProgress();return;}
-      if(action==='room'){setOpen(false);navigate('ghost-room');return;}
-      if(action==='open-words'){setOpen(false);navigate('words');return;}
-      if(action==='open-grammar'){setOpen(false);navigate('grammar');return;}
-      if(action==='vocab-quiz'){setOpen(false);startChallenge('vocab','all',false);return;}
-      if(action==='grammar-quiz'){setOpen(false);startChallenge('grammar','all',false);return;}
-      if(action==='mistakes'){
-        if(!progress.mistakes.length){say('بنك الأخطاء فاضي حاليًا 🎉 ودي حاجة كويسة.');return;}
-        setOpen(false);navigate('mistakes');return;
+
+    next.addEventListener('click', showTip);
+
+    bubble.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-ghost-action]');
+      if (!button) return;
+      const action = button.dataset.ghostAction;
+      if (action === 'close') { setOpen(false); return; }
+      if (action === 'word') { showRandomWord(); return; }
+      if (action === 'pronounce') { speakWord(button.dataset.word || ''); return; }
+      if (action === 'progress') { showProgress(); return; }
+      if (action === 'vocab-quiz') {
+        setOpen(false);
+        startChallenge('vocab', 'all', false);
+        return;
       }
-      if(action==='review-errors'){
-        if(!progress.mistakes.length){say('مفيش أسئلة محفوظة للمراجعة دلوقتي. ابدأ اختبار جديد الأول.');return;}
-        setOpen(false);startChallenge('errors','all',true);return;
+      if (action === 'grammar-quiz') {
+        setOpen(false);
+        startChallenge('grammar', 'all', false);
+        return;
+      }
+      if (action === 'mistakes') {
+        if (!progress.mistakes.length) {
+          say('بنك الأخطاء فاضي حاليًا 🎉 جرّب اختبار كلمات أو قواعد عشان تتدرب.');
+          return;
+        }
+        setOpen(false);
+        navigate('mistakes');
+        return;
+      }
+      if (action === 'review-errors') {
+        if (!progress.mistakes.length) {
+          say('مفيش أسئلة محفوظة للمراجعة دلوقتي. خلينا نبدأ اختبار جديد.');
+          return;
+        }
+        setOpen(false);
+        startChallenge('errors', 'all', true);
       }
     });
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&bubble.classList.contains('is-open'))setOpen(false);});
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && bubble.classList.contains('is-open')) setOpen(false);
+    });
   });
+
   </script>
 
   <div class="arena-ghost-widget" id="arenaGhostWidget">
-    <div class="arena-ghost-bubble" id="arenaGhostBubble" role="dialog" aria-label="رفيق المذاكرة" aria-modal="false">
+    <div class="arena-ghost-bubble" id="arenaGhostBubble" role="status" aria-live="polite">
       <div class="arena-ghost-top">
-        <span class="arena-ghost-title">صاحبك في المذاكرة 👻</span>
+        <span class="arena-ghost-title">مساعد أرينا 👻</span>
         <button type="button" class="arena-ghost-close" data-ghost-action="close" aria-label="إغلاق">×</button>
       </div>
-      <p id="arenaGhostMessage">أهلًا بيك! أنا شبح أرينا، نبدأ بإيه النهارده؟</p>
+      <p id="arenaGhostMessage">أهلًا! اختار حاجة أساعدك بيها.</p>
       <div class="arena-ghost-dynamic" id="arenaGhostDynamic"></div>
-      <div class="arena-ghost-actions" style="margin-top:10px">
-        <button type="button" id="arenaGhostNext">قولّي حاجة لطيفة</button>
-        <span class="arena-ghost-caption">رفيق مذاكرتك · بدون ضغط</span>
+      <div class="arena-ghost-quick">
+        <button type="button" data-ghost-action="word">📖 راجع كلمة</button>
+        <button type="button" data-ghost-action="vocab-quiz" class="primary">🎯 اختبار كلمات</button>
+        <button type="button" data-ghost-action="grammar-quiz">🧠 اختبار قواعد</button>
+        <button type="button" data-ghost-action="mistakes">🧩 بنك الأخطاء</button>
+        <button type="button" data-ghost-action="review-errors">🔁 اختبرني في أخطائي</button>
+        <button type="button" data-ghost-action="progress">⭐ تقدمي</button>
+      </div>
+      <div class="arena-ghost-actions" style="margin-top:9px">
+        <button type="button" id="arenaGhostNext">نصيحة تانية</button>
+        <span class="arena-ghost-caption">مساعد المذاكرة السريع</span>
       </div>
     </div>
-    <button class="arena-ghost-toggle" id="arenaGhostToggle" type="button" aria-label="افتح رفيق المذاكرة" aria-expanded="false" aria-controls="arenaGhostBubble" title="رفيق المذاكرة">
-      <svg viewBox="0 0 88 96" role="img" aria-label="شبح أرينا الصغير">
+    <button class="arena-ghost-toggle" id="arenaGhostToggle" type="button" aria-label="افتح مساعد أرينا الشبح" aria-expanded="false" aria-controls="arenaGhostBubble" title="مساعد أرينا">
+      <svg viewBox="0 0 88 96" role="img" aria-label="شبح صغير لطيف ثابت">
         <path d="M12 82V43C12 22 26 8 44 8s32 14 32 35v39c0 4-4 6-7 3l-8-7-9 9c-3 3-6 3-9 0l-9-9-9 8c-4 3-8 1-8-4Z" fill="#f8f1e6" stroke="#b89b78" stroke-width="3" stroke-linejoin="round"/>
         <path d="M25 43c0-13 8-23 19-27" fill="none" stroke="#fffdf8" stroke-width="5" stroke-linecap="round"/>
         <ellipse cx="33" cy="48" rx="3.8" ry="5.3" fill="#49382d"/>
