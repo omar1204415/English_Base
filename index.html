@@ -1904,6 +1904,27 @@
       .cinema-utility-row{margin-top:7px}.cinema-utility{font-size:9px;padding:5px 8px}
     }
     @media(prefers-reduced-motion:reduce){.cinema-dot,.cinema-progress-fill,.cinema-control{transition:none;animation:none}}
+    @keyframes answerCardSuccess{
+      0%{transform:scale(.995);box-shadow:var(--shadow)}
+      45%{transform:scale(1.006);box-shadow:0 0 0 3px rgba(101,231,164,.18),0 18px 45px rgba(54,190,128,.13)}
+      100%{transform:scale(1);box-shadow:var(--shadow)}
+    }
+    @keyframes answerCardMiss{
+      0%,100%{transform:translateX(0)}
+      30%{transform:translateX(-3px)}
+      65%{transform:translateX(3px)}
+    }
+    @keyframes answerOptionSuccess{
+      0%{transform:scale(.985)}
+      55%{transform:scale(1.025)}
+      100%{transform:scale(1)}
+    }
+    .question-card.answer-correct{animation:answerCardSuccess .48s ease-out}
+    .question-card.answer-wrong{animation:answerCardMiss .28s ease-out}
+    .option.correct{animation:answerOptionSuccess .38s ease-out}
+    @media(prefers-reduced-motion:reduce){
+      .question-card.answer-correct,.question-card.answer-wrong,.option.correct{animation:none}
+    }
 </style>
 </head>
 <body>
@@ -2342,6 +2363,34 @@
   function updateHeader(){const level=currentLevel(),xp=xpInLevel();$('#levelNumber').textContent=level;$('#levelTop').textContent=level;$('#xpTop').textContent=xp;$('#streakTop').textContent=progress.streak;$('#levelRing').style.setProperty('--progress',`${xp*3.6}deg`);const xpBar=$('#xpTopBar');if(xpBar)xpBar.style.width=`${xp}%`;}
   function toast(message){let el=document.querySelector('.toast');if(el)el.remove();el=document.createElement('div');el.className='toast';el.textContent=message;document.body.appendChild(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),2600)}
   function confetti(amount=34){for(let i=0;i<amount;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=['#9b7bff','#50dec9','#ff76b7','#ffd27a','#65e7a4'][i%5];p.style.animationDelay=(Math.random()*.35)+'s';p.style.setProperty('--drift',((Math.random()-.5)*180)+'px');p.style.transform=`rotate(${Math.random()*180}deg)`;document.body.appendChild(p);setTimeout(()=>p.remove(),2300)}}
+  let answerAudioContext=null;
+  function playAnswerSound(isCorrect){
+    try{
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass)return;
+      if(!answerAudioContext)answerAudioContext=new AudioContextClass();
+      const context=answerAudioContext;
+      const play=()=>{
+        const now=context.currentTime;
+        const notes=isCorrect
+          ?[{frequency:660,delay:0,duration:.13},{frequency:880,delay:.12,duration:.19}]
+          :[{frequency:247,delay:0,duration:.12},{frequency:196,delay:.11,duration:.16}];
+        notes.forEach(note=>{
+          const oscillator=context.createOscillator();
+          const gain=context.createGain();
+          oscillator.type=isCorrect?'triangle':'sine';
+          oscillator.frequency.setValueAtTime(note.frequency,now+note.delay);
+          gain.gain.setValueAtTime(.0001,now+note.delay);
+          gain.gain.exponentialRampToValueAtTime(isCorrect?.055:.035,now+note.delay+.018);
+          gain.gain.exponentialRampToValueAtTime(.0001,now+note.delay+note.duration);
+          oscillator.connect(gain);gain.connect(context.destination);
+          oscillator.start(now+note.delay);oscillator.stop(now+note.delay+note.duration+.02);
+        });
+      };
+      if(context.state==='suspended'){context.resume().then(play).catch(()=>{});}
+      else play();
+    }catch(error){/* Audio is optional; answering must always work. */}
+  }
   function markMistake(q){if(!progress.mistakes.some(m=>m.id===q.id)){progress.mistakes.push({...q,wrong:q.wrong||[]});}saveProgress()}
   function removeMistake(id){const before=progress.mistakes.length;progress.mistakes=progress.mistakes.filter(m=>m.id!==id);if(progress.mistakes.length!==before)saveProgress()}
   function shuffleOptions(q){return shuffle([q.correct,...q.wrong]).map((text)=>({text,correct:text===q.correct}))}
@@ -2356,9 +2405,9 @@
     view='challenge';render();
   }
   function chooseAnswer(index){if(!challenge||challenge.phase!=='question')return;const q=challenge.questions[challenge.index],choice=challenge.options[index];if(!choice)return;
-    if(choice.correct){challenge.phase='correct';challenge.combo=Math.min(challenge.combo+1,6);const already=challenge.earned.includes(q.id);let gained=0;if(!already){const bonus=Math.min((challenge.combo-1)*2,10);gained=10+bonus;progress.xp+=gained;challenge.earned.push(q.id);challenge.lastEarned=gained;if(q.type==='vocab'||q.type==='vocab-context')removeMistake(q.id);else removeMistake(q.id);saveProgress()}else{challenge.lastEarned=0}render();confetti(18);if(progress.xp%100<gained&&gained>0){toast('LEVEL UP! 🔥 وصلت لمستوى جديد');confetti(50)}return;
+    if(choice.correct){playAnswerSound(true);challenge.phase='correct';challenge.combo=Math.min(challenge.combo+1,6);const already=challenge.earned.includes(q.id);let gained=0;if(!already){const bonus=Math.min((challenge.combo-1)*2,10);gained=10+bonus;progress.xp+=gained;challenge.earned.push(q.id);challenge.lastEarned=gained;if(q.type==='vocab'||q.type==='vocab-context')removeMistake(q.id);else removeMistake(q.id);saveProgress()}else{challenge.lastEarned=0}render();confetti(18);if(progress.xp%100<gained&&gained>0){toast('LEVEL UP! 🔥 وصلت لمستوى جديد');confetti(50)}return;
     }
-    q.selected=choice.text;challenge.phase='wrong';challenge.combo=0;progress.totalAttempts++;markMistake(q);saveProgress();render();
+    playAnswerSound(false);q.selected=choice.text;challenge.phase='wrong';challenge.combo=0;progress.totalAttempts++;markMistake(q);saveProgress();render();
   }
   function nextAfterCorrect(){if(!challenge||challenge.phase!=='correct')return;if(challenge.index===challenge.questions.length-1){finishChallenge();return}challenge.index++;challenge.phase='question';challenge.options=shuffleOptions(challenge.questions[challenge.index]);challenge.lastEarned=0;render()}
   function restartChallenge(){if(!challenge)return;challenge.attempts++;challenge.index=0;challenge.combo=0;challenge.phase='question';challenge.options=shuffleOptions(challenge.questions[0]);challenge.lastEarned=0;render()}
@@ -2406,7 +2455,7 @@
       <button class="btn secondary" data-nav="home">رجوع للرئيسية</button></section>`}
   function renderChallenge(){if(!challenge)return renderHome();if(challenge.phase==='complete')return renderComplete();const q=challenge.questions[challenge.index],opts=challenge.options;const pct=(challenge.index/challenge.questions.length)*100;const isWrong=challenge.phase==='wrong',isCorrect=challenge.phase==='correct';return `<section class="page question-shell">
       <div class="challenge-top"><button class="btn secondary" data-nav="home">✕ خروج</button><div class="counter">السؤال ${challenge.index+1} من ${challenge.questions.length}</div><div class="counter">🔥 Combo ${challenge.combo}</div></div><div class="quiz-progress"><div style="width:${pct}%"></div></div>
-      <div class="question-card glass ${isWrong?'':' '}">${isCorrect&&challenge.lastEarned?`<div class="xp-float">+${challenge.lastEarned} XP</div>`:''}<div class="question-label">${challenge.type==='vocab'?'VOCABULARY':challenge.type==='grammar'?'GRAMMAR':'ERROR BANK'} · ${esc(unitById(q.unit)?.title||'سؤال من بنك الأخطاء')}</div><h2 class="question-text">${q.prompt}</h2>
+      <div class="question-card glass ${isWrong?'answer-wrong':isCorrect?'answer-correct':''}">${isCorrect&&challenge.lastEarned?`<div class="xp-float">+${challenge.lastEarned} XP</div>`:''}<div class="question-label">${challenge.type==='vocab'?'VOCABULARY':challenge.type==='grammar'?'GRAMMAR':'ERROR BANK'} · ${esc(unitById(q.unit)?.title||'سؤال من بنك الأخطاء')}</div><h2 class="question-text">${q.prompt}</h2>
         <div class="options">${opts.map((o,i)=>{const selected=isWrong&&o.correct?'correct':isWrong&&!o.correct&&q.selected===o.text?'wrong':isCorrect&&o.correct?'correct':'';return `<button class="option ${selected}" data-action="answer" data-index="${i}" ${challenge.phase!=='question'?'disabled':''}><span class="option-no">${i+1}</span><span class="option-text">${esc(o.text)}</span></button>`}).join('')}</div>
         ${isCorrect?`<div class="feedback good"><b>إجابة صحيحة! جامد جدًا ✅</b>${q.explanation||''}${challenge.lastEarned?`<br><strong>كسبت ${challenge.lastEarned} XP</strong>`:'<br>السؤال ده اتحسبت نقاطه قبل كده في نفس الجولة.'}</div>`:''}
         ${isWrong?`<div class="feedback bad"><b>مش دي الإجابة الصحيحة ❌</b><div>الإجابة الصح: <strong>${esc(q.correct)}</strong></div><div>${q.explanation||''}</div></div>`:''}
