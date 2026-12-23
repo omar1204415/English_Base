@@ -1925,6 +1925,70 @@
     @media(prefers-reduced-motion:reduce){
       .question-card.answer-correct,.question-card.answer-wrong,.option.correct{animation:none}
     }
+
+    /* English Arena quiz polish: streaks, answer moments and round recap */
+    @keyframes comboPulse{0%{transform:scale(.98);filter:brightness(.95)}55%{transform:scale(1.015);filter:brightness(1.12)}100%{transform:scale(1);filter:brightness(1)}}
+    @keyframes resultReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes successMark{0%{opacity:0;transform:scale(.45) rotate(-18deg)}65%{opacity:1;transform:scale(1.16) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+    @keyframes explanationReveal{from{opacity:0;transform:translateY(7px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}
+    .combo-strip{margin:0 0 16px;padding:12px 15px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(105deg,rgba(155,123,255,.09),rgba(80,222,201,.07));display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:center;transition:background .2s,border-color .2s}
+    .combo-strip.is-hot{border-color:rgba(80,222,201,.36);background:linear-gradient(105deg,rgba(155,123,255,.15),rgba(80,222,201,.13))}
+    .combo-strip.is-blazing{border-color:rgba(255,210,122,.5);background:linear-gradient(105deg,rgba(255,118,183,.13),rgba(255,210,122,.14));animation:comboPulse .55s ease}
+    .combo-copy{display:flex;align-items:center;gap:8px;min-width:0}
+    .combo-copy strong{font-size:12px;font-weight:900;letter-spacing:.35px}
+    .combo-copy small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+    .combo-value{font-size:23px;line-height:1;color:var(--teal);font-weight:900;direction:ltr}
+    .is-blazing .combo-value{color:var(--yellow);text-shadow:0 0 18px rgba(255,210,122,.28)}
+    .combo-track{height:6px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.1);grid-column:1/-1}
+    .combo-track span{height:100%;display:block;border-radius:inherit;background:linear-gradient(90deg,var(--purple),var(--teal));transition:width .35s ease}
+    .is-blazing .combo-track span{background:linear-gradient(90deg,var(--pink),var(--yellow))}
+    .combo-reward{grid-column:1/-1;font-size:10px;color:var(--muted);font-weight:700}
+    .question-card.answer-correct{box-shadow:0 0 0 1px rgba(101,231,164,.22),0 18px 52px rgba(54,190,128,.12)}
+    .question-card.answer-wrong{box-shadow:0 0 0 1px rgba(255,113,140,.2),0 18px 52px rgba(255,113,140,.08)}
+    .answer-feedback-heading{display:flex;align-items:center;gap:11px}
+    .answer-feedback-icon{width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;font-size:21px;font-weight:900;animation:successMark .42s ease both}
+    .feedback.good .answer-feedback-icon{color:#fff;background:linear-gradient(145deg,#27b879,#65e7a4);box-shadow:0 7px 18px rgba(54,190,128,.22)}
+    .feedback.bad .answer-feedback-icon{color:#fff;background:linear-gradient(145deg,#e65a78,#ff9aaa)}
+    .answer-feedback-copy{min-width:0;flex:1}
+    .answer-feedback-copy b{margin:0 0 2px}
+    .answer-feedback-copy small{display:block;font-size:11px;opacity:.78}
+    .answer-feedback-extra{margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09);font-size:12px}
+    .combo-reward-chip{display:inline-flex;align-items:center;gap:5px;margin-top:9px;padding:5px 9px;border-radius:99px;background:rgba(80,222,201,.12);color:var(--teal);font-size:10px;font-weight:900}
+    .wrong-answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+    .wrong-answer-cell{min-width:0;padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+    .wrong-answer-cell small{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}
+    .wrong-answer-cell strong{display:block;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+    .wrong-answer-cell.is-correct{border-color:rgba(101,231,164,.28);background:rgba(54,190,128,.08)}
+    .explanation-fold{margin-top:12px;border:1px solid rgba(255,113,140,.22);border-radius:13px;background:rgba(255,255,255,.035);overflow:hidden}
+    .explanation-fold summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;font-weight:900}
+    .explanation-fold summary::-webkit-details-marker{display:none}
+    .explanation-fold summary:after{content:'＋';font-size:16px;color:var(--teal)}
+    .explanation-fold[open] summary:after{content:'−'}
+    .explanation-fold summary small{font-size:9px;color:var(--muted);font-weight:600}
+    .explanation-content{padding:0 12px 12px;font-size:12px;line-height:1.85;color:var(--text)}
+    .explanation-fold[open] .explanation-content{animation:explanationReveal .32s ease both}
+    .complete{overflow:hidden;position:relative}
+    .complete:before{content:'';position:absolute;inset:-100px auto auto 50%;width:300px;height:220px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(155,123,255,.16),transparent 70%);pointer-events:none}
+    .result-header,.result-score,.result-grid,.result-progress-wrap,.result-footnote{position:relative;animation:resultReveal .42s ease both}
+    .result-header{animation-delay:.03s}
+    .result-score{width:min(190px,52vw);aspect-ratio:1;margin:18px auto 20px;border-radius:50%;display:grid;place-content:center;gap:3px;background:radial-gradient(circle at center,var(--bg2) 0 57%,transparent 58%),conic-gradient(var(--teal) var(--result-progress),rgba(255,255,255,.1) 0);box-shadow:0 0 34px rgba(80,222,201,.11)}
+    .result-score strong{font-size:38px;line-height:1.1;font-weight:900;color:var(--teal)}
+    .result-score span{font-size:11px;color:var(--muted);font-weight:800}
+    .result-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+    .result-stat{padding:13px 8px;border-radius:15px;background:var(--surface2);border:1px solid var(--line);min-width:0}
+    .result-stat-icon{font-size:19px;display:block;margin-bottom:5px}
+    .result-stat b{display:block;font-size:19px;line-height:1.25;font-weight:900}
+    .result-stat small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.4}
+    .result-progress-wrap{margin:18px auto;max-width:520px;text-align:right}
+    .result-progress-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;font-weight:800;margin-bottom:7px}
+    .result-progress-label span:last-child{color:var(--teal)}
+    .result-progress{height:9px;border-radius:99px;background:var(--surface2);overflow:hidden}
+    .result-progress span{height:100%;display:block;border-radius:inherit;background:linear-gradient(90deg,var(--purple),var(--teal));transition:width .7s ease}
+    .result-footnote{margin:14px auto 20px;max-width:560px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(155,123,255,.07);font-size:12px;line-height:1.8;color:var(--muted)}
+    .result-footnote strong{color:var(--text)}
+    @media(max-width:620px){.combo-strip{padding:10px 12px}.wrong-answer-grid{grid-template-columns:1fr}.result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.result-stat{padding:12px 8px}.complete{padding:30px 15px}.result-score{width:155px}}
+    @media(prefers-reduced-motion:reduce){.combo-strip.is-blazing,.answer-feedback-icon,.result-header,.result-score,.result-grid,.result-progress-wrap,.result-footnote,.explanation-fold[open] .explanation-content{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2401,13 +2465,13 @@
     const size=isErrors?Math.min(8,pool.length):8;
     if(pool.length<size){toast(`المتاح ${pool.length} سؤال بس؛ محتاجين 8 أسئلة مختلفة للجولة.`);return}
     const chosen=shuffle(pool).slice(0,size);
-    challenge={type:isErrors?'errors':type,filter,isErrors,questions:chosen,index:0,attempts:1,combo:0,earned:[],phase:'question',options:shuffleOptions(chosen[0]),lastEarned:0};
+    challenge={type:isErrors?'errors':type,filter,isErrors,questions:chosen,index:0,attempts:1,combo:0,bestCombo:0,earned:[],earnedXP:0,wrongCount:0,firstAttempted:[],firstTryCorrect:[],startedAt:Date.now(),phase:'question',options:shuffleOptions(chosen[0]),lastEarned:0};
     view='challenge';render();
   }
   function chooseAnswer(index){if(!challenge||challenge.phase!=='question')return;const q=challenge.questions[challenge.index],choice=challenge.options[index];if(!choice)return;
-    if(choice.correct){playAnswerSound(true);challenge.phase='correct';challenge.combo=Math.min(challenge.combo+1,6);const already=challenge.earned.includes(q.id);let gained=0;if(!already){const bonus=Math.min((challenge.combo-1)*2,10);gained=10+bonus;progress.xp+=gained;challenge.earned.push(q.id);challenge.lastEarned=gained;if(q.type==='vocab'||q.type==='vocab-context')removeMistake(q.id);else removeMistake(q.id);saveProgress()}else{challenge.lastEarned=0}render();confetti(18);if(progress.xp%100<gained&&gained>0){toast('LEVEL UP! 🔥 وصلت لمستوى جديد');confetti(50)}return;
+    if(choice.correct){playAnswerSound(true);if(!challenge.firstAttempted.includes(q.id)){challenge.firstAttempted.push(q.id);challenge.firstTryCorrect.push(q.id)}challenge.phase='correct';challenge.combo=Math.min(challenge.combo+1,6);challenge.bestCombo=Math.max(challenge.bestCombo,challenge.combo);const already=challenge.earned.includes(q.id);let gained=0;if(!already){const bonus=Math.min((challenge.combo-1)*2,10);gained=10+bonus;progress.xp+=gained;challenge.earned.push(q.id);challenge.earnedXP+=gained;challenge.lastEarned=gained;if(q.type==='vocab'||q.type==='vocab-context')removeMistake(q.id);else removeMistake(q.id);saveProgress()}else{challenge.lastEarned=0}render();confetti(challenge.combo>=6?36:challenge.combo>=4?28:challenge.combo>=2?22:16);if(progress.xp%100<gained&&gained>0){toast('LEVEL UP! 🔥 وصلت لمستوى جديد');confetti(50)}return;
     }
-    playAnswerSound(false);q.selected=choice.text;challenge.phase='wrong';challenge.combo=0;progress.totalAttempts++;markMistake(q);saveProgress();render();
+    playAnswerSound(false);if(!challenge.firstAttempted.includes(q.id))challenge.firstAttempted.push(q.id);challenge.wrongCount=(challenge.wrongCount||0)+1;q.selected=choice.text;challenge.phase='wrong';challenge.combo=0;progress.totalAttempts++;markMistake(q);saveProgress();render();
   }
   function nextAfterCorrect(){if(!challenge||challenge.phase!=='correct')return;if(challenge.index===challenge.questions.length-1){finishChallenge();return}challenge.index++;challenge.phase='question';challenge.options=shuffleOptions(challenge.questions[challenge.index]);challenge.lastEarned=0;render()}
   function restartChallenge(){if(!challenge)return;challenge.attempts++;challenge.index=0;challenge.combo=0;challenge.phase='question';challenge.options=shuffleOptions(challenge.questions[0]);challenge.lastEarned=0;render()}
@@ -2453,15 +2517,96 @@
       <div class="filter-panel glass"><h3 class="filter-title">${type==='vocab'?'فلترة الكلمات':'فلترة القواعد'}</h3><div class="chips">${fs.map(f=>`<button class="chip ${selectedFilter===f.id?'active':''}" data-action="filter" data-filter="${esc(f.id)}">${esc(f.label)}</button>`).join('')}</div><div class="filter-foot"><div><b>${count}</b> <span class="muted">سؤال متاح في الاختيار الحالي</span><div class="muted" style="font-size:12px;margin-top:5px">الجولة تحتاج 8 أسئلة مختلفة.</div></div><button class="btn" data-action="start-setup" ${count<8?'disabled':''}>ابدأ الجولة ⚔️</button></div></div>
       <div class="source-note">${type==='vocab'?'الأسئلة بتتولد من مفردات وتعبيرات قائمة البيانات، بنوعي السؤال: معنى الكلمة أو الكلمة الإنجليزية للمعنى، ومعاها بنك كبير من أسئلة السياق الأصلية على كلمات الوحدات.':'الأسئلة أصلية للتدريب على القواعد الموضحة في صفحة القواعد، وليست منسوبة لامتحان رسمي.'}</div>
       <button class="btn secondary" data-nav="home">رجوع للرئيسية</button></section>`}
-  function renderChallenge(){if(!challenge)return renderHome();if(challenge.phase==='complete')return renderComplete();const q=challenge.questions[challenge.index],opts=challenge.options;const pct=(challenge.index/challenge.questions.length)*100;const isWrong=challenge.phase==='wrong',isCorrect=challenge.phase==='correct';return `<section class="page question-shell">
-      <div class="challenge-top"><button class="btn secondary" data-nav="home">✕ خروج</button><div class="counter">السؤال ${challenge.index+1} من ${challenge.questions.length}</div><div class="counter">🔥 Combo ${challenge.combo}</div></div><div class="quiz-progress"><div style="width:${pct}%"></div></div>
-      <div class="question-card glass ${isWrong?'answer-wrong':isCorrect?'answer-correct':''}">${isCorrect&&challenge.lastEarned?`<div class="xp-float">+${challenge.lastEarned} XP</div>`:''}<div class="question-label">${challenge.type==='vocab'?'VOCABULARY':challenge.type==='grammar'?'GRAMMAR':'ERROR BANK'} · ${esc(unitById(q.unit)?.title||'سؤال من بنك الأخطاء')}</div><h2 class="question-text">${q.prompt}</h2>
+  function renderChallenge(){
+    if(!challenge)return renderHome();
+    if(challenge.phase==='complete')return renderComplete();
+    const q=challenge.questions[challenge.index],opts=challenge.options;
+    const pct=(challenge.index/challenge.questions.length)*100;
+    const isWrong=challenge.phase==='wrong',isCorrect=challenge.phase==='correct';
+    const combo=challenge.combo||0;
+    const comboClass=combo>=4?'is-blazing':combo>=2?'is-hot':'';
+    const comboTitle=combo>=6?'سلسلة أسطورية':combo>=4?'أنت مولّع!':combo>=2?'سلسلة ممتازة':'ابدأ سلسلة الإجابات';
+    const nextReward=10+Math.min(combo*2,10);
+    return `<section class="page question-shell">
+      <div class="challenge-top">
+        <button class="btn secondary" data-nav="home">✕ خروج</button>
+        <div class="counter">السؤال ${challenge.index+1} من ${challenge.questions.length}</div>
+        <div class="counter">🔥 Combo ${combo}</div>
+      </div>
+      <div class="combo-strip ${comboClass}">
+        <div class="combo-copy"><div><strong>${comboTitle}</strong><small>أفضل سلسلة في الجولة: ${challenge.bestCombo||0}</small></div></div>
+        <b class="combo-value">x${combo}</b>
+        <div class="combo-track"><span style="width:${Math.min(combo,6)/6*100}%"></span></div>
+        <div class="combo-reward">⚡ الإجابة الصح القادمة ممكن تكسبك +${nextReward} XP</div>
+      </div>
+      <div class="quiz-progress"><div style="width:${pct}%"></div></div>
+      <div class="question-card glass ${isWrong?'answer-wrong':isCorrect?'answer-correct':''}">
+        ${isCorrect&&challenge.lastEarned?`<div class="xp-float">+${challenge.lastEarned} XP ✨</div>`:''}
+        <div class="question-label">${challenge.type==='vocab'?'VOCABULARY':challenge.type==='grammar'?'GRAMMAR':'ERROR BANK'} · ${esc(unitById(q.unit)?.title||'سؤال من بنك الأخطاء')}</div>
+        <h2 class="question-text">${q.prompt}</h2>
         <div class="options">${opts.map((o,i)=>{const selected=isWrong&&o.correct?'correct':isWrong&&!o.correct&&q.selected===o.text?'wrong':isCorrect&&o.correct?'correct':'';return `<button class="option ${selected}" data-action="answer" data-index="${i}" ${challenge.phase!=='question'?'disabled':''}><span class="option-no">${i+1}</span><span class="option-text">${esc(o.text)}</span></button>`}).join('')}</div>
-        ${isCorrect?`<div class="feedback good"><b>إجابة صحيحة! جامد جدًا ✅</b>${q.explanation||''}${challenge.lastEarned?`<br><strong>كسبت ${challenge.lastEarned} XP</strong>`:'<br>السؤال ده اتحسبت نقاطه قبل كده في نفس الجولة.'}</div>`:''}
-        ${isWrong?`<div class="feedback bad"><b>مش دي الإجابة الصحيحة ❌</b><div>الإجابة الصح: <strong>${esc(q.correct)}</strong></div><div>${q.explanation||''}</div></div>`:''}
+        ${isCorrect?`<div class="feedback good">
+          <div class="answer-feedback-heading"><span class="answer-feedback-icon">✓</span><div class="answer-feedback-copy"><b>إجابة صحيحة! جامد جدًا</b><small>سلسلتك الحالية وصلت إلى Combo x${combo} 🔥</small></div></div>
+          <div class="answer-feedback-extra">${q.explanation||'استمر بنفس التركيز، أنت ماشي صح!'}</div>
+          <span class="combo-reward-chip">✨ ${challenge.lastEarned?'كسبت '+challenge.lastEarned+' XP':'النقاط اتضافت بالفعل في الجولة دي'}</span>
+        </div>`:''}
+        ${isWrong?`<div class="feedback bad">
+          <div class="answer-feedback-heading"><span class="answer-feedback-icon">↻</span><div class="answer-feedback-copy"><b>مش دي الإجابة الصحيحة</b><small>ولا يهمك، فهم السبب هو اللي يثبت المعلومة.</small></div></div>
+          <div class="wrong-answer-grid">
+            <div class="wrong-answer-cell"><small>اختيارك</small><strong>${esc(q.selected||'—')}</strong></div>
+            <div class="wrong-answer-cell is-correct"><small>الإجابة الصحيحة</small><strong>${esc(q.correct)}</strong></div>
+          </div>
+          <details class="explanation-fold" open>
+            <summary><span>ليه الإجابة دي صح؟</span><small>اضغط للطي أو العرض</small></summary>
+            <div class="explanation-content">${q.explanation||'راجع القاعدة أو معنى الكلمة المرتبط بالسؤال، وبعدها جرّب مرة تانية.'}</div>
+          </details>
+        </div>`:''}
         <div class="quiz-actions">${isCorrect?`<button class="btn teal" data-action="next">${challenge.index===challenge.questions.length-1?'إنهاء الجولة 🏆':'السؤال التالي ←'}</button>`:isWrong?`<button class="btn danger" data-action="restart">أعد الجولة من الأول ↻</button>`:`<span class="keyboard-hint">⌨️ اختار بـ 1–4 · Enter للتالي</span><span class="muted" style="font-size:12px">المحاولة ${challenge.attempts}</span>`}</div>
-      </div></section>`}
-  function renderComplete(){return `<section class="page question-shell"><div class="complete glass"><div class="trophy">🏆</div><div class="eyebrow">CHALLENGE COMPLETE</div><h2>أحسنت! خلصت الجولة 🎉</h2><p>جاوبت على كل الأسئلة صح في ${challenge.attempts} ${challenge.attempts===1?'محاولة':'محاولات'}. كمل بنفس الحماس!</p><div class="complete-stats"><span>⭐ ${progress.xp} XP إجمالي</span><span>🔥 ${progress.streak} أيام متتالية</span><span>🧩 ${progress.mistakes.length} أخطاء متبقية</span></div><button class="btn" data-action="play-again">جولة جديدة</button> <button class="btn secondary" data-nav="home">الرئيسية</button></div></section>`}
+      </div></section>`;
+  }
+  function renderComplete(){
+    const total=challenge.questions.length;
+    const firstTry=challenge.firstTryCorrect?.length||0;
+    const accuracy=total?Math.round(firstTry/total*100):0;
+    const wrongs=challenge.wrongCount||0;
+    const bestCombo=challenge.bestCombo||0;
+    const earnedXP=challenge.earnedXP||0;
+    const elapsed=Math.max(0,Math.floor((Date.now()-(challenge.startedAt||Date.now()))/1000));
+    const duration=Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0');
+    const resultText=accuracy===100?'ممتاز! كل إجاباتك كانت صحيحة من أول مرة.':accuracy>=75?'أداء قوي! أغلب الأسئلة اتحلت من أول محاولة.':accuracy>=50?'تقدم واضح! راجع الأسئلة اللي وقفت معاك وهتثبت أكتر.':'الجولة دي كشفت لك نقاط محتاجة مراجعة، وده جزء مهم من التعلم.';
+    return `<section class="page question-shell">
+      <div class="complete glass">
+        <div class="result-header">
+          <div class="trophy">🏆</div>
+          <div class="eyebrow">CHALLENGE COMPLETE</div>
+          <h2>أحسنت! خلصت الجولة 🎉</h2>
+          <p>${resultText}</p>
+        </div>
+        <div class="result-score" style="--result-progress:${accuracy}%">
+          <strong>${accuracy}%</strong><span>دقة أول محاولة</span>
+        </div>
+        <div class="result-grid">
+          <div class="result-stat"><span class="result-stat-icon">🎯</span><b>${firstTry}/${total}</b><small>صح من أول مرة</small></div>
+          <div class="result-stat"><span class="result-stat-icon">↻</span><b>${wrongs}</b><small>إجابات غلط</small></div>
+          <div class="result-stat"><span class="result-stat-icon">🔥</span><b>x${bestCombo}</b><small>أفضل Combo</small></div>
+          <div class="result-stat"><span class="result-stat-icon">✨</span><b>${earnedXP}</b><small>XP من الجولة</small></div>
+        </div>
+        <div class="result-progress-wrap">
+          <div class="result-progress-label"><span>دقة أول محاولة</span><span>${firstTry} من ${total}</span></div>
+          <div class="result-progress"><span style="width:${accuracy}%"></span></div>
+        </div>
+        <div class="result-footnote">
+          <strong>⏱ وقت الجولة: ${duration}</strong>
+          · مرات بدء الجولة: ${challenge.attempts}
+          <br>⭐ إجمالي خبرتك: <strong>${progress.xp} XP</strong>
+          · 🔥 سلسلة مذاكرتك: <strong>${progress.streak} أيام</strong>
+          · 🧩 بنك الأخطاء: <strong>${progress.mistakes.length}</strong>
+        </div>
+        <button class="btn" data-action="play-again">جولة جديدة</button>
+        <button class="btn secondary" data-nav="home">الرئيسية</button>
+      </div>
+    </section>`;
+  }
   const WORD_BATCH_SIZE=24;
   let wordCardsObserver=null;
   function getVisibleWordsForUnit(unitId){
