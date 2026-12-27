@@ -2935,7 +2935,7 @@
     return '<div class="gm-point'+(focused?' gm-point-found':'')+'" data-gm-point="'+pi+'" style="--gm-c:'+color+'">'+body+'</div>';
   }
   function gmRenderOverview(){
-    let html='<div class="gm-hub"><strong>خريطة الجرامر</strong><span>نص المنهج · 6 وحدات · اختار وحدة لفتح فروعها</span></div><div class="gm-unit-grid>';
+    let html='<div class="gm-hub"><strong>خريطة الجرامر</strong><span>نص المنهج · 6 وحدات · اختار وحدة لفتح فروعها</span></div><div class="gm-unit-grid">';
     grammarMapRows.forEach((u,i)=>{const bs=gmFlatBranches(u);const summary=u[0]===1?'المضارع التام والمضارع التام المستمر':bs.slice(0,3).map(x=>x.branch[0]).join(' · ');html+='<button type="button" class="gm-unit-card" style="--gm-c:'+u[4]+'" data-action="gm-open-unit" data-unit-index="'+i+'"><span class="gm-unit-num">UNIT '+u[0]+'</span><strong class="gm-unit-en">'+esc(u[1])+'</strong><span class="gm-unit-ar">'+esc(u[2])+'</span><span class="gm-unit-subs">'+esc(summary)+'</span><span class="gm-unit-foot"><span>'+bs.length+' فروع</span><b>'+gmCountAll(u)+' نقطة شرح ←</b></span></button>';});
     return html+'</div>';
   }
